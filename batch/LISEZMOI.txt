@@ -4,6 +4,11 @@
 full.bat           Traitement complet : scraping de toutes les pages -> match -> fiches de détail
                    -> résolution des variantes -> estimation (output\best_ev_opportunities.xlsx).
                    Les annonces non revues deviennent inactives, les fiches orphelines sont retirées.
+                   Puis revue IA (Ollama) des 5 meilleures offres de chaque segment, seulement celles
+                   pas encore revues, et nouvelle estimation (colonnes « Revue IA »). Revue sautée sans
+                   erreur si la tour est injoignable. « full.bat --no-review » : traitement rapide sans IA ;
+                   « full.bat --review-top 10 » : 10 par segment ; « set CARSCRAPPER_REVIEW=0 » (ou setx) :
+                   revue désactivée par défaut sur ce PC (« --review » la force quand même).
                    Arguments transmis au pipeline : full.bat --scraper renew   /   full.bat --headless
 
 reset-all.bat      Après une longue pause : archive data\ (annonces) et output\ (exports) dans
@@ -30,11 +35,23 @@ set_reference_variant.bat
 simulate.bat       Recalcule la simulation 1000 km de toutes les variantes de models.json, puis
                    resolve + estimation (models.json est versionné : git diff / git checkout pour annuler).
 
+review.bat         Revue d'offres par l'IA locale (Ollama de la tour, modèle gemma4:12b par défaut),
+                   puis estimation : « review.bat "<url>" » pour une offre, « review.bat --top 10 »
+                   pour les 10 meilleures de la liste (--segment B pour un seul segment,
+                   --per-segment pour 10 par segment).
+                   Relève ce que l'annonce dit et que l'évaluation ignore (accident, options, garantie,
+                   conditions de vente...), chaque point avec une citation vérifiée dans la page.
+                   Mémorisé dans data\offer_reviews.json : une offre déjà revue n'est pas refaite
+                   (--force pour la refaire). Colonnes « Revue IA » de l'Excel (rouge : point négatif
+                   fort, vert : plus-value sans réserve) ; rapport complet dans output\reviews\*.md.
+                   L'indice n'est pas modifié. Autres options : --model, --show-browser,
+                   --text-file page.txt, --list-models, --think (raisonnement, plus lent).
+
 details-retry.bat  Retente les fiches de détail en échec (même abandonnées après 3 essais).
                    « details-retry.bat --refresh-details » relit TOUTES les fiches : à faire une fois,
                    car avant le 23/11/2026 une fiche en échec était marquée lue à tort.
 
-_env.bat, _estimate.bat : utilitaires internes (ne pas lancer directement).
+_env.bat, _estimate.bat, _review.bat : utilitaires internes (ne pas lancer directement).
 
 Remarques
 - Python : .venv\Scripts\python.exe s'il existe, sinon « python » du PATH.

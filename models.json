@@ -9,10 +9,10 @@
       ],
       "motorisation": "100% électrique (BEV) uniquement"
     },
-    "total_marques_eligibles": 20,
-    "total_marques_avec_offre_ev_ab": 18,
-    "total_modeles_retenus": 36,
-    "total_variantes_techniques": 65,
+    "total_marques_eligibles": 21,
+    "total_marques_avec_offre_ev_ab": 19,
+    "total_modeles_retenus": 37,
+    "total_variantes_techniques": 67,
     "algorithme_prediction": {
       "nom": "EVPredictorNN (PyTorch MLP 6->16->8->1)",
       "cible": "Temps total Challenge 1000 km (roulage autoroutier + recharges rapides)",
@@ -40,7 +40,8 @@
         "delai_branchement_min": 3
       }
     },
-    "plateforme": "Champ `plateforme` par variante : type dediee (conçue uniquement pour l'électrique), multi_energie (conçue pour thermique + électrique : compromis d'implantation et de refroidissement de la batterie), convertie (modèle thermique électrifié après coup) ; refroidissement_batterie ; confiance. Utilisé par MarketEstimator (Coef. Plateforme)."
+    "plateforme": "Champ `plateforme` par variante : type dediee (conçue uniquement pour l'électrique), multi_energie (conçue pour thermique + électrique : compromis d'implantation et de refroidissement de la batterie), convertie (modèle thermique électrifié après coup) ; refroidissement_batterie ; confiance. Utilisé par MarketEstimator (Coef. Plateforme).",
+    "hiver": "Champ `hiver` par variante : chimie_batterie (NMC / LFP / inconnu), pompe_a_chaleur, preconditionnement_batterie (avant recharge rapide), sieges_chauffants, volant_chauffant, pare_brise_chauffant, preclimatisation_distance (valeur serie / selon_finition / absent / inconnu). Chaque élément a sa confiance (haute / moyenne / faible) ; `source` pour le bloc. Seuls « serie » (et NMC) de confiance haute ou moyenne comptent : un équipement en option ou selon la finition ne se vérifie pas sur l'annonce. Utilisé par MarketEstimator (Coef. Hiver, bonus seul)."
   },
   "catalogue_filtrage": [
     {
@@ -98,6 +99,38 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "base thermique convertie; refroidissement passif sans circuit liquide confirmé"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "absent",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "absent",
+                  "confiance": "haute"
+                },
+                "sieges_chauffants": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "volant_chauffant": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "préclimatisation via My Dacia selon finition (connectivité absente sur certaines Spring, forum automobile-propre ; Journey seulement sur la Spring 2026), contrairement à Gemini (vérifié par Claude le 05/12/2026)"
               }
             }
           ]
@@ -164,6 +197,33 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "base thermique convertie; refroidissement passif par air sans circuit liquide"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]
@@ -214,6 +274,33 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme électrique MEB+ traction confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC en option à 990 € (go-electra.com) ; préconditionnement non confirmé (vérifié par Claude le 05/12/2026)"
               }
             },
             {
@@ -252,6 +339,33 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme électrique MEB+ traction confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC en option à 990 € (go-electra.com) ; préconditionnement non confirmé (vérifié par Claude le 05/12/2026)"
               }
             },
             {
@@ -290,6 +404,33 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme électrique MEB+ traction confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC en option à 990 € (go-electra.com) ; préconditionnement non confirmé (vérifié par Claude le 05/12/2026)"
               }
             }
           ]
@@ -350,6 +491,32 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "refroidissement liquide confirme par Renault sur Twingo Electric"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             },
             {
@@ -388,6 +555,36 @@
                 "confiance": "moyenne",
                 "source": "Automobile Propre (22/11/2025) : refroidissement par air, « absence de refroidissement liquide » ; L'argus (24/06/2026) classe la Twingo E-Tech en air passif",
                 "remarque": "batterie LFP 27,5 kWh refroidie par air, sans circuit liquide ni préconditionnement"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "absent",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "pas de PAC (automobile-propre.com) ; préchauffage batterie/habitacle par l'app et sièges chauffants en option (futura-sciences.com, tarif Renault CH) (vérifié par Claude le 05/12/2026)"
               }
             }
           ]
@@ -447,6 +644,35 @@
                 "confiance": "haute",
                 "source": "L'argus (24/06/2026) : air forcé par ventilateur ; documentation de maintenance Renault (ventilateur et électrovannes de refroidissement batterie)",
                 "remarque": "air pulsé par ventilateur entre les modules, aidé par la climatisation surtout en recharge rapide ; pas de circuit liquide"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "serie",
+                  "confiance": "faible"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC de série selon Gemini (brochure Renault ZOE) : la présence d'une PAC sur la Zoe est confirmée (dossiers techniques éduscol), mais pas « de série sur toutes les finitions » pour la ZE40 : confiance laissée faible"
               }
             },
             {
@@ -489,6 +715,34 @@
                 "confiance": "haute",
                 "source": "L'argus (24/06/2026) : air forcé par ventilateur ; documentation de maintenance Renault (ventilateur et électrovannes de refroidissement batterie)",
                 "remarque": "air pulsé par ventilateur entre les modules, aidé par la climatisation surtout en recharge rapide ; pas de circuit liquide"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]
@@ -547,6 +801,36 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "AmpR Small (ex-CMF-B EV) réservée à l'électrique mais issue de la base CMF-B"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "volant_chauffant": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC absente sur la finition Five (40 kWh), présente au-dessus : largus.fr (essai R5 Five, 2025) (vérifié par Claude le 05/12/2026)"
               }
             },
             {
@@ -588,6 +872,36 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "AmpR Small (ex-CMF-B EV) réservée à l'électrique mais issue de la base CMF-B"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "volant_chauffant": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC de série dès Techno (tarif Renault CH), absente seulement sur Five qui n'existe qu'en 40 kWh (largus.fr) ; la 52 kWh existe aussi en Evolution (renault.fr), donc préconditionnement (Google Maps dès Techno, largus.fr) laissé selon finition, contrairement à Gemini (vérifié par Claude le 05/12/2026)"
               }
             }
           ]
@@ -644,6 +958,36 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "AmpR Small (ex-CMF-B EV) réservée à l'électrique mais issue de la base CMF-B"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "volant_chauffant": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "FAQ renault.fr R4 : PAC « hors entrée de gamme », sièges et volant chauffants en packs hiver (la presse au lancement disait PAC de série) (vérifié par Claude le 05/12/2026)"
               }
             },
             {
@@ -685,6 +1029,36 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "AmpR Small (ex-CMF-B EV) réservée à l'électrique mais issue de la base CMF-B"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "volant_chauffant": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC sur Evolution 150 ch 52 kWh (fiche Caradisiac, tarif Renault CH, R4 Société) ; sièges/volant chauffants en packs hiver (FAQ renault.fr) (vérifié par Claude le 05/12/2026)"
               }
             }
           ]
@@ -746,6 +1120,33 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "base thermique convertie; refroidissement passif par air sans circuit liquide"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]
@@ -800,6 +1201,34 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme électrique MEB+ traction confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC en option : volkswagen-newsroom.com et ev-database.org ; sièges chauffants en option (evkx.net) ; préconditionnement non documenté (ev-database « No Data »), contrairement à Gemini (vérifié par Claude le 05/12/2026)"
               }
             },
             {
@@ -838,6 +1267,34 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme électrique MEB+ traction confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC en option : volkswagen-newsroom.com et ev-database.org ; sièges chauffants en option (evkx.net) ; préconditionnement non documenté (ev-database « No Data »), contrairement à Gemini (vérifié par Claude le 05/12/2026)"
               }
             }
           ]
@@ -895,6 +1352,31 @@
                 "refroidissement_batterie": "liquide",
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             },
             {
@@ -932,6 +1414,31 @@
                 "refroidissement_batterie": "liquide",
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]
@@ -985,6 +1492,32 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "gestion thermique liquide confirmee sur e-Soul (ventilation air uniquement sur gen. < 2020)"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "faible"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             },
             {
@@ -1023,6 +1556,32 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "gestion thermique liquide confirmee sur e-Soul (ventilation air uniquement sur gen. < 2020)"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "faible"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]
@@ -1081,6 +1640,33 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "base partagée avec la Casper thermique confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "inconnu"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC + chauffage batterie de série au Royaume-Uni, mais en option dans le dossier de presse Europe et versions « No Heat Pump » chez parkers.co.uk : selon marché / finition ; volant chauffant seulement en finition 02 (vérifié par Claude le 05/12/2026)"
               }
             },
             {
@@ -1119,6 +1705,33 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "base partagée avec la Casper thermique confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "inconnu"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC + chauffage batterie de série au Royaume-Uni, mais en option dans le dossier de presse Europe et versions « No Heat Pump » chez parkers.co.uk : selon marché / finition ; volant chauffant seulement en finition 02 (vérifié par Claude le 05/12/2026)"
               }
             }
           ]
@@ -1175,6 +1788,32 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "Gén 2 conçue « EV d'abord » mais toujours multi-énergie"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "faible"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             },
             {
@@ -1213,6 +1852,32 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "Gén 2 conçue « EV d'abord » mais toujours multi-énergie"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "faible"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             },
             {
@@ -1251,6 +1916,32 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "Gén 2 conçue « EV d'abord » mais toujours multi-énergie"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "serie",
+                  "confiance": "faible"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             },
             {
@@ -1289,6 +1980,32 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "Gén 2 conçue « EV d'abord » mais toujours multi-énergie"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "serie",
+                  "confiance": "faible"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]
@@ -1340,6 +2057,32 @@
                 "refroidissement_batterie": "liquide",
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "inconnu"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC seulement à partir de la finition Vision (absente sur Select / Trend / N Line) : automobile-propre.com, caroom.fr ; absente du rapport Gemini (vérifié par Claude le 05/12/2026)"
               }
             },
             {
@@ -1377,6 +2120,32 @@
                 "refroidissement_batterie": "liquide",
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "inconnu"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC seulement à partir de la finition Vision (absente sur Select / Trend / N Line) : automobile-propre.com, caroom.fr ; absente du rapport Gemini (vérifié par Claude le 05/12/2026)"
               }
             }
           ]
@@ -1437,6 +2206,34 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme électrique Heartect-e confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "serie",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "serie",
+                  "confiance": "faible"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC de série sur toute la gamme : Suzuki UK (cars.suzuki.co.uk/new-cars/electric-cars) et communiqué de lancement UK (wheels-alive.co.uk), vérifié par Claude le 05/12/2026 ; préconditionnement « présent » selon Gemini (Bevolt), non confirmé : la PAC gère la température de la batterie mais un préconditionnement avant recharge rapide n'est pas explicitement cité"
               }
             },
             {
@@ -1475,6 +2272,34 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme électrique Heartect-e confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "serie",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "serie",
+                  "confiance": "faible"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC de série sur toute la gamme : Suzuki UK (cars.suzuki.co.uk/new-cars/electric-cars) et communiqué de lancement UK (wheels-alive.co.uk), vérifié par Claude le 05/12/2026 ; préconditionnement « présent » selon Gemini (Bevolt), non confirmé : la PAC gère la température de la batterie mais un préconditionnement avant recharge rapide n'est pas explicitement cité"
               }
             }
           ]
@@ -1534,6 +2359,33 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "base thermique convertie; refroidissement passif par air sans circuit liquide"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]
@@ -1601,6 +2453,33 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme multi-énergie CMP / e-CMP confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC en option 400-500 € (annonces aramisauto.com, paruvendu.fr) (vérifié par Claude le 05/12/2026)"
               }
             },
             {
@@ -1639,6 +2518,33 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme multi-énergie CMP / e-CMP confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC de série sur Corsa et GS dans le tarif Stellantis France du 01/02/2024 ; la 136 ch 50 kWh la garde en option (vérifié par Claude le 05/12/2026)"
               }
             }
           ]
@@ -1696,6 +2602,32 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme multi-énergie CMP / e-CMP confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             },
             {
@@ -1737,6 +2669,33 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme multi-énergie CMP / e-CMP confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "communiqué Stellantis : PAC de série, mais une annonce aramisauto.com d'un Mokka 54 kWh GS 2026 la facture 450 € en option : laissé selon finition, contrairement à Gemini (vérifié par Claude le 05/12/2026)"
               }
             }
           ]
@@ -1789,6 +2748,32 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "refroidissement liquide confirme sur pack batterie Smart Car"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             },
             {
@@ -1827,6 +2812,30 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "refroidissement liquide confirme sur pack batterie Smart Car"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "inconnu"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]
@@ -1886,6 +2895,32 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "base thermique convertie; ventilation d'air forcé liée au système CVC"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "inconnu"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "absent",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "absent",
+                  "confiance": "haute"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]
@@ -1944,6 +2979,32 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "refroidissement liquide confirme sur pack batterie Smart Car"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]
@@ -2000,6 +3061,32 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "refroidissement liquide confirme sur documentation technique"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             },
             {
@@ -2038,6 +3125,30 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "refroidissement liquide confirme sur documentation technique"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "inconnu"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]
@@ -2095,6 +3206,32 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "base thermique convertie; ventilation d'air forcé liée au système CVC"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "inconnu"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "absent",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "absent",
+                  "confiance": "haute"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]
@@ -2152,6 +3289,33 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme multi-énergie CMP / e-CMP confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC en option (450 € chez caradisiac.com, annonces « + Pompe à chaleur »), de série sur GT Exclusive (tarif Peugeot) (vérifié par Claude le 05/12/2026)"
               }
             },
             {
@@ -2193,6 +3357,33 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme multi-énergie CMP / e-CMP confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC en option (450 € chez caradisiac.com, annonces « + Pompe à chaleur »), de série sur GT Exclusive (tarif Peugeot) (vérifié par Claude le 05/12/2026)"
               }
             }
           ]
@@ -2250,6 +3441,33 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme multi-énergie CMP / e-CMP confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC en option (450 € chez caradisiac.com, annonces « + Pompe à chaleur »), de série sur GT Exclusive (tarif Peugeot) (vérifié par Claude le 05/12/2026)"
               }
             },
             {
@@ -2291,6 +3509,33 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme multi-énergie CMP / e-CMP confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC en option (450 € chez caradisiac.com, annonces « + Pompe à chaleur »), de série sur GT Exclusive (tarif Peugeot) (vérifié par Claude le 05/12/2026)"
               }
             }
           ]
@@ -2357,6 +3602,32 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme dédiée uniquement électrique confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             },
             {
@@ -2402,6 +3673,32 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme dédiée uniquement électrique confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]
@@ -2454,6 +3751,32 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "refroidissement liquide confirme sur pack batterie Smart Car"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]
@@ -2508,6 +3831,34 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme multi-énergie CMP / e-CMP confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC de série sur toutes les finitions britanniques (whatcar.com Pop et Icon, expressandstar.com) ; sièges chauffants seulement sur La Prima (vérifié par Claude le 05/12/2026)"
               }
             }
           ]
@@ -2565,6 +3916,30 @@
                 "refroidissement_batterie": "liquide",
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "inconnu"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             },
             {
@@ -2602,6 +3977,30 @@
                 "refroidissement_batterie": "liquide",
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "inconnu"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             },
             {
@@ -2639,6 +4038,30 @@
                 "refroidissement_batterie": "liquide",
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "inconnu"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]
@@ -2698,6 +4121,36 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "AmpR Small (ex-CMF-B EV) réservée à l'électrique mais issue de la base CMF-B"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "serie",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "volant_chauffant": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC de série dès Engage, sièges et volant chauffants seulement sur Evolve : automobile-propre.com, nissan.co.uk, topgear.com (vérifié par Claude le 05/12/2026)"
               }
             },
             {
@@ -2736,6 +4189,36 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "AmpR Small (ex-CMF-B EV) réservée à l'électrique mais issue de la base CMF-B"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "serie",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "serie",
+                  "confiance": "faible"
+                },
+                "sieges_chauffants": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "volant_chauffant": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC de série dès Engage, sièges et volant chauffants seulement sur Evolve : automobile-propre.com, nissan.co.uk, topgear.com (vérifié par Claude le 05/12/2026) | préconditionnement de série selon automobile-propre.com, mais autoexpress.co.uk écrit l'inverse : confiance faible (vérifié par Claude le 05/12/2026)"
               }
             }
           ]
@@ -2794,6 +4277,36 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme électrique et refroidissement liquide de la batterie 35,5 kWh confirmés par la documentation Honda"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "volant_chauffant": {
+                  "valeur": "selon_finition",
+                  "confiance": "faible"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "concorde avec Gemini (brochure Honda e 2020, 05/12/2026), non revérifié"
               }
             }
           ]
@@ -2846,6 +4359,31 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "fondations et carrosserie dérivées du HR-V thermique"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]
@@ -2909,6 +4447,36 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "version thermique F56 convertie confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "serie",
+                  "confiance": "haute"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "absent",
+                  "confiance": "faible"
+                },
+                "sieges_chauffants": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "concorde avec Gemini (MINI, préparation de la batterie, 05/12/2026), non revérifié | PAC de série : communiqué BMW Group « The new MINI Cooper SE » ; pas de préconditionnement batterie dédié selon les propriétaires (insideevsforum) (vérifié par Claude le 05/12/2026)"
               }
             },
             {
@@ -2950,6 +4518,34 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme électrique J01 confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "faible"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "préparation de la batterie pour la recharge DC de série (MINI Connected Base, Operating System 9) : FAQ MINI ; volant chauffant = option SA 248 (FAQ MINI) ; PAC de série non confirmée (Gemini la dit de série) (vérifié par Claude le 05/12/2026)"
               }
             },
             {
@@ -2991,6 +4587,34 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme électrique J01 confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "faible"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "préparation de la batterie pour la recharge DC de série (MINI Connected Base, Operating System 9) : FAQ MINI ; volant chauffant = option SA 248 (FAQ MINI) ; PAC de série non confirmée (Gemini la dit de série) (vérifié par Claude le 05/12/2026)"
               }
             }
           ]
@@ -3045,6 +4669,34 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme électrique J01 confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "faible"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "préparation de la batterie pour la recharge DC de série (MINI Connected Base, Operating System 9) : FAQ MINI ; volant chauffant = option SA 248 (FAQ MINI) ; PAC de série non confirmée (Gemini la dit de série) (vérifié par Claude le 05/12/2026)"
               }
             },
             {
@@ -3086,6 +4738,34 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme électrique J01 confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "faible"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "préparation de la batterie pour la recharge DC de série (MINI Connected Base, Operating System 9) : FAQ MINI ; volant chauffant = option SA 248 (FAQ MINI) ; PAC de série non confirmée (Gemini la dit de série) (vérifié par Claude le 05/12/2026)"
               }
             }
           ]
@@ -3143,6 +4823,31 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme électrique MEB+ traction confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             },
             {
@@ -3181,6 +4886,31 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme électrique MEB+ traction confirmée"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]
@@ -3242,6 +4972,182 @@
                 "confiance": "haute",
                 "source": "vérifié par Bernard (26/11/2026)",
                 "remarque": "plateforme du Puma thermique adaptée pour l'électrique"
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "remarque": "PAC absente selon Gemini (FAQ Ford Puma Gen-E, 05/12/2026), non revérifié"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "marque_id": "geely",
+      "marque_nom": "Geely",
+      "feeling_marque": 40.5,
+      "modeles": [
+        {
+          "id": "geely_e2",
+          "nom_canonique": "E2 (EX2)",
+          "segment": "B",
+          "type_ev": "100% EV exclusif",
+          "alias_scraping": [
+            "e2",
+            "geely e2",
+            "ex2",
+            "geely ex2",
+            "xingyuan"
+          ],
+          "variantes": [
+            {
+              "variante_id": "geely_e2_35kwh",
+              "nom_variante": "E2 Pro (35 kWh LFP)",
+              "generation": "Gén 1 (Europe 2026+)",
+              "mots_cles": [
+                "pro"
+              ],
+              "donnees_techniques": {
+                "batterie_utile_kwh": 34.28,
+                "autonomie_wltp_km": 252,
+                "temps_charge_10_80_min": 27,
+                "puissance_dc_max_kw": 60,
+                "conso_wltp_theorique_kwh_100km": 13.6,
+                "puissance_charge_moyenne_10_80_kw": 53.3,
+                "puissance_moteur_kw": 60
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "11h50",
+                "temps_minutes": 710.0,
+                "temps_heures_decimales": 11.83,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 105.0,
+                "nb_arrets": 7,
+                "nb_etapes_raccourcies": 7,
+                "pause_supplementaire_min": 75.0,
+                "autonomie_autoroute_km": 168.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "GEA (Global Intelligent New Energy Architecture)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "geely.com (fiche EX2 : « liquid-cooled battery system » ; architecture GEA) — ajout Claude 27/11/2026, à vérifier par Bernard",
+                "remarque": "GEA est une architecture multi-énergie (BEV, PHEV, EREV), mais l'E2 n'existe qu'en électrique (propulsion, frunk, plancher batterie CTB) : classée dédiée, à confirmer. 10-80 % estimé à 27 min (20-80 % mesuré 23 min, plateau ~58 kW)."
+              },
+              "source_donnees": "brochure DE via rouleur-electrique.fr (batterie utile, WLTP, puissance), électrive.com essai 24/09/2026 (courbe DC mesurée : 20-80 % en 23 min), ev-database.org — à vérifier par Bernard",
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "geely_e2_47kwh",
+              "nom_variante": "E2 Max / Ultra (47 kWh LFP)",
+              "generation": "Gén 1 (Europe 2026+)",
+              "mots_cles": [
+                "max",
+                "ultra"
+              ],
+              "donnees_techniques": {
+                "batterie_utile_kwh": 45.72,
+                "autonomie_wltp_km": 345,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 80,
+                "conso_wltp_theorique_kwh_100km": 13.25,
+                "puissance_charge_moyenne_10_80_kw": 68.6,
+                "puissance_moteur_kw": 85
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h49",
+                "temps_minutes": 649.5,
+                "temps_heures_decimales": 10.82,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 44.5,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 4,
+                "pause_supplementaire_min": 44.5,
+                "autonomie_autoroute_km": 230.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "GEA (Global Intelligent New Energy Architecture)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "geely.com (fiche EX2 : « liquid-cooled battery system » ; architecture GEA) — ajout Claude 27/11/2026, à vérifier par Bernard",
+                "remarque": "GEA est une architecture multi-énergie (BEV, PHEV, EREV), mais l'E2 n'existe qu'en électrique (propulsion, frunk, plancher batterie CTB) : classée dédiée, à confirmer. 10-80 % estimé à 28 min (20-80 % mesuré 23,5 min, plateau ~78 kW)."
+              },
+              "source_donnees": "brochure DE via rouleur-electrique.fr (batterie utile, WLTP, puissance), électrive.com essai 24/09/2026 (courbe DC mesurée : 20-80 % en 23 min), ev-database.org — à vérifier par Bernard",
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
             }
           ]

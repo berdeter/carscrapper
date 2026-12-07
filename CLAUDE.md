@@ -10,12 +10,19 @@ Langue du projet : français (code commenté, messages, documentation).
 seuls `variante_id` et prix neuf y sont stockés, le reste est relu dans le catalogue par `references.py`).
 Aucune référence en dur dans le code : l'estimateur refuse de tourner (`MissingReferenceError`) tant qu'un segment n'en a pas.
 `Indice Opportunité` = prix estimé / prix demandé ; **< 1 : mieux vaut acheter la référence neuve.**
-Prix estimé = prix neuf de la référence × coef. électrique (simulation 1000 km) × coef. âge/km × coef. marque × coef. SoH.
+Prix estimé = prix neuf de la référence × coef. électrique (simulation 1000 km) × coef. âge/km × coef. marque
+× coef. plateforme × coef. SoH × coef. hiver.
 
 - Coef. Plateforme : champ `plateforme` de chaque variante (dediee 1,00 / multi_energie 0,95 / convertie 0,90, ×0,95 si batterie « air passif »),
   relatif à la plateforme de la variante de référence du segment. Chaque `plateforme` indique sa `source` et sa `confiance`
   (vérifiées par Bernard le 26/11/2026) : documenter la source de toute nouvelle valeur.
 - Coef. SoH : SoH mesuré / SoH attendu pour l'âge. L'usure normale est déjà dans la décote d'âge : ne pas la compter deux fois.
+- Coef. Hiver : champ `hiver` de chaque variante (chimie NMC/LFP, pompe à chaleur, préconditionnement batterie, sièges,
+  volant et pare-brise chauffants, préclimatisation à distance). **Bonus seul** (max +4 %, `winter_max_bonus`), non relatif
+  à la référence : ne comptent que « serie » (et NMC) de confiance haute ou moyenne ; option / selon finition / inconnu = 0,
+  car invérifiable sur l'annonce. Relu dans `models.json` à chaque estimation (`estimate.bat` suffit). Données initiales
+  du 05/12/2026 : PAC / préconditionnement vérifiés sur le web pour les modèles des annonces (sources dans `remarque`),
+  le reste écrit de mémoire et à vérifier. Un rapport d'IA externe (Gemini) n'est pas une source : vérifier chaque « série ».
 - Variante incertaine : valorisée au **pire cas** parmi `variantes_possibles`.
 - Road trip (temps perdu vs thermique) : OK < 30 min, Long < 60, Très long ≤ 90, Rédhibitoire > 90 ; exclusion en segment B seulement.
 - Segment A = voiture urbaine pour un usage différent (sorties occasionnelles, recharge sur bornes pendant les courses) : le road trip y est indicatif.
@@ -31,6 +38,7 @@ et se rejoue seule, sans refaire les précédentes :
 | `data/catalog_matches.json` | match | (marque_id, modele_id) ou raison du rejet |
 | `data/resolution_log.json` | resolve | variante choisie, méthode, `pool_ids`, empreinte d'entrée |
 | `data/resolved_cars.json` | resolve | cache final (TinyDB) lu par l'estimateur |
+| `data/offer_reviews.json` | `review.bat` (`offer_review.py`) | revues IA par annonce, lues par l'estimateur (colonnes « Revue IA ») |
 | `data/references.json` | `set_reference_variant.bat` | voitures de référence choisies (conservé par `reset-all`) |
 | `output/best_ev_opportunities.xlsx` / `.csv` | estimateur | résultat à consulter |
 | `models.json` | à la main + simulateur | référentiel modèles/variantes et simulations 1000 km |
@@ -39,6 +47,17 @@ et se rejoue seule, sans refaire les précédentes :
 Tous les chemins viennent de `src/paths.py` (indépendants du dossier courant) : sources et référentiels à la racine,
 état du pipeline dans `data/`, résultats dans `output/` (tous deux non versionnés). Les cas d'usage
 courants sont dans `batch/` : voir `batch/LISEZMOI.txt` avant d'en ajouter un.
+
+## Revue d'une offre (`src/offer_review.py`, `batch/review.bat`)
+
+Hors pipeline : écrit `data/offer_reviews.json` (clé = URL normalisée, `review_store.url_key`) et
+`output/reviews/`. Une revue mémorisée n'est pas refaite sans `--force`. `MarketEstimator` lit ce magasin via
+`review_store.summary` pour les colonnes « Revue IA » : **affichage seul, jamais dans le calcul de l'indice**. Contexte relu dans l'export CSV,
+`data/resolved_cars.json` et `models.json` (équipement hiver crédité / non crédité, mêmes règles que l'estimateur :
+garder `winter_split` aligné sur `MarketEstimator._winter_items`). Appel direct de l'API Ollama `/api/chat` avec
+un schéma JSON (`format`), sans LangChain. Garde-fou : tout point dont la `citation` est introuvable dans le texte
+de la page est écarté (`check_points`) ; ne pas l'assouplir. Le texte réellement envoyé au modèle est conservé
+(`*.page.txt`) pour vérifier un rapport.
 
 ## Responsabilités (une seule place par règle)
 

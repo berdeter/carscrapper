@@ -2,13 +2,13 @@
   "metadata": {
     "description": "Classification des marques automobiles couramment vendues sur le marché de l'occasion en Belgique (2026)",
     "axes": {
-      "origine_geopolitique": "Zone d'origine historique/capitale : UE, Near-shore (UK/Suisse), Corée du Sud, Japon, Chine, USA",
+      "origine_geopolitique": "Zone d'origine historique/capitale : UE, Near-shore (UK/Suisse), Corée du Sud, Japon, Chine, USA. Note /100 : UE 100, Near-shore 85, Japon/Corée du Sud 80, USA 50, Chine 20",
       "origine_capitaux": "Zone du groupe actionnaire majoritaire (ex: Volvo = origine UE, capitaux Chine)",
       "groupe": "Groupe industriel ou alliance mère",
       "caractere_principal": "Positionnement principal : Low-cost, Généraliste, Généraliste+, Premium, Luxe, Sport",
       "caracteres_secondaires": "Nuances supplémentaires de positionnement",
       "specialisation_ev": "Niveau d'électrification : 100% EV, Multi-énergie (EV fort), Multi-énergie (Hybride fort), Thermique/Hybride léger",
-      "presence_reseau_belgique": "Densité du réseau SAV en Belgique : Très forte, Forte, Moyenne, Émergente, Faible/Niche",
+      "presence_reseau_belgique": "Densité du réseau SAV en Belgique : Très forte (100), Forte (85), Moyenne (60), Émergente (40), Faible/Niche",
       "reputation_fiabilite": "Réputation de fiabilité globale en occasion (études Consumer Reports, ADAC, Test Achats, WhatCar) : Excellente, Bonne, Moyenne, Délicate, Trop récente",
       "score_fiabilite": "Note indicative sur 5 (5 = référence du marché, 1 = pannes fréquentes / coûteuses, null = recul insuffisant)",
       "feeling_global": {
@@ -24,7 +24,7 @@
       },
       "maturite_ev": "Qualité de l'expérience électrique vécue par les propriétaires : logiciel, appli, gestion et puissance de charge, planification d'itinéraire. Score = 50 + NPS/2, NPS = % recommandent - % déconseillent (étude USCALE). 'nature' : mesure (marque publiée), estimation (proxy de groupe/plateforme, à vérifier), neutre (aucune donnée = 50)."
     },
-    "version": "v3.1 (2026-11-24) : ajout de l'axe maturité EV, nouvelle pondération"
+    "version": "v3.2 (2026-11-27) : ajout de Geely (première marque chinoise), notes Chine et réseau « Émergente » ; v3.1 (2026-11-24) : ajout de l'axe maturité EV, nouvelle pondération"
   },
   "marques": [
     {
@@ -610,6 +610,39 @@
         "source": "USCALE EV Satisfaction Study 2026 (DACH, 4 004 conducteurs, VE ≤ 3 ans) : 51 % / 19 % (10e)",
         "points_cles": "appli et puissance de charge critiquées"
       }
+    },
+    {
+      "id": "geely",
+      "nom": "Geely",
+      "pays_origine": "Chine",
+      "origine_geopolitique": "Chine",
+      "origine_capitaux": "Chine",
+      "groupe": "Zhejiang Geely Holding Group",
+      "caractere_principal": "Généraliste",
+      "caracteres_secondaires": [
+        "Low-cost"
+      ],
+      "specialisation_ev": "Multi-énergie (EV fort)",
+      "presence_reseau_belgique": "Émergente",
+      "reputation_fiabilite": "Trop récente",
+      "score_fiabilite": null,
+      "feeling_global": {
+        "score": 40.5,
+        "verdict": "Peu adapté",
+        "details": {
+          "fiabilite_100": 50.0,
+          "reseau_100": 40.0,
+          "geopolitique_100": 20.0,
+          "maturite_ev_100": 50.0
+        },
+        "score_v3": 39.0
+      },
+      "maturite_ev": {
+        "score": 50.0,
+        "nature": "neutre",
+        "source": "aucune donnée (marque Geely Auto lancée en Europe en 2026, absente des études USCALE)"
+      },
+      "remarques": "Ajout 27/11/2026 (Claude, à vérifier par Bernard). Lancement Benelux en mars 2026 (E5, Starray EM-i), E2 en concession depuis septembre 2026 ; ~24 points de vente/SAV Benelux en sept. 2026. Fiabilité : aucun recul, notée neutre (50). Géopolitique Chine = 20 et réseau « Émergente » = 40 fixés par Bernard le 27/11/2026. Sous le seuil 55 du BrandFilter : annonces filtrées."
     }
   ]
 }

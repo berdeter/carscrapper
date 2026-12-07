@@ -17,3 +17,5 @@ BRANDS = ROOT / "classification_marques_belgique-v3.json"
 RESOLVED_DB = DATA_DIR / "resolved_cars.json"
 REFERENCES = DATA_DIR / "references.json"   # voitures de référence choisies (batch\set_reference_variant.bat)
 EXPORT_BASENAME = "best_ev_opportunities"
+OFFER_REVIEWS = DATA_DIR / "offer_reviews.json"   # revues d'offres par IA (batch\review.bat)
+REVIEWS_DIR = OUTPUT_DIR / "reviews"               # rapports Markdown des revues

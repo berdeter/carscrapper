@@ -3,12 +3,18 @@
 Le catalogue se charge par clics successifs sur « Afficher plus » : on pilote Chromium (Playwright), puis
 on analyse le HTML final (`_parse_cards`, fonction pure).
 
+Piège (constaté le 05/12/2026) : le bouton « Afficher plus » reste affiché quand tous les résultats filtrés
+sont déjà chargés, et un clic de plus charge alors la page 2 du catalogue NON filtré (URL « ?page=2 » sans
+filtres : thermiques, utilitaires, toute la Belgique). On lit donc le total annoncé par le site
+(« (N Véhicules d'occasion) »), on arrête les clics dès que N cartes sont chargées et on ne garde que les
+N premières cartes.
+
 Ce scraper ne fait ni cache, ni filtrage par référentiel, ni résolution de variante : ces étapes
 appartiennent au pipeline (raw_listings.json, match, resolve).
 """
 import json
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
@@ -33,17 +39,18 @@ class SpoticarScraper(CarScraperBase):
     def scrape_base_data(self, max_pages: int = 200) -> List[CarListing]:
         """`max_pages` = nombre de lots de cartes chargés (1 lot initial + max_pages-1 clics)."""
         print("[Spoticar] Chargement du catalogue complet (clics sur 'Afficher plus')...")
-        html = self._load_catalog_html(max_pages)
-        listings = self._parse_cards(html)
+        html, total = self._load_catalog_html(max_pages)
+        listings = self._parse_cards(html, limit=total)
         print(f"[Spoticar] Total : {len(listings)} véhicules extraits.")
         return listings
 
     # ------------------------------------------------------------------
     # Navigateur
     # ------------------------------------------------------------------
-    def _load_catalog_html(self, max_pages: int) -> str:
-        """HTML de la page après chargement. En cas d'erreur de navigation, renvoie ce qui est déjà chargé
-        (des résultats partiels valent mieux que rien : le pipeline les fusionne dans raw_listings.json)."""
+    def _load_catalog_html(self, max_pages: int) -> Tuple[str, Optional[int]]:
+        """(HTML de la page après chargement, total annoncé par le site ou None). En cas d'erreur de navigation,
+        renvoie ce qui est déjà chargé (des résultats partiels valent mieux que rien : le pipeline les fusionne
+        dans raw_listings.json)."""
         with sync_playwright() as p:
             browser = p.chromium.launch(
                 headless=self.headless,
@@ -57,18 +64,24 @@ class SpoticarScraper(CarScraperBase):
                 )
                 context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
                 page = context.new_page()
+                total = None
                 try:
                     page.goto(self.URL, wait_until="domcontentloaded", timeout=60000)
                     self._dismiss_cookies(page)
                     self._wait_for_cards(page)
-                    self._load_more(page, max(0, max_pages - 1))
+                    total = self._announced_total(page)
+                    if total is None:
+                        print("[Spoticar] Avertissement : total de résultats introuvable, pas de garde-fou sur les clics.")
+                    else:
+                        print(f"[Spoticar] Le site annonce {total} véhicule(s) pour les filtres demandés.")
+                    self._load_more(page, max(0, max_pages - 1), total)
                 except Exception as e:
                     print(f"[Spoticar] Erreur lors de la navigation : {e}")
                     try:
                         page.screenshot(path="spoticar_debug.png")
                     except Exception:
                         pass
-                return page.content()
+                return page.content(), total
             finally:
                 browser.close()
 
@@ -94,12 +107,34 @@ class SpoticarScraper(CarScraperBase):
         except Exception:
             print("[Spoticar] Avertissement : délai d'attente initial dépassé, tentative de lecture...")
 
+    TOTAL_RE = re.compile(r"\(\s*(\d[\d\s.\u202f\xa0]*)\s*v[ée]hicules?", re.IGNORECASE)
+
+    @classmethod
+    def _total_from_text(cls, text: str) -> Optional[int]:
+        """Total annoncé dans « Nos voitures d'occasion (10 Véhicules d'occasion) » (fonction pure)."""
+        m = cls.TOTAL_RE.search(text or "")
+        if not m:
+            return None
+        digits = re.sub(r"\D", "", m.group(1))
+        return int(digits) if digits else None
+
+    @classmethod
+    def _announced_total(cls, page) -> Optional[int]:
+        try:
+            return cls._total_from_text(page.inner_text("body"))
+        except Exception:
+            return None
+
     @staticmethod
-    def _load_more(page, clicks: int) -> int:
-        """Clique sur « Afficher plus » jusqu'à `clicks` fois. S'arrête proprement quand le bouton disparaît
-        (fin du catalogue). Renvoie le nombre de clics effectués."""
+    def _load_more(page, clicks: int, total: Optional[int] = None) -> int:
+        """Clique sur « Afficher plus » jusqu'à `clicks` fois. S'arrête quand le bouton disparaît (fin du
+        catalogue) ou dès que `total` cartes sont chargées : au-delà, le site charge le catalogue non filtré.
+        Renvoie le nombre de clics effectués."""
         done = 0
         for _ in range(clicks):
+            if total is not None and page.locator("div.vehicle-card").count() >= total:
+                print(f"[Spoticar] Les {total} véhicule(s) annoncés sont chargés : arrêt des clics.")
+                break
             page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
             btn = page.locator("button#see-more-results").first
             try:
@@ -121,10 +156,14 @@ class SpoticarScraper(CarScraperBase):
     # ------------------------------------------------------------------
     # Analyse du HTML (pure, testable hors navigateur)
     # ------------------------------------------------------------------
-    def _parse_cards(self, html: str) -> List[CarListing]:
+    def _parse_cards(self, html: str, limit: Optional[int] = None) -> List[CarListing]:
+        """`limit` : ne garder que les `limit` premières cartes (les suivantes viennent du catalogue non filtré)."""
         soup = BeautifulSoup(html, "html.parser")
         cards = soup.find_all("div", class_="vehicle-card")
         print(f"[Spoticar] {len(cards)} cartes de véhicules trouvées.")
+        if limit is not None and len(cards) > limit:
+            print(f"[Spoticar] {len(cards) - limit} carte(s) hors filtres ignorée(s) (au-delà des {limit} annoncés).")
+            cards = cards[:limit]
 
         listings: List[CarListing] = []
         seen_urls = set()

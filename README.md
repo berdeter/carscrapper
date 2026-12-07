@@ -57,15 +57,36 @@ Les cas courants sont dans `batch\` (détails dans [`batch/LISEZMOI.txt`](batch/
 
 | Batch | Usage |
 |---|---|
-| `full.bat` | scraping complet → estimation |
+| `full.bat` | scraping complet → estimation → revue IA des meilleures offres (`--no-review` pour s'en passer) |
 | `update.bat` | mise à jour rapide (premières pages) |
 | `replay.bat` | rejeu hors ligne après modification de `models.json` ou des règles |
 | `estimate.bat` | estimation seule |
 | `set_reference_variant.bat` | choix des voitures de référence (voir plus haut) |
 | `reset-all.bat` | archive les annonces et repart de zéro |
+| `review.bat "<url>"` / `review.bat --top 10` | revue d'offres par IA locale (Ollama) : points positifs / négatifs absents de l'évaluation, repris dans l'Excel |
 
 Les annonces collectées (`data/`) et les résultats (`output/`) ne sont **pas** versionnés : un nouveau clone
 commence par `batch\full.bat`.
+
+## Revue d'une offre par IA locale (facultatif)
+
+`batch\review.bat "<url>"` lit la page d'une annonce et demande à un modèle **local** (Ollama) ce qu'elle dit
+et que l'indice ignore : accident ou réparation, options au-delà de la variante, garantie, conditions de vente...
+Chaque point cite la page mot pour mot ; une citation introuvable écarte le point (hallucination probable).
+Des mots signal (accident, Car-Pass, ex-leasing...) sont aussi repérés sans IA. Rapport : `output/reviews/`.
+
+`batch\review.bat --top 10` (option `--segment A|B`) traite les 10 meilleures offres de la liste. Chaque revue est
+mémorisée dans `data/offer_reviews.json` et n'est pas refaite (`--force` pour la refaire) ; l'estimation qui suit
+ajoute à l'Excel les colonnes « Revue IA » (nombre de points, en rouge si un point négatif est fort),
+« Revue IA : points clés » et un lien vers le rapport. L'indice d'opportunité n'est pas modifié.
+
+`batch\full.bat` enchaîne automatiquement cette revue pour les 5 meilleures offres de chaque segment
+(`--review-top N` pour en changer). Elle est sautée sans erreur si Ollama est injoignable ; `full.bat --no-review`
+ou la variable `CARSCRAPPER_REVIEW=0` la désactivent.
+
+- Ollama : variable `OLLAMA_BASE_URL` (ou `--ollama-url`), modèle `CARSCRAPPER_REVIEW_MODEL` (ou `--model`),
+  par défaut `gemma4:12b`, qui tient dans 12 Go de VRAM : `ollama pull gemma4:12b` sur la machine Ollama.
+- Site qui bloque la lecture : copier le texte de l'annonce dans un fichier et ajouter `--text-file page.txt`.
 
 ## Organisation
 
@@ -75,6 +96,7 @@ commence par `batch\full.bat`.
 - `src/variant_resolver.py`, `src/spec_hints.py` : identification de la variante.
 - `src/market_estimator.py` : valorisation et export Excel.
 - `src/references.py` : voitures de référence par segment (`data/references.json`).
+- `src/offer_review.py` : revue d'une offre par IA locale (`batch/review.bat`).
 - `models.json` : référentiel des modèles et variantes (données techniques, plateforme, simulations 1 000 km).
 - `classification_marques_belgique-v3.json` : scores de marque.
 - `CLAUDE.md` : conventions et pièges, pour les assistants de code comme pour les humains.

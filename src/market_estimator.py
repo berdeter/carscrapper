@@ -13,6 +13,7 @@ from openpyxl.utils import get_column_letter
 import pandas as pd
 
 import paths
+import review_store
 from references import MissingReferenceError, load_catalog, resolve_references
 
 
@@ -36,6 +37,8 @@ class MarketEstimator:
       soh_factor_max: float = 1.10,
       platform_factors: Optional[Dict[str, float]] = None,
       passive_cooling_factor: float = 0.95,
+      winter_max_bonus: float = 0.04,
+      winter_weights: Optional[Dict[str, float]] = None,
       catalog_path: str | Path = paths.CATALOG,
       references_path: str | Path = paths.REFERENCES,
   ):
@@ -63,6 +66,11 @@ class MarketEstimator:
                                dediee 1,00 ; multi_energie 0,95 ; convertie 0,90 (compromis d'implantation et de
                                refroidissement de la batterie, vieillissement plus rapide).
       passive_cooling_factor : multiplicateur supplémentaire si la batterie n'a pas de refroidissement actif ("air passif").
+      winter_max_bonus       : bonus maximal du Coef. Hiver (variante équipée de tout ce qui aide en hiver).
+      winter_weights         : poids de chaque élément du champ `hiver` de models.json (somme 1). Ne comptent que
+                               les équipements « serie » (et la chimie NMC) de confiance haute ou moyenne.
+    Coef. Hiver = 1 + winter_max_bonus × score hiver (0 à 1) : un BONUS seul, jamais un malus, et non relatif à la
+    référence. Un équipement en option, selon la finition, inconnu ou de confiance faible ne rapporte rien.
     Coef. Plateforme = qualité de la plateforme de la voiture / qualité de celle de la référence du segment
     (comme le coef. marque) ; plateforme inconnue -> 1,0.
     Coefficient SoH : SoH mesuré / SoH attendu pour l'âge. Seul l'écart à l'usure normale compte (l'usure
@@ -86,6 +94,8 @@ class MarketEstimator:
     self.soh_factor_max = soh_factor_max
     self.platform_factors = platform_factors or {"dediee": 1.00, "multi_energie": 0.95, "convertie": 0.90}
     self.passive_cooling_factor = passive_cooling_factor
+    self.winter_max_bonus = winter_max_bonus
+    self.winter_weights = winter_weights or dict(self.WINTER_WEIGHTS)
     self.roadtrip_ok_lost_min = roadtrip_ok_lost_min
     self.roadtrip_long_lost_min = roadtrip_long_lost_min
     self.roadtrip_min_range_km = roadtrip_min_range_km
@@ -95,6 +105,13 @@ class MarketEstimator:
     self.brand_feelings: Dict[str, float] = self._load_brand_feelings()
     # Lève MissingReferenceError tant qu'une référence de segment n'est pas choisie : pas d'estimation sans elle.
     self.REFERENCE_BENCHMARKS = self._load_benchmarks(Path(catalog_path), Path(references_path))
+    # Équipement hiver relu dans le catalogue à chaque estimation (comme les références) : une correction de
+    # models.json se voit avec estimate.bat, sans rejouer resolve.
+    self.winter_by_variant: Dict[str, Dict[str, Any]] = {
+        v["variante_id"]: v.get("hiver") or {}
+        for b in load_catalog(Path(catalog_path)).get("catalogue_filtrage", [])
+        for m in b.get("modeles", []) for v in m.get("variantes", []) if v.get("variante_id")
+    }
 
   @staticmethod
   def _normalize_brand(name: Any) -> str:
@@ -295,6 +312,9 @@ class MarketEstimator:
       flat["plateforme_type"] = plat.get("type")
       flat["plateforme_label"] = self._platform_label(plat)
       flat["platform_quality"] = self._platform_quality(plat)
+      hiver = self.winter_by_variant.get(var_obj.get("variante_id")) or var_obj.get("hiver") or {}
+      flat["winter_score"] = self._winter_score(hiver)
+      flat["hiver_label"] = self._winter_label(hiver)
       if not flat["variante_resolue_flag"] and flat["nb_variantes_possibles"] > 1:
         flat["variante_nom"] = (
             f"? {flat['nb_variantes_possibles']} possibles, pire cas : {var_obj.get('nom_variante')}"
@@ -339,6 +359,46 @@ class MarketEstimator:
     if plat.get("confiance") == "faible":
       label += " (?)"
     return label
+
+  # Poids des éléments du champ `hiver` (somme 1) : la technique (autonomie et recharge par temps froid) pèse
+  # plus que le confort.
+  WINTER_WEIGHTS = {
+      "pompe_a_chaleur": 0.35,
+      "preconditionnement_batterie": 0.25,
+      "chimie_batterie": 0.15,
+      "sieges_chauffants": 0.08,
+      "volant_chauffant": 0.07,
+      "pare_brise_chauffant": 0.05,
+      "preclimatisation_distance": 0.05,
+  }
+  WINTER_LABELS = {
+      "pompe_a_chaleur": "PAC", "preconditionnement_batterie": "précond.", "chimie_batterie": "NMC",
+      "sieges_chauffants": "sièges", "volant_chauffant": "volant", "pare_brise_chauffant": "pare-brise",
+      "preclimatisation_distance": "préclim.",
+  }
+  WINTER_TRUSTED = ("haute", "moyenne")
+
+  def _winter_items(self, hiver: Dict[str, Any]) -> List[str]:
+    """Éléments du champ `hiver` qui comptent : « serie » (ou chimie NMC), de confiance haute ou moyenne."""
+    found = []
+    for item in self.winter_weights:
+      e = (hiver or {}).get(item)
+      if not isinstance(e, dict) or e.get("confiance") not in self.WINTER_TRUSTED:
+        continue
+      wanted = "nmc" if item == "chimie_batterie" else "serie"
+      if str(e.get("valeur", "")).lower() == wanted:
+        found.append(item)
+    return found
+
+  def _winter_score(self, hiver: Dict[str, Any]) -> float:
+    """Score hiver de 0 à 1 (somme des poids des éléments qui comptent)."""
+    return round(min(1.0, sum(self.winter_weights[i] for i in self._winter_items(hiver))), 3)
+
+  def _winter_label(self, hiver: Dict[str, Any]) -> Optional[str]:
+    if not hiver:
+      return None
+    items = self._winter_items(hiver)
+    return ", ".join(self.WINTER_LABELS.get(i, i) for i in items) if items else "—"
 
   @staticmethod
   def _sim_cost(variant: Dict[str, Any]) -> float:
@@ -451,9 +511,13 @@ class MarketEstimator:
     ref_q = self._platform_quality(bench.get("ref_plateforme") or {})
     platform_factor = round(float(car_q) / ref_q, 3) if pd.notnull(car_q) and ref_q else 1.0
 
+    # Facteur hiver : bonus seul, non relatif à la référence (voir __init__)
+    w_score = pd.to_numeric(row.get("winter_score"), errors="coerce")
+    winter_factor = round(1.0 + self.winter_max_bonus * float(w_score), 3) if pd.notnull(w_score) else 1.0
+
     def estimate(ev: Optional[float]) -> Optional[float]:
       return None if ev is None else round(
-          ref_price * ev * usage_factor * brand_factor * platform_factor * soh_factor, 0)
+          ref_price * ev * usage_factor * brand_factor * platform_factor * soh_factor * winter_factor, 0)
 
     estimated_price = estimate(ev_factor)
     estimated_price_best = estimate(ev_factor_best)
@@ -491,6 +555,7 @@ class MarketEstimator:
         "brand_factor": brand_factor,
         "platform_factor": platform_factor,
         "soh_factor": soh_factor,
+        "winter_factor": winter_factor,
         "estimated_price": estimated_price,
         "opportunity_ratio": opp_ratio,
         "opportunity_ratio_best": opp_ratio_best if uncertain else None,
@@ -553,6 +618,17 @@ class MarketEstimator:
         by=["opportunity_ratio", "price"], ascending=[False, True], na_position="last"
     )
 
+    # Revues IA d'offres (batch\\review.bat) : simple affichage, n'entre PAS dans le calcul de l'indice.
+    reviews = review_store.load_reviews()
+    rev = pd.DataFrame(
+        [review_store.summary(reviews.get(review_store.url_key(u))) if isinstance(u, str) else review_store.summary(None)
+         for u in df["url"]],
+        index=df.index,
+    )
+    df = pd.concat([df, rev], axis=1)
+    if verbose and reviews:
+      print(f"🤖 {int(rev['revue_ia'].notna().sum())} offre(s) avec une revue IA (data/offer_reviews.json).")
+
     key_columns = [
         "norm_brand",
         "norm_model",
@@ -576,11 +652,16 @@ class MarketEstimator:
         "plateforme_label",
         "platform_factor",
         "soh_factor",
+        "hiver_label",
+        "winter_factor",
         "estimated_price",
         "price",
         "opportunity_ratio",
         "opportunity_ratio_best",
         "fiabilite",
+        "revue_ia",
+        "revue_points",
+        "revue_rapport",
         "source",
         "url",
     ]
@@ -610,11 +691,16 @@ class MarketEstimator:
         "plateforme_label": "Plateforme",
         "platform_factor": "Coef. Plateforme",
         "soh_factor": "Coef. SoH",
+        "hiver_label": "Équipement hiver",
+        "winter_factor": "Coef. Hiver",
         "estimated_price": "Prix Estimé (€)",
         "price": "Prix Demandé (€)",
         "opportunity_ratio": "Indice Opportunité",
         "opportunity_ratio_best": "Indice si meilleure variante",
         "fiabilite": "Fiabilité",
+        "revue_ia": "Revue IA",
+        "revue_points": "Revue IA : points clés",
+        "revue_rapport": "Rapport revue",
         "source": "Source",
         "url": "Lien Annonce",
     }
@@ -652,6 +738,7 @@ class MarketEstimator:
         bottom=Side(style="thin", color="D9D9D9"),
     )
 
+    review_levels = list(df["revue_niveau"]) if "revue_niveau" in df.columns else []
     headers = list(export_df.columns)
     ws.append(headers)
 
@@ -711,6 +798,7 @@ class MarketEstimator:
             "Coef. Marque",
             "Coef. Plateforme",
             "Coef. SoH",
+            "Coef. Hiver",
         ]:
           cell.number_format = "0.000"
           cell.alignment = Alignment(horizontal="right", vertical="center")
@@ -764,6 +852,20 @@ class MarketEstimator:
             cell.hyperlink = val
             cell.font = link_font
           cell.alignment = Alignment(horizontal="center", vertical="center")
+        elif col_name == "Revue IA":
+          niveau = review_levels[row_idx - 2] if row_idx - 2 < len(review_levels) else None
+          bg, fg = {"alerte": ("FFC7CE", "9C0006"), "favorable": ("C6EFCE", "006100"),
+                    "neutre": ("FFEB9C", "9C6500")}.get(niveau, (None, None))
+          if bg:
+            cell.fill = PatternFill(start_color=bg, end_color=bg, fill_type="solid")
+            cell.font = Font(name="Calibri", size=11, bold=True, color=fg)
+          cell.alignment = Alignment(horizontal="center", vertical="center")
+        elif col_name == "Rapport revue":
+          if val:
+            cell.value = "Ouvrir"
+            cell.hyperlink = str(val)  # relatif au classeur (output/) : reviews/<site>_<id>.md
+            cell.font = link_font
+          cell.alignment = Alignment(horizontal="center", vertical="center")
         else:
           cell.alignment = Alignment(horizontal="left", vertical="center")
 
@@ -771,9 +873,9 @@ class MarketEstimator:
       max_len = 0
       col_letter = get_column_letter(col[0].column)
       for cell in col:
-        val_str = "Voir l'annonce" if cell.hyperlink else str(cell.value or "")
+        val_str = str(cell.value or "")
         max_len = max(max_len, len(val_str))
-      ws.column_dimensions[col_letter].width = max(max_len + 4, 12)
+      ws.column_dimensions[col_letter].width = min(max(max_len + 4, 12), 70)  # points clés : texte complet dans la cellule
 
     ws.freeze_panes = "A2"
     wb.save(excel_path)
