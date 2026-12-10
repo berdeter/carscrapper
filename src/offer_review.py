@@ -43,7 +43,7 @@ import paths
 import review_store
 from review_store import url_key as _url_key
 
-DEFAULT_OLLAMA_URL = os.environ.get("OLLAMA_BASE_URL", "http://192.168.0.23:11434").rstrip("/")
+DEFAULT_OLLAMA_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
 # gemma4:12b (7,6 Go en Q4) tient entièrement dans les 12 Go de la RTX 4070 Ti avec un long contexte, et
 # écrit bien le français. Alternative à essayer : qwen3.5:9b. Les modèles MoE plus gros (gemma4:26b,
 # qwen3.6:35b-a3b) débordent en RAM : plus lents, à tester avec --model si la tour a ≥ 32 Go de RAM.
