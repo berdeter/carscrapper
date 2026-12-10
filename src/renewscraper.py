@@ -66,7 +66,11 @@ _SEGMENT_PATTERNS: List[Tuple[str, str]] = [
 DETAIL_RE = re.compile(r"/achat-vehicules-occasions/details\.html\?productId=(VEH_\w+)", re.IGNORECASE)
 PRICE_RE = re.compile(r"([\d\s.\xa0\u202f]+)\s*€\s*(?:TVAc|TTC)?", re.IGNORECASE)
 DATE_RE = re.compile(r"\b(\d{2})/(\d{4})\b")
-KM_RE = re.compile(r"([\d\s.\xa0\u202f]+)\s*km\b", re.IGNORECASE)
+# Kilometrage : "5 834 KM", "12.395 km", "834 km", et "5 834 | km" (la carte met le nombre et
+# l'unite dans deux noeuds <p> -> separes par " | " dans le texte). Le (?<![\d/]) empeche de
+# demarrer au milieu de l'annee d'une date "06/2026 5 834 KM" (sinon : 20265834).
+KM_RE = re.compile(r"(?<![\d/])(\d{1,3}(?:[\s.\xa0\u202f]\d{3})+|\d+)\s*(?:\|\s*)?km\b", re.IGNORECASE)
+KM_MAX = 500_000  # au-dela : valeur aberrante, ignoree
 WARRANTY_RE = re.compile(r"garantie\s+(\d+)\s+mois", re.IGNORECASE)
 COUNT_RE = re.compile(r"(\d[\d\s\xa0]*)\s+(?:voitures?|r[ée]sultats?)", re.IGNORECASE)
 
@@ -79,6 +83,18 @@ def _norm(text: Any) -> str:
 def _to_int(s: Any) -> Optional[int]:
     digits = re.sub(r"\D", "", str(s or ""))
     return int(digits) if digits else None
+
+
+def _km_from_icons(node) -> Optional[int]:
+    """Kilometrage lu dans les pastilles <p class="UCIVehicleDetailsIcons__iconText"> ("5 834 km")."""
+    for p in node.select(".UCIVehicleDetailsIcons__iconText"):
+        t = re.sub(r"\s+", " ", p.get_text(" ", strip=True))
+        m = re.fullmatch(r"(\d[\d\s.\xa0\u202f]*?)\s*km", t, re.IGNORECASE)
+        if m:
+            v = _to_int(m.group(1))
+            if v is not None and v <= KM_MAX:
+                return v
+    return None
 
 
 class RenewScraper(CarScraperBase):
@@ -304,8 +320,12 @@ class RenewScraper(CarScraperBase):
         year_val = int(dm.group(2)) if dm else None
 
         # Kilométrage
-        km_m = KM_RE.search(raw_text)
-        km_val = _to_int(km_m.group(1)) if km_m else None
+        km_val = _km_from_icons(node)
+        if km_val is None:
+            km_m = KM_RE.search(DATE_RE.sub(" ", raw_text))
+            km_val = _to_int(km_m.group(1)) if km_m else None
+            if km_val is not None and km_val > KM_MAX:
+                km_val = None
 
         # Garantie
         wm = WARRANTY_RE.search(raw_text)
@@ -423,6 +443,27 @@ class RenewScraper(CarScraperBase):
             m = re.search(pattern, text, re.IGNORECASE)
             return m.group(1).strip() if m else None
 
+        # Kilométrage et année : la fiche n'a en général pas de JSON-LD, mais une liste
+        # « kilométrage 5 834 » et « date de 1ère immatriculation 26/06/2026 ».
+        if not d.get("km"):
+            d["km"] = _km_from_icons(soup)
+        if not d.get("km"):
+            km_txt = grab(r"kilom[ée]trage\s*:?\s*(\d{1,3}(?:[\s.\xa0\u202f]\d{3})+|\d+)\b")
+            if not km_txt:
+                m_km = KM_RE.search(DATE_RE.sub(" ", text))
+                km_txt = m_km.group(1) if m_km else None
+            km_val = _to_int(km_txt)
+            if km_val is not None and km_val <= KM_MAX:
+                d["km"] = km_val
+        # Etat de sante de la batterie : <div class="UCIVehicleDetailsElectricInfo__soh"> ... "100%"
+        soh_el = soup.select_one(".UCIVehicleDetailsElectricInfo__soh .CircleProgress__label")
+        if soh_el:
+            soh = _to_int(soh_el.get_text(strip=True))
+            if soh is not None and 1 <= soh <= 100:
+                d["soh"] = soh
+        if not d.get("year"):
+            d["year"] = _to_int(grab(r"immatriculation\s*:?\s*\d{2}/\d{2}/(\d{4})"))
+
         kw = _to_int(grab(r"Puissance\s*(?:fiscale|r[ée]elle|moteur)?\s*:?\s*(\d+)\s*kW\b"))
         cv = _to_int(grab(r"(\d+)\s*(?:ch|cv|hp)\b"))
         d["kw"] = kw
@@ -449,6 +490,8 @@ class RenewScraper(CarScraperBase):
             car.mileage_km = d["km"]
         if car.year is None and d.get("year"):
             car.year = d["year"]
+        if car.soh_percent is None and d.get("soh"):
+            car.soh_percent = d["soh"]
         if car.battery_kwh is None and d.get("battery_kwh") and 10 <= d["battery_kwh"] <= 160:
             car.battery_kwh = d["battery_kwh"]
         if car.range_wltp_km is None and d.get("range_km"):
@@ -470,7 +513,9 @@ class RenewScraper(CarScraperBase):
                     car.battery_kwh = v
                     break
         if car.range_wltp_km is None:
-            m = re.search(r"(\d{3})\s*km\s*wltp\b", text, re.IGNORECASE)
+            m = re.search(r"(\d{3})\s*kms?\s*wltp\b", text, re.IGNORECASE)
+            if not m:  # fiches Renew : "Autonomie WLTP Show details 407 km"
+                m = re.search(r"wltp\D{0,30}?(\d{3})\s*km\b", text, re.IGNORECASE)
             if m and 100 <= int(m.group(1)) <= 700:
                 car.range_wltp_km = int(m.group(1))
         if car.soh_percent is None:
@@ -479,6 +524,8 @@ class RenewScraper(CarScraperBase):
                 text,
                 re.IGNORECASE,
             )
+            if not m:  # fiches Renew : "100% SOH (State Of Health)" (valeur avant le libelle)
+                m = re.search(r"(\d{2,3})(?:[.,]\d+)?\s*%\s*(?:\|\s*)?(?:SOH|state of health)", text, re.IGNORECASE)
             if m and 50 <= int(m.group(1)) <= 100:
                 car.soh_percent = int(m.group(1))
 
