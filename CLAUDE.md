@@ -59,6 +59,12 @@ un schéma JSON (`format`), sans LangChain. Garde-fou : tout point dont la `cita
 de la page est écarté (`check_points`) ; ne pas l'assouplir. Le texte réellement envoyé au modèle est conservé
 (`*.page.txt`) pour vérifier un rapport.
 
+## Documentation du classeur (`src/excel_doc.py`)
+
+L'export Excel contient, après l'onglet d'analyse, les onglets Lisez-moi, Colonnes, Méthode prix, Road trip et Revue IA,
+plus une info-bulle par en-tête de colonne (dictionnaire `COLUMNS`). Les valeurs chiffrées sont relues dans `MarketEstimator`
+et le simulateur ; le texte est écrit à la main : **toute nouvelle colonne ou règle de calcul se documente aussi dans `excel_doc.py`**.
+
 ## Responsabilités (une seule place par règle)
 
 - **Scrapers** (`*scraper.py`, héritent de `CarScraperBase`) : extraient uniquement ce que le site affirme. Aucune déduction.

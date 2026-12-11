@@ -14,6 +14,7 @@ import pandas as pd
 
 import paths
 import review_store
+from excel_doc import add_documentation
 from references import MissingReferenceError, load_catalog, resolve_references
 
 
@@ -878,6 +879,10 @@ class MarketEstimator:
       ws.column_dimensions[col_letter].width = min(max(max_len + 4, 12), 70)  # points clés : texte complet dans la cellule
 
     ws.freeze_panes = "A2"
+    ws.auto_filter.ref = ws.dimensions  # filtres prêts à l'emploi sur l'en-tête
+    # Onglets de documentation (Lisez-moi, Colonnes, Méthode prix, Road trip, Revue IA) et info-bulles d'en-tête :
+    # valeurs relues dans les paramètres de l'estimateur, voir excel_doc.py.
+    add_documentation(wb, ws, self, export_df)
     wb.save(excel_path)
 
     if verbose:
