@@ -21,8 +21,11 @@
     ... --force                                          # refait les revues déjà mémorisées
 
 Résultat : chaque revue est mémorisée dans data/offer_reviews.json (clé = URL) et n'est pas refaite sauf --force ;
-l'estimateur en tire les colonnes « Revue IA » de l'Excel. Rapport lisible : output/reviews/<site>_<id>.md
-(+ .page.txt, texte réellement envoyé au modèle). Le calcul de l'indice n'est pas modifié.
+l'estimateur en tire les colonnes « Revue IA » de l'Excel et une note de confiance (-1 à +1, review_store.confidence,
+calculée sur les seuls points à citation vérifiée) qui ajuste le prix estimé de quelques pour cent (Coef. Revue IA).
+Rapport lisible : output/reviews/<site>_<id>.md (+ .page.txt, texte réellement envoyé au modèle).
+Le modèle ne reçoit plus le prix estimé ni l'indice : sa revue juge l'annonce, pas le prix calculé (et la note qui
+en sort entre ensuite dans ce prix : pas de boucle).
 """
 import argparse
 import csv
@@ -118,7 +121,7 @@ RESPONSE_SCHEMA: Dict[str, Any] = {
 }
 
 SYSTEM_PROMPT = """Tu es un expert belge des voitures électriques d'occasion. Tu aides un acheteur à juger UNE annonce.
-Un outil a déjà chiffré cette offre (indice d'opportunité). Ton rôle : trouver, DANS LE TEXTE DE L'ANNONCE, les
+Un outil a déjà chiffré cette offre à partir de ses données techniques. Ton rôle : trouver, DANS LE TEXTE DE L'ANNONCE, les
 éléments positifs ou négatifs que ce calcul NE prend PAS en compte, pour affiner le jugement sur cette voiture précise.
 
 À chercher en priorité :
@@ -146,7 +149,8 @@ Règles strictes :
 6. "impact" mesure l'effet sur la valeur ou le risque : "fort" pour un accident, une garantie batterie expirée,
    une finition nettement supérieure ; "faible" pour un détail de confort.
 7. "questions_vendeur" : 3 à 6 questions précises à poser au vendeur pour lever les doutes.
-8. "synthese" : 2 à 4 phrases ; l'offre est-elle meilleure ou moins bonne que ce que dit son indice, et pourquoi.
+8. "synthese" : 2 à 4 phrases ; ce que l'annonce apprend de plus sur CETTE voiture (en bien ou en mal) et ce qu'il
+   faut vérifier en priorité. Ne cite aucun prix estimé ni indice (ils ne te sont pas donnés).
 9. Les dates se jugent par rapport à la DATE DU JOUR donnée dans le message : une date antérieure n'est pas
    « dans le futur ». Ne signale une date incohérente que si elle l'est vraiment par rapport à cette date.
 10. Réponds en français. Si l'annonce ne contient rien d'utile, renvoie une liste "points" vide et dis-le."""
@@ -262,9 +266,10 @@ def build_context(url: str) -> Dict[str, Any]:
 
 CSV_FIELDS_FOR_PROMPT = [
     "Variante", "Seg.", "Année", "Kilométrage", "SoH (%)", "Batterie (kWh)", "WLTP (km)", "Charge DC (kW)",
-    "Temps perdu (min)", "Road trip", "Plateforme", "Équipement hiver", "Prix Estimé (€)", "Prix Demandé (€)",
-    "Indice Opportunité", "Indice si meilleure variante",
+    "Temps perdu (min)", "Road trip", "Plateforme", "Équipement hiver", "Prix Demandé (€)",
 ]
+# Pas de prix estimé ni d'indice : ils incluent le Coef. Revue IA (la revue jugerait son propre effet) et les
+# rapports sont publiés sur le site, qui ne doit pas les montrer.
 
 
 def context_for_prompt(ctx: Dict[str, Any]) -> str:

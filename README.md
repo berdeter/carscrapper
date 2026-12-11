@@ -14,10 +14,15 @@ Le prix estimé tient compte :
 - de la marque : fiabilité, réseau en Belgique, géopolitique et maturité électrique
   (étude [USCALE EV Satisfaction](https://uscale.digital/en/2026/10/20/ev-satisfaction-study-2026/)) ;
 - de la plateforme : dédiée à l'électrique, partagée avec le thermique ou convertie ;
-- de l'état de la batterie (SoH) quand l'annonce le donne.
+- de l'état de la batterie (SoH) quand l'annonce le donne ;
+- de l'équipement d'hiver et, si l'annonce a été revue par l'IA locale, de sa note de confiance (±5 % au plus).
 
 Résultat : `output/best_ev_opportunities.xlsx`, trié par indice, avec le statut road trip
-(OK < 30 min perdues, Long < 60, Très long ≤ 90, Rédhibitoire au-delà).
+(OK < 30 min perdues, Long < 60, Très long ≤ 90, Rédhibitoire au-delà) et une note de 1 à 5 **étoiles**
+(dans chaque segment séparément, écart entre le plus bas et le plus haut indice, découpé en 5 parts égales).
+
+La version publiée sur le site (`output/public/`, `batch\upload_report.bat`) ne contient **ni prix estimé, ni indice,
+ni coefficients** : seulement les étoiles et le rang.
 
 ## Installation (Windows)
 
@@ -78,7 +83,9 @@ Des mots signal (accident, Car-Pass, ex-leasing...) sont aussi repérés sans IA
 `batch\review.bat --top 10` (option `--segment A|B`) traite les 10 meilleures offres de la liste. Chaque revue est
 mémorisée dans `data/offer_reviews.json` et n'est pas refaite (`--force` pour la refaire) ; l'estimation qui suit
 ajoute à l'Excel les colonnes « Revue IA » (nombre de points, en rouge si un point négatif est fort),
-« Revue IA : points clés » et un lien vers le rapport. L'indice d'opportunité n'est pas modifié.
+« Revue IA : points clés », un lien vers le rapport et la « Confiance revue IA » : note de -1 (très mauvaise annonce)
+à +1 (très bonne), calculée sans IA à partir des points à citation vérifiée, qui ajuste le prix estimé de ±5 % au plus
+(« Coef. Revue IA »).
 
 `batch\full.bat` enchaîne automatiquement cette revue pour les 5 meilleures offres de chaque segment
 (`--review-top N` pour en changer). Elle est sautée sans erreur si Ollama est injoignable ; `full.bat --no-review`

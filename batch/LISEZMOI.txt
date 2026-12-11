@@ -20,12 +20,13 @@ full-publish.bat   TOUTE la chaîne jusqu'à la publication sur le site : full.b
                    sans IA. Les autres arguments sont transmis à full.bat (--headless...). Nécessite la
                    variable d'environnement EV_INGEST_TOKEN (vérifiée avant le traitement).
 
-upload_report.bat  Publie output\ sur le site sans retraiter : zip output.zip (classeur .xlsx + reviews\*.md)
+upload_report.bat  Publie output\public\ sur le site sans retraiter : zip output.zip (classeur .xlsx + reviews\*.md)
                    puis POST vers la route d'import (https://ev-score-belgium.base44.app par défaut, ou
                    variable EV_INGEST_URL). Jeton dans EV_INGEST_TOKEN (en-tête x-ingest-token). Le site
-                   crée les nouvelles offres, met à jour les prix, désactive les offres disparues et
-                   mémorise les modèles de référence ; si la structure du zip n'est pas conforme il
-                   refuse (422) sans rien modifier. « --dry-run » : contrôle + zip sans envoi ;
+                   crée les nouvelles offres, met à jour les prix et désactive les offres disparues ;
+                   si la structure du zip n'est pas conforme il
+                   refuse (422) sans rien modifier. Refus local avant envoi si le classeur contient encore
+                   un prix estimé, un indice ou un coefficient (ex. --dir output), ou si un rapport en cite un. « --dry-run » : contrôle + zip sans envoi ;
                    « --keep-zip » : garde output.zip ; « --dir » ; « --url » ; « --timeout ».
                    Code retour 0 = succès, 1 = échec.
 
@@ -42,6 +43,8 @@ replay.bat         Hors-ligne, sans réseau : après une modification de models.
                    match + resolve sur toutes les annonces, puis l'estimation.
 
 estimate.bat       Estimation seule, après un changement de paramètres de MarketEstimator.
+                   Écrit aussi output\public\ : la version publiable (sans prix estimé, indice ni
+                   coefficients ; classement par Étoiles 1 à 5 et Rang), seule envoyée au site.
 
 set_reference_variant.bat
                    Choisit la voiture NEUVE de référence d'un segment, obligatoire avant toute estimation :
@@ -62,7 +65,7 @@ review.bat         Revue d'offres par l'IA locale (Ollama de la tour, modèle ge
                    Mémorisé dans data\offer_reviews.json : une offre déjà revue n'est pas refaite
                    (--force pour la refaire). Colonnes « Revue IA » de l'Excel (rouge : point négatif
                    fort, vert : plus-value sans réserve) ; rapport complet dans output\reviews\*.md.
-                   L'indice n'est pas modifié. Autres options : --model, --show-browser,
+                   La note de confiance de la revue (-1 à +1) ajuste le prix estimé de ±5 % au plus. Autres options : --model, --show-browser,
                    --text-file page.txt, --list-models, --think (raisonnement, plus lent).
 
 details-retry.bat  Retente les fiches de détail en échec (même abandonnées après 3 essais).

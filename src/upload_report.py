@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Envoie le contenu du dossier ``output`` au site (route POST /api/public-routes/ingest).
+"""Envoie la version publiable des résultats au site (route POST /api/public-routes/ingest).
 
-Le dossier est compressé en ``output.zip`` (le CONTENU de ``output`` est à la racine
+Dossier envoyé par défaut : ``output/public`` (écrit par l'estimateur, voir public_export.py) : classeur
+SANS prix estimé, indice d'opportunité ni coefficients (classement par « Étoiles » et « Rang ») et rapports
+de revue nettoyés. Un dossier qui contient encore une de ces données (ex. ``--dir output``) est refusé.
+
+Le dossier est compressé en ``output.zip`` (le CONTENU du dossier est à la racine
 de l'archive : classeur .xlsx + dossier ``reviews/``), puis posté en multipart/form-data
 dans le champ ``file``. L'authentification se fait par le jeton de la variable
 d'environnement EV_INGEST_TOKEN (en-tête ``x-ingest-token``).
@@ -12,14 +16,14 @@ Configuration (variables d'environnement) :
                       ex. https://mon-site.base44.app  ou  https://mon-site.base44.app/api/public-routes/ingest
 
 Usage en ligne de commande :
-    python upload_report.py                      # envoie ./output
+    python upload_report.py                      # envoie output/public
     python upload_report.py --dir C:\\chemin\\output
     python upload_report.py --dry-run            # contrôle + zip, sans envoi
     python upload_report.py --keep-zip           # conserve output.zip dans le dossier courant
 
 Usage depuis Python :
     from upload_report import post_output
-    resume = post_output("output")
+    resume = post_output()
 """
 from __future__ import annotations
 
@@ -34,10 +38,14 @@ from pathlib import Path
 
 import requests
 
+import paths
+from public_export import find_leaks, private_headers
+
 INGEST_PATH = "/api/public-routes/ingest"
 TOKEN_ENV = "EV_INGEST_TOKEN"
 URL_ENV = "EV_INGEST_URL"
 SHEET_NAME = "Analyse Opportunités EV"
+DOC_SHEETS = ("Lisez-moi", "Colonnes", "Méthode", "Road trip", "Revue IA")  # version publique (excel_doc, public=True)
 DEFAULT_TIMEOUT = 300  # secondes (import de plusieurs dizaines de rapports)
 
 _IGNORED_NAMES = {".DS_Store", "Thumbs.db", "desktop.ini"}
@@ -77,6 +85,10 @@ def check_structure(output_dir: Path) -> list[str]:
         problems.append(f"plusieurs classeurs .xlsx trouvés ({', '.join(p.name for p in xlsx)})")
     if not mds:
         problems.append("aucun rapport .md dans le sous-dossier reviews/")
+    for md in mds:
+        leaks = find_leaks(md.read_text(encoding="utf-8", errors="replace"))
+        if leaks:
+            problems.append(f"{md.name} cite un prix estimé ou un indice : « {leaks[0]} »")
 
     if len(xlsx) == 1:
         try:  # contrôle facultatif de l'onglet, si openpyxl est installé
@@ -85,6 +97,23 @@ def check_structure(output_dir: Path) -> list[str]:
             wb = load_workbook(xlsx[0], read_only=True)
             if SHEET_NAME not in wb.sheetnames:
                 problems.append(f"onglet « {SHEET_NAME} » absent du classeur")
+            else:
+                header = next(wb[SHEET_NAME].iter_rows(min_row=1, max_row=1, values_only=True), ())
+                private = private_headers(header)
+                if private:
+                    problems.append("colonnes non publiables dans le classeur : " + ", ".join(private)
+                                    + f" (envoyer {paths.PUBLIC_DIR}, pas le dossier output complet)")
+                for col in ("Étoiles", "Rang"):
+                    if col not in header:
+                        problems.append(f"colonne « {col} » absente du classeur (relancer estimate.bat)")
+            # Documentation publique (affichée sur la page Comprendre) : un échec de excel_doc n'est qu'un
+            # avertissement à l'estimation, il ne doit pas publier un classeur sans documentation.
+            missing = [s for s in DOC_SHEETS if s not in wb.sheetnames]
+            if missing:
+                problems.append("onglets de documentation absents : " + ", ".join(missing)
+                                + " (voir les avertissements de l'estimation)")
+            if "Méthode prix" in wb.sheetnames:
+                problems.append("onglet « Méthode prix » présent : c'est la documentation complète, pas la publique")
             wb.close()
         except ImportError:
             pass
@@ -143,7 +172,7 @@ def _describe_error(response: requests.Response) -> str:
 
 
 def post_output(
-    output_dir: str | os.PathLike = "output",
+    output_dir: str | os.PathLike = paths.PUBLIC_DIR,
     url: str | None = None,
     token: str | None = None,
     dry_run: bool = False,
@@ -216,7 +245,8 @@ def main(argv: list[str] | None = None) -> int:
             stream.reconfigure(encoding="utf-8", errors="replace")
 
     parser = argparse.ArgumentParser(description="Envoie le dossier output au site (zip + POST).")
-    parser.add_argument("--dir", default="output", help="dossier à envoyer (défaut : output)")
+    parser.add_argument("--dir", default=str(paths.PUBLIC_DIR),
+                        help=f"dossier à envoyer (défaut : {paths.PUBLIC_DIR}, écrit par l'estimateur)")
     parser.add_argument("--url", help=f"URL du site (défaut : variable {URL_ENV})")
     parser.add_argument("--dry-run", action="store_true", help="contrôle et zip sans envoi")
     parser.add_argument("--keep-zip", action="store_true", help="conserve output.zip dans le dossier courant")

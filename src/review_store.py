@@ -1,9 +1,11 @@
 """Revues d'offres par IA (offer_review.py) mémorisées par annonce, et leur résumé pour l'export Excel.
 
 Magasin : data/offer_reviews.json (StageStore), clé = URL normalisée (hôte + chemin, sans paramètres).
-Écrit par offer_review.py ; lu par MarketEstimator pour les colonnes « Revue IA ». Une revue n'est pas refaite
+Écrit par offer_review.py ; lu par MarketEstimator pour les colonnes « Revue IA » et pour la note de confiance
+(`confidence`, de -1 à +1) qui ajuste légèrement le prix estimé (Coef. Revue IA). Une revue n'est pas refaite
 tant qu'elle existe (sauf --force) : elle reste valable si le prix change, mais pas si l'annonce est modifiée.
 """
+import math
 import re
 import unicodedata
 from typing import Any, Dict, List, Optional
@@ -67,10 +69,45 @@ def level(rec: Dict[str, Any]) -> str:
     return "neutre"
 
 
+# ----------------------------------------------------------------------------------------------------
+# Note de confiance de l'annonce, de -1 (très mauvaise : accident réparé on ne sait comment...) à +1 (très bonne :
+# garanties, équipements très valorisants), 0 = annonce neutre ou sans rien de notable.
+# Calculée SANS IA à partir des seuls points RETENUS (citation vérifiée dans la page) : un point inventé par le
+# modèle et écarté par check_points ne peut pas influencer le prix. Note = tanh(somme des poids des points).
+# Poids d'un point = sens × impact × certitude. Repères (une seule mention) :
+#   négatif fort, certitude haute      -> -0,91   (≈ -4,5 % sur le prix avec un ajustement max de 5 %)
+#   positif fort, certitude haute      -> +0,76
+#   positif moyen, certitude haute     -> +0,38
+#   5 détails de confort (faible)      -> +0,24
+# Un risque pèse plus qu'un atout équivalent (×1,5) ; un doute (« à vérifier ») coûte un peu.
+# Atouts ignorés : catégorie administratif_fiscal (« TVA déductible » ne vaut que pour un professionnel, le modèle
+# le classe pourtant souvent « fort ») ; les points NÉGATIFS de cette catégorie (« prix hors TVA »...) comptent.
+# ----------------------------------------------------------------------------------------------------
+CONF_SENS = {"positif": 1.0, "negatif": -1.5, "a_verifier": -0.3}
+CONF_IMPACT = {"fort": 1.0, "moyen": 0.4, "faible": 0.05}
+CONF_CERTITUDE = {"haute": 1.0, "moyenne": 0.6, "faible": 0.3}
+CONF_IGNORED_POSITIVE = {"administratif_fiscal"}
+CONF_VERSION = 1  # à incrémenter si les poids changent (affiché dans la doc du classeur)
+
+
+def confidence(rec: Optional[Dict[str, Any]]) -> Optional[float]:
+    """Note de confiance de l'annonce (-1 à +1, arrondie à 0,01) ; None si l'offre n'a pas de revue."""
+    if not rec:
+        return None
+    total = 0.0
+    for p in rec.get("points_retenus") or []:
+        if p.get("sens") == "positif" and p.get("categorie") in CONF_IGNORED_POSITIVE:
+            continue
+        total += (CONF_SENS.get(p.get("sens"), 0.0) * CONF_IMPACT.get(p.get("impact"), 0.0)
+                  * CONF_CERTITUDE.get(p.get("certitude"), 0.0))
+    return round(math.tanh(total), 2) + 0.0  # + 0.0 : pas de « -0.0 »
+
+
 def summary(rec: Optional[Dict[str, Any]], max_chars: int = 300) -> Dict[str, Any]:
     """Colonnes de l'export pour une offre : compte des points, points clés, niveau, rapport, date."""
     if not rec:
-        return {"revue_ia": None, "revue_points": None, "revue_niveau": None, "revue_rapport": None}
+        return {"revue_ia": None, "revue_points": None, "revue_niveau": None, "revue_rapport": None,
+                "revue_confiance": None}
     counts = " · ".join(f"{SENS_SYMBOL[s]} {len(_sorted_points(rec, s))}" for s in ("negatif", "positif", "a_verifier"))
     date = str(rec.get("revue_le", ""))[:10]
     parts = []
@@ -87,6 +124,7 @@ def summary(rec: Optional[Dict[str, Any]], max_chars: int = 300) -> Dict[str, An
         "revue_points": text,
         "revue_niveau": level(rec),
         "revue_rapport": rec.get("rapport"),
+        "revue_confiance": confidence(rec),
     }
 
 

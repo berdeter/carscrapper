@@ -11,7 +11,7 @@ seuls `variante_id` et prix neuf y sont stockés, le reste est relu dans le cata
 Aucune référence en dur dans le code : l'estimateur refuse de tourner (`MissingReferenceError`) tant qu'un segment n'en a pas.
 `Indice Opportunité` = prix estimé / prix demandé ; **< 1 : mieux vaut acheter la référence neuve.**
 Prix estimé = prix neuf de la référence × coef. électrique (simulation 1000 km) × coef. âge/km × coef. marque
-× coef. plateforme × coef. SoH × coef. hiver.
+× coef. plateforme × coef. SoH × coef. hiver × coef. revue IA.
 
 - Coef. Plateforme : champ `plateforme` de chaque variante (dediee 1,00 / multi_energie 0,95 / convertie 0,90, ×0,95 si batterie « air passif »),
   relatif à la plateforme de la variante de référence du segment. Chaque `plateforme` indique sa `source` et sa `confiance`
@@ -23,6 +23,12 @@ Prix estimé = prix neuf de la référence × coef. électrique (simulation 1000
   car invérifiable sur l'annonce. Relu dans `models.json` à chaque estimation (`estimate.bat` suffit). Données initiales
   du 05/12/2026 : PAC / préconditionnement vérifiés sur le web pour les modèles des annonces (sources dans `remarque`),
   le reste écrit de mémoire et à vérifier. Un rapport d'IA externe (Gemini) n'est pas une source : vérifier chaque « série ».
+- Coef. Revue IA : 1 + `ai_max_adjust` (5 %) × note de confiance de l'annonce, de -1 (accident réparé...) à +1 (garanties,
+  équipements valorisants). Note calculée **sans IA** par `review_store.confidence` (tanh de la somme sens × impact × certitude)
+  sur les seuls points à citation vérifiée ; atouts fiscaux (« TVA déductible ») ignorés. Pas de revue -> 1,0.
+- Étoiles (1 à 5) : **par segment**, intervalle [min, max] des indices du segment découpé en 5 parts égales
+  (`segment_scores`, `stars_from_scores`) : la référence d'un segment ne pénalise pas l'autre. Rang = tri global sur la
+  position dans l'échelle du segment (à égalité, prix croissant).
 - Variante incertaine : valorisée au **pire cas** parmi `variantes_possibles`.
 - Road trip (temps perdu vs thermique) : OK < 30 min, Long < 60, Très long ≤ 90, Rédhibitoire > 90 ; exclusion en segment B seulement.
 - Segment A = voiture urbaine pour un usage différent (sorties occasionnelles, recharge sur bornes pendant les courses) : le road trip y est indicatif.
@@ -40,7 +46,8 @@ et se rejoue seule, sans refaire les précédentes :
 | `data/resolved_cars.json` | resolve | cache final (TinyDB) lu par l'estimateur |
 | `data/offer_reviews.json` | `review.bat` (`offer_review.py`) | revues IA par annonce, lues par l'estimateur (colonnes « Revue IA ») |
 | `data/references.json` | `set_reference_variant.bat` | voitures de référence choisies (conservé par `reset-all`) |
-| `output/best_ev_opportunities.xlsx` / `.csv` | estimateur | résultat à consulter |
+| `output/best_ev_opportunities.xlsx` / `.csv` | estimateur | résultat complet à consulter (local) |
+| `output/public/` | estimateur (`public_export.py`) | ce qui part sur le site : classeur sans prix estimé, indice ni coefficients, rapports nettoyés |
 | `models.json` | à la main + simulateur | référentiel modèles/variantes et simulations 1000 km |
 | `classification_marques_belgique-v3.json` | à la main | scores de marque : filtre ≥ 55 (`BrandFilter`) et coef. marque ; axe `maturite_ev` issu des études USCALE |
 
@@ -52,12 +59,24 @@ courants sont dans `batch/` : voir `batch/LISEZMOI.txt` avant d'en ajouter un.
 
 Hors pipeline : écrit `data/offer_reviews.json` (clé = URL normalisée, `review_store.url_key`) et
 `output/reviews/`. Une revue mémorisée n'est pas refaite sans `--force`. `MarketEstimator` lit ce magasin via
-`review_store.summary` pour les colonnes « Revue IA » : **affichage seul, jamais dans le calcul de l'indice**. Contexte relu dans l'export CSV,
+`review_store.summary` pour les colonnes « Revue IA » et la note de confiance (Coef. Revue IA, voir plus haut). Le modèle
+ne reçoit **ni prix estimé ni indice** (`CSV_FIELDS_FOR_PROMPT`) : sa revue ne doit pas juger son propre effet sur le prix,
+et ses rapports sont publiés. Contexte relu dans l'export CSV,
 `data/resolved_cars.json` et `models.json` (équipement hiver crédité / non crédité, mêmes règles que l'estimateur :
 garder `winter_split` aligné sur `MarketEstimator._winter_items`). Appel direct de l'API Ollama `/api/chat` avec
 un schéma JSON (`format`), sans LangChain. Garde-fou : tout point dont la `citation` est introuvable dans le texte
 de la page est écarté (`check_points`) ; ne pas l'assouplir. Le texte réellement envoyé au modèle est conservé
 (`*.page.txt`) pour vérifier un rapport.
+
+## Publication sur le site (`src/public_export.py`, `src/upload_report.py`)
+
+Le site (Base44) ne montre **jamais** le prix estimé ni l'indice d'opportunité : il classe par « Étoiles » et « Rang ».
+L'estimateur écrit `output/public/` : même onglet d'analyse sans `PRIVATE_COLUMNS` (résultat brut et tout ce qui permet de
+le recalculer : prix neuf de référence, coefficients), documentation en mode `public` : aucun calcul de prix expliqué, onglet « Méthode » = critères
+qualitatifs présentés comme choix de l'auteur, sans formule, poids, coefficient ni voiture de référence (qui, pour les
+étoiles, calculées par segment, ne change pratiquement pas l'ordre), rapports `.md` passés par `sanitize_report` (pas de `.page.txt`). `upload_report.py` envoie ce dossier et
+**refuse** un classeur avec une colonne privée ou un rapport où `find_leaks` trouve un prix estimé / indice chiffré.
+Toute nouvelle colonne de calcul : décider si elle est publiable (sinon l'ajouter à `PRIVATE_COLUMNS` ; « Coef. … » l'est d'office).
 
 ## Documentation du classeur (`src/excel_doc.py`)
 

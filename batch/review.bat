@@ -13,7 +13,8 @@ rem    review.bat --list-models               modeles installes sur la tour
 rem  Releve les points positifs / negatifs de l'annonce que l'evaluation ne prend
 rem  pas en compte (accident, options, garantie...), chacun avec une citation
 rem  verifiee dans la page. Memorise dans data\offer_reviews.json (pas refait sans
-rem  --force), rapports dans output\reviews\*.md. L'indice n'est pas modifie.
+rem  --force), rapports dans output\reviews\*.md. La note de confiance de la revue
+rem  ajuste le prix estime de +/-5 % au plus (Coef. Revue IA).
 rem  Mettre l'URL entre guillemets (les & casseraient la ligne de commande).
 rem ===========================================================================
 setlocal

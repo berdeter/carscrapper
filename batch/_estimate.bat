@@ -1,5 +1,6 @@
 @echo off
 rem Etape finale commune : estimation -> output\best_ev_opportunities.xlsx / .csv
+rem   + output\public\ (version publiable envoyee par upload_report.bat)
 echo.
 echo === Estimation (MarketEstimator) ===
 "%PY%" src\market_estimator.py
@@ -8,7 +9,7 @@ if errorlevel 2 (
   exit /b 1
 )
 if errorlevel 1 (
-  echo [ERREUR] Estimation en echec. Le fichier output\best_ev_opportunities.xlsx est-il ouvert dans Excel ?
+  echo [ERREUR] Estimation en echec. Un classeur output\best_ev_opportunities.xlsx ou output\public\best_ev_opportunities.xlsx est-il ouvert dans Excel ?
   exit /b 1
 )
 exit /b 0

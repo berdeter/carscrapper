@@ -40,6 +40,8 @@ class MarketEstimator:
       passive_cooling_factor: float = 0.95,
       winter_max_bonus: float = 0.04,
       winter_weights: Optional[Dict[str, float]] = None,
+      ai_max_adjust: float = 0.05,
+      stars: int = 5,
       catalog_path: str | Path = paths.CATALOG,
       references_path: str | Path = paths.REFERENCES,
   ):
@@ -70,6 +72,11 @@ class MarketEstimator:
       winter_max_bonus       : bonus maximal du Coef. Hiver (variante équipée de tout ce qui aide en hiver).
       winter_weights         : poids de chaque élément du champ `hiver` de models.json (somme 1). Ne comptent que
                                les équipements « serie » (et la chimie NMC) de confiance haute ou moyenne.
+      ai_max_adjust          : effet maximal de la revue IA sur le prix estimé (Coef. Revue IA = 1 + ai_max_adjust
+                               × note de confiance, note de -1 à +1 calculée par review_store.confidence à partir
+                               des seuls points à citation vérifiée). Offre sans revue -> 1,0.
+      stars                  : nombre d'étoiles de l'échelle publiée sur le site (intervalle [min, max] des indices
+                               du tableau découpé en `stars` parts égales ; 1 = moins bonnes offres).
     Coef. Hiver = 1 + winter_max_bonus × score hiver (0 à 1) : un BONUS seul, jamais un malus, et non relatif à la
     référence. Un équipement en option, selon la finition, inconnu ou de confiance faible ne rapporte rien.
     Coef. Plateforme = qualité de la plateforme de la voiture / qualité de celle de la référence du segment
@@ -97,6 +104,9 @@ class MarketEstimator:
     self.passive_cooling_factor = passive_cooling_factor
     self.winter_max_bonus = winter_max_bonus
     self.winter_weights = winter_weights or dict(self.WINTER_WEIGHTS)
+    self.ai_max_adjust = ai_max_adjust
+    self.stars = stars
+    self.star_bounds: Dict[str, tuple] = {}  # segment -> (indice min, indice max) du dernier export (documentation)
     self.roadtrip_ok_lost_min = roadtrip_ok_lost_min
     self.roadtrip_long_lost_min = roadtrip_long_lost_min
     self.roadtrip_min_range_km = roadtrip_min_range_km
@@ -516,9 +526,13 @@ class MarketEstimator:
     w_score = pd.to_numeric(row.get("winter_score"), errors="coerce")
     winter_factor = round(1.0 + self.winter_max_bonus * float(w_score), 3) if pd.notnull(w_score) else 1.0
 
+    # Facteur revue IA : note de confiance de l'annonce (-1 à +1) -> ± ai_max_adjust ; pas de revue -> 1,0
+    conf = pd.to_numeric(row.get("revue_confiance"), errors="coerce")
+    ai_factor = round(1.0 + self.ai_max_adjust * max(-1.0, min(1.0, float(conf))), 3) if pd.notnull(conf) else 1.0
+
     def estimate(ev: Optional[float]) -> Optional[float]:
       return None if ev is None else round(
-          ref_price * ev * usage_factor * brand_factor * platform_factor * soh_factor * winter_factor, 0)
+          ref_price * ev * usage_factor * brand_factor * platform_factor * soh_factor * winter_factor * ai_factor, 0)
 
     estimated_price = estimate(ev_factor)
     estimated_price_best = estimate(ev_factor_best)
@@ -557,6 +571,7 @@ class MarketEstimator:
         "platform_factor": platform_factor,
         "soh_factor": soh_factor,
         "winter_factor": winter_factor,
+        "ai_factor": ai_factor,
         "estimated_price": estimated_price,
         "opportunity_ratio": opp_ratio,
         "opportunity_ratio_best": opp_ratio_best if uncertain else None,
@@ -592,6 +607,19 @@ class MarketEstimator:
       print(summary_grp.to_string(index=False))
       print("=" * 60)
 
+    # Revues IA d'offres (batch\\review.bat) : colonnes d'affichage et note de confiance, qui entre dans le prix
+    # estimé via le Coef. Revue IA (voir _compute_valuation). Lues AVANT l'estimation pour cette raison.
+    reviews = review_store.load_reviews()
+    rev = pd.DataFrame(
+        [review_store.summary(reviews.get(review_store.url_key(u))) if isinstance(u, str) else review_store.summary(None)
+         for u in df["url"]],
+        index=df.index,
+    )
+    df = pd.concat([df, rev], axis=1)
+    if verbose and reviews:
+      print(f"🤖 {int(rev['revue_ia'].notna().sum())} offre(s) avec une revue IA (data/offer_reviews.json),"
+            f" prix ajusté de ±{self.ai_max_adjust:.0%} au plus selon la note de confiance.")
+
     val_df = df.apply(self._compute_valuation, axis=1)
     df = pd.concat([df, val_df], axis=1)
 
@@ -619,16 +647,14 @@ class MarketEstimator:
         by=["opportunity_ratio", "price"], ascending=[False, True], na_position="last"
     )
 
-    # Revues IA d'offres (batch\\review.bat) : simple affichage, n'entre PAS dans le calcul de l'indice.
-    reviews = review_store.load_reviews()
-    rev = pd.DataFrame(
-        [review_store.summary(reviews.get(review_store.url_key(u))) if isinstance(u, str) else review_store.summary(None)
-         for u in df["url"]],
-        index=df.index,
-    )
-    df = pd.concat([df, rev], axis=1)
-    if verbose and reviews:
-      print(f"🤖 {int(rev['revue_ia'].notna().sum())} offre(s) avec une revue IA (data/offer_reviews.json).")
+    # Étoiles et rang : ce que le site public montre et trie à la place du prix estimé et de l'indice.
+    # Chaque segment a SA propre échelle (bornes min / max de ses indices) : la référence d'un segment ne pèse pas sur
+    # l'autre. Rang : ordre global sur la position dans l'échelle du segment (0 = moins bon, 1 = meilleur).
+    score = self.segment_scores(df)
+    df["etoiles"] = self.stars_from_scores(score)
+    order = pd.DataFrame({"s": score, "p": pd.to_numeric(df["price"], errors="coerce")}, index=df.index)
+    ranked = order.sort_values(["s", "p"], ascending=[False, True], na_position="last").index
+    df["rang"] = pd.Series(range(1, len(df) + 1), index=ranked)
 
     key_columns = [
         "norm_brand",
@@ -655,10 +681,14 @@ class MarketEstimator:
         "soh_factor",
         "hiver_label",
         "winter_factor",
+        "revue_confiance",
+        "ai_factor",
         "estimated_price",
         "price",
         "opportunity_ratio",
         "opportunity_ratio_best",
+        "etoiles",
+        "rang",
         "fiabilite",
         "revue_ia",
         "revue_points",
@@ -694,10 +724,14 @@ class MarketEstimator:
         "soh_factor": "Coef. SoH",
         "hiver_label": "Équipement hiver",
         "winter_factor": "Coef. Hiver",
+        "revue_confiance": "Confiance revue IA",
+        "ai_factor": "Coef. Revue IA",
         "estimated_price": "Prix Estimé (€)",
         "price": "Prix Demandé (€)",
         "opportunity_ratio": "Indice Opportunité",
         "opportunity_ratio_best": "Indice si meilleure variante",
+        "etoiles": "Étoiles",
+        "rang": "Rang",
         "fiabilite": "Fiabilité",
         "revue_ia": "Revue IA",
         "revue_points": "Revue IA : points clés",
@@ -712,6 +746,67 @@ class MarketEstimator:
     csv_path = f"{self.output_filename}.csv"
     export_df.to_csv(csv_path, index=False, encoding="utf-8-sig")
 
+    review_levels = list(df["revue_niveau"]) if "revue_niveau" in df.columns else []
+    self.write_workbook(export_df, excel_path, review_levels)
+    # Version publiable (site) : sans prix estimé, indice ni coefficients ; voir public_export.py.
+    from public_export import write_public_export
+    public_path = write_public_export(self, export_df, review_levels, verbose=verbose)
+
+    if verbose:
+      cols_to_show = [
+          c
+          for c in [
+              "Marque",
+              "Modèle",
+              "Temps perdu (min)",
+              "Road trip",
+              "Coef. Électrique",
+              "Coef. Marque",
+              "Coef. Revue IA",
+              "Prix Estimé (€)",
+              "Prix Demandé (€)",
+              "Indice Opportunité",
+              "Étoiles",
+          ]
+          if c in export_df.columns
+      ]
+      print("\n🏆 --- TOP 10 DES OPPORTUNITÉS ---")
+      print(export_df[cols_to_show].head(10).to_string(index=False))
+      if "Étoiles" in export_df.columns:
+        counts = export_df["Étoiles"].value_counts().sort_index(ascending=False)
+        print("⭐ Étoiles : " + " · ".join(f"{int(k)}★ {v}" for k, v in counts.items()))
+      print(f"\n💾 Fichier Excel généré : {os.path.abspath(excel_path)}")
+      print(f"🌐 Version publiable (sans prix estimé ni indice) : {os.path.abspath(public_path)}")
+
+    return export_df
+
+  def segment_scores(self, df: pd.DataFrame) -> pd.Series:
+    """Position de chaque offre dans l'échelle de SON segment : (indice − min) / (max − min) des indices du segment,
+    de 0 (moins bonne) à 1 (meilleure). Segments indépendants : la voiture de référence d'un segment (prix, temps
+    1000 km, plateforme...) multiplie tous ses indices par une même constante et n'a donc presque plus d'effet.
+    Indice absent -> NaN ; tous les indices du segment égaux -> 0,5. Mémorise les bornes dans self.star_bounds."""
+    r = pd.to_numeric(df["opportunity_ratio"], errors="coerce")
+    score = pd.Series(float("nan"), index=df.index)
+    self.star_bounds = {}
+    for seg, idx in df.groupby("segment").groups.items():
+      rs = r.loc[idx]
+      lo, hi = rs.min(), rs.max()
+      if pd.isnull(lo):
+        continue
+      self.star_bounds[str(seg)] = (float(lo), float(hi))
+      score.loc[idx] = (rs - lo) / (hi - lo) if hi > lo else rs.where(rs.isna(), 0.5)
+    return score
+
+  def stars_from_scores(self, score: pd.Series) -> pd.Series:
+    """Étoiles (1 à self.stars) : l'échelle du segment découpée en self.stars parts égales ; le max a self.stars.
+    Entier nullable (« 3 » et non « 3.0 » dans le CSV ; vide si pas d'indice)."""
+    k = score.apply(lambda x: x if pd.isnull(x) else min(self.stars, int(x * self.stars) + 1))
+    return k.astype("Int64")
+
+  def write_workbook(self, export_df: pd.DataFrame, excel_path: str, review_levels: List[Any],
+                     public: bool = False) -> None:
+    """Classeur mis en forme : onglet d'analyse + documentation. public=True : version du site (public_export.py),
+    la documentation y omet ce qui n'est pas publié."""
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "Analyse Opportunités EV"
@@ -739,7 +834,6 @@ class MarketEstimator:
         bottom=Side(style="thin", color="D9D9D9"),
     )
 
-    review_levels = list(df["revue_niveau"]) if "revue_niveau" in df.columns else []
     headers = list(export_df.columns)
     ws.append(headers)
 
@@ -754,7 +848,9 @@ class MarketEstimator:
     ws.row_dimensions[1].height = 30
 
     for row_idx, row in enumerate(export_df.itertuples(index=False), 2):
-      row_data = [None if isinstance(v, float) and v != v else v for v in row]  # NaN -> cellule vide
+      # NaN / pd.NA -> cellule vide ; types numpy -> types Python (isinstance(..., int) plus bas)
+      row_data = [None if v is pd.NA or (isinstance(v, float) and v != v) else (v.item() if hasattr(v, "item") else v)
+                  for v in row]
       ws.append(row_data)
       ws.row_dimensions[row_idx].height = 22
       row_fill = zebra_fill if (row_idx % 2 == 0) else white_fill
@@ -800,9 +896,22 @@ class MarketEstimator:
             "Coef. Plateforme",
             "Coef. SoH",
             "Coef. Hiver",
+            "Coef. Revue IA",
         ]:
           cell.number_format = "0.000"
           cell.alignment = Alignment(horizontal="right", vertical="center")
+        elif col_name == "Confiance revue IA":
+          cell.number_format = "+0.00;-0.00;0.00"
+          cell.alignment = Alignment(horizontal="center", vertical="center")
+        elif col_name == "Étoiles":
+          cell.alignment = Alignment(horizontal="center", vertical="center")
+          if isinstance(val, (int, float)):
+            n = int(val)
+            # Valeur entière (lue par le site) ; affichage ★★★☆☆ par format de nombre, sans changer la valeur.
+            cell.number_format = f'"{"★" * n}{"☆" * max(0, self.stars - n)}"'
+            cell.font = Font(name="Calibri", size=12, bold=True, color="BF8F00")
+        elif col_name == "Rang":
+          cell.alignment = Alignment(horizontal="center", vertical="center")
         elif col_name == "Indice si meilleure variante":
           cell.number_format = "0.00"
           cell.alignment = Alignment(horizontal="center", vertical="center")
@@ -882,30 +991,9 @@ class MarketEstimator:
     ws.auto_filter.ref = ws.dimensions  # filtres prêts à l'emploi sur l'en-tête
     # Onglets de documentation (Lisez-moi, Colonnes, Méthode prix, Road trip, Revue IA) et info-bulles d'en-tête :
     # valeurs relues dans les paramètres de l'estimateur, voir excel_doc.py.
-    add_documentation(wb, ws, self, export_df)
+    add_documentation(wb, ws, self, export_df, public=public)
+    Path(excel_path).parent.mkdir(parents=True, exist_ok=True)
     wb.save(excel_path)
-
-    if verbose:
-      cols_to_show = [
-          c
-          for c in [
-              "Marque",
-              "Modèle",
-              "Temps perdu (min)",
-              "Road trip",
-              "Coef. Électrique",
-              "Coef. Marque",
-              "Prix Estimé (€)",
-              "Prix Demandé (€)",
-              "Indice Opportunité",
-          ]
-          if c in export_df.columns
-      ]
-      print("\n🏆 --- TOP 10 DES OPPORTUNITÉS ---")
-      print(export_df[cols_to_show].head(10).to_string(index=False))
-      print(f"\n💾 Fichier Excel généré : {os.path.abspath(excel_path)}")
-
-    return export_df
 
 
 def load_json_robust(path: str) -> Any:
