@@ -7,7 +7,7 @@ tant qu'elle existe (sauf --force) : elle reste valable si le prix change, mais 
 import re
 import unicodedata
 from typing import Any, Dict, List, Optional
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 import paths
 from stagestore import StageStore
@@ -16,11 +16,26 @@ IMPACT_ORDER = {"fort": 0, "moyen": 1, "faible": 2}
 SENS_SYMBOL = {"negatif": "➖", "positif": "➕", "a_verifier": "❓"}
 
 
+# Paramètres d'URL qui IDENTIFIENT l'annonce (les autres : suivi, tri... sont ignorés). Renew :
+# « details.html?productId=VEH_... » : sans ce paramètre, TOUTES les annonces Renew auraient la même clé
+# (même hôte, même chemin) et partageraient une seule revue. N'ajouter ici que des sites dont l'identifiant
+# n'est pas déjà dans le chemin : modifier la clé d'un site existant rendrait ses revues mémorisées introuvables.
+_ID_PARAMS = ("productid",)
+
+
+def _id_query(url: str) -> str:
+    q = {k.lower(): v for k, v in parse_qs(urlparse((url or "").strip()).query).items()}
+    return "&".join(f"{k}={q[k][0]}" for k in _ID_PARAMS if q.get(k))
+
+
 def url_key(url: str) -> str:
-    """Hôte + chemin, sans schéma, « www. », paramètres ni « / » final : même annonce, URL écrite différemment."""
+    """Hôte + chemin (+ paramètre identifiant, ex. productId), sans schéma, « www. », autres paramètres ni
+    « / » final : même annonce, URL écrite différemment."""
     p = urlparse((url or "").strip())
     host = p.netloc.lower().removeprefix("www.")
-    return f"{host}{p.path.rstrip('/')}".lower()
+    key = f"{host}{p.path.rstrip('/')}".lower()
+    ident = _id_query(url)
+    return f"{key}?{ident.lower()}" if ident else key
 
 
 def open_store() -> StageStore:
@@ -78,7 +93,9 @@ def summary(rec: Optional[Dict[str, Any]], max_chars: int = 300) -> Dict[str, An
 def report_basename(url: str, fallback: str = "offre") -> str:
     """Nom stable du rapport d'une annonce (sans date : une nouvelle revue remplace l'ancienne)."""
     p = urlparse(url)
-    host = p.netloc.removeprefix("www.").split(".")[0] or "offre"
-    last = p.path.rstrip("/").rsplit("/", 1)[-1] or fallback
+    labels = p.netloc.removeprefix("www.").split(".")
+    host = (labels[-2] if len(labels) >= 2 else labels[0]) or "offre"  # fr-be.renew.auto -> renew
+    ident = _id_query(url).split("=", 1)[-1]  # productId=VEH_... -> VEH_... (sinon : dernier segment du chemin)
+    last = ident or p.path.rstrip("/").rsplit("/", 1)[-1] or fallback
     s = unicodedata.normalize("NFKD", f"{host}_{last}").encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9_]+", "-", s).strip("-")[:80] or "offre"

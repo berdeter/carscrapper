@@ -26,22 +26,22 @@ set "ARGS="
 if "%~1"=="" goto :run
 if /i "%~1"=="--no-review" (
   set "REVIEW=0"
-  shift
+  shift /1
   goto :args
 )
 if /i "%~1"=="--review" (
   set "REVIEW=1"
-  shift
+  shift /1
   goto :args
 )
 if /i "%~1"=="--review-top" (
   set "REVIEW_N=%~2"
-  shift
-  shift
+  shift /1
+  shift /1
   goto :args
 )
 set ARGS=%ARGS% %1
-shift
+shift /1
 goto :args
 :run
 echo === Pipeline complet (%STAMP%) ===

@@ -13,3 +13,4 @@ output/
 archives/
 *.tmp
 ~$*.xlsx
+output.zip

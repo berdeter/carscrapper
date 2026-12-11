@@ -11,6 +11,24 @@ full.bat           Traitement complet : scraping de toutes les pages -> match ->
                    revue désactivée par défaut sur ce PC (« --review » la force quand même).
                    Arguments transmis au pipeline : full.bat --scraper renew   /   full.bat --headless
 
+full-publish.bat   TOUTE la chaîne jusqu'à la publication sur le site : full.bat (scraping -> estimation ->
+                   revue IA -> estimation) puis upload_report.bat. Aucun envoi si le traitement échoue
+                   (un Excel incomplet n'est jamais publié). La revue IA couvre tout le dataset par défaut
+                   (--review-top 10000) mais seules les offres pas encore revues sont traitées : longue la
+                   première fois (~15 s par offre), courte ensuite. « full-publish.bat --dry-run » : chaîne
+                   complète, publication simulée ; « --review-top 10 » : limite la revue ; « --no-review » :
+                   sans IA. Les autres arguments sont transmis à full.bat (--headless...). Nécessite la
+                   variable d'environnement EV_INGEST_TOKEN (vérifiée avant le traitement).
+
+upload_report.bat  Publie output\ sur le site sans retraiter : zip output.zip (classeur .xlsx + reviews\*.md)
+                   puis POST vers la route d'import (https://ev-score-belgium.base44.app par défaut, ou
+                   variable EV_INGEST_URL). Jeton dans EV_INGEST_TOKEN (en-tête x-ingest-token). Le site
+                   crée les nouvelles offres, met à jour les prix, désactive les offres disparues et
+                   mémorise les modèles de référence ; si la structure du zip n'est pas conforme il
+                   refuse (422) sans rien modifier. « --dry-run » : contrôle + zip sans envoi ;
+                   « --keep-zip » : garde output.zip ; « --dir » ; « --url » ; « --timeout ».
+                   Code retour 0 = succès, 1 = échec.
+
 reset-all.bat      Après une longue pause : archive data\ (annonces) et output\ (exports) dans
                    archives\AAAAMMJJ-HHMMSS\ puis lance full.bat. models.json et les scores de
                    marques sont conservés. « reset-all.bat /y » : sans confirmation.
@@ -51,6 +69,17 @@ details-retry.bat  Retente les fiches de détail en échec (même abandonnées a
                    « details-retry.bat --refresh-details » relit TOUTES les fiches : à faire une fois,
                    car avant le 23/11/2026 une fiche en échec était marquée lue à tort.
 
+refresh-source.bat Après la correction d'un scraper : re-scrape UNE source et relit ses fiches de détail
+                   (km, SoH, WLTP...), puis estimation : « refresh-source.bat renew ». Seules les annonces de
+                   la source sont retraitées (équivaut à pipeline --scraper <source> --refresh-details).
+                   Pas de --mark-missing (scraping partiel). Les nouvelles valeurs non nulles écrasent les
+                   anciennes. Ensuite : upload_report.bat pour publier.
+
+debug-renew.bat    Diagnostic de la lecture des annonces Renew (kilométrage, SoH) : version de
+                   renewscraper.py chargée, HTML reçu, parsing de la fiche et de la carte, contenu de
+                   data\*.json pour l'annonce. « debug-renew.bat VEH_220100364 » : une autre annonce.
+                   Enregistre le HTML reçu dans data\debug_renew_detail.html.
+
 _env.bat, _estimate.bat, _review.bat : utilitaires internes (ne pas lancer directement).
 
 Remarques
@@ -59,4 +88,9 @@ Remarques
 - full.bat suppose que 200 pages couvrent tout le catalogue de chaque source : si une source a plus
   d'annonces, augmenter --max-pages, sinon --mark-missing rendrait inactives des annonces encore en ligne.
 - --prune sauvegarde data\resolved_cars.json (data\resolved_cars.json.bak-...) avant de retirer des fiches.
+- Publication : le site reçoit output\ tel quel. Si des rapports reviews\*.md d'offres disparues traînent,
+  ils alourdissent l'archive sans gêner l'import. Les revues sont mémorisées par URL (hôte + chemin, + productId
+  pour Renew) : modifier la clé d'un site rendrait ses revues mémorisées introuvables.
+- Batchs avec arguments : utiliser « shift /1 » (et non « shift ») avant d'appeler un autre batch : un « shift »
+  simple décale aussi %0 et fausse %~dp0 (batch introuvable).
 - Dossiers : data\ = état du pipeline (régénérable), output\ = résultats ; ni l'un ni l'autre n'est versionné.
