@@ -55,7 +55,7 @@ class VehiculeSim:
             self.conso_130 = float(conso_autoroute_kwh_100km)   # mesure réelle si disponible
         else:
             # Majoration de la consommation théorique WLTP pour un roulage autoroutier soutenu
-            facteur_autoroute = 1.35 if segment == "B" else 1.30
+            facteur_autoroute = {"A": 1.30, "B": 1.35, "C": 1.35}[segment]  # segment inconnu = erreur
             self.conso_130 = float(conso_wltp) * facteur_autoroute
 
         self.temps_recharge_plage = float(temps_charge_10_80_min)

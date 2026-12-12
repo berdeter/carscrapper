@@ -39,7 +39,7 @@ Puis choisir les voitures de référence (section suivante) et lancer `batch\ful
 ## Choisir les voitures de référence (obligatoire)
 
 Chaque annonce est comparée à la voiture **neuve** que vous achèteriez à la place, dans le même segment.
-L'estimation est refusée tant qu'une référence n'a pas été choisie pour chaque segment (A et B) :
+L'estimation est refusée tant qu'une référence n'a pas été choisie pour chaque segment du catalogue :
 
 ```bat
 batch\set_reference_variant.bat A dacia_spring_27kwh 17890

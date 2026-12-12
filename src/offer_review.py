@@ -771,7 +771,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="Points positifs / négatifs d'offres, absents de l'évaluation.")
     ap.add_argument("url", nargs="?", help="URL de l'annonce (entre guillemets)")
     ap.add_argument("--top", type=int, metavar="N", help="revue des N meilleures offres de l'export")
-    ap.add_argument("--segment", choices=["A", "B", "a", "b"], help="avec --top : seulement ce segment")
+    ap.add_argument("--segment", choices=["A", "B", "C", "a", "b", "c"], help="avec --top : seulement ce segment")
     ap.add_argument("--per-segment", action="store_true", help="avec --top : les N meilleures de chaque segment")
     ap.add_argument("--if-available", action="store_true",
                     help="Ollama injoignable ou modèle absent : saute la revue sans erreur (utilisé par full.bat)")

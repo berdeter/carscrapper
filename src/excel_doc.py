@@ -369,7 +369,7 @@ def _readme_body(d, est, data_sheet: str, public: bool) -> None:
   d.h2("Lire le résultat en 30 secondes")
   if public:
     d.kv([
-        ("Étoiles", "De 1 à 5 : position de l'offre parmi celles de son segment (A ou B, classés séparément). C'est LA "
+        ("Étoiles", "De 1 à 5 : position de l'offre parmi celles de son segment (A, B ou C, classés séparément). C'est LA "
                     "colonne à regarder ; le tableau est trié sur le rang, meilleures offres en haut."),
         ("Road trip", "L'occasion permet-elle un long trajet (1 000 km) sans trop de temps perdu par rapport à une thermique ?"),
         ("Fiabilité", "Le classement repose-t-il sur des données complètes (variante exacte, SoH, kilométrage) ?"),

@@ -30,7 +30,7 @@ class MarketEstimator:
       roadtrip_long_lost_min: float = 60.0,
       roadtrip_max_lost_min: float = 90.0,
       roadtrip_min_range_km: float = 120.0,
-      roadtrip_gate_segments: tuple = ("B",),
+      roadtrip_gate_segments: tuple = ("B", "C"),
       ev_exponent: float = 0.65,
       impossible_sim_min: float = 1200.0,
       soh_loss_per_year: float = 2.0,
@@ -251,7 +251,7 @@ class MarketEstimator:
     marque_id = d.get("marque_id")
     marque_nom = d.get("marque_nom")
     segment = str(d.get("segment", "B")).upper().strip()
-    bench = self.REFERENCE_BENCHMARKS.get(segment, self.REFERENCE_BENCHMARKS["B"])
+    bench = self.REFERENCE_BENCHMARKS[segment]
 
     # Ignore d.get("feeling_marque") issu du cache/scraping et lit directement depuis le JSON recalibré
     feeling_marque = self._get_brand_feeling(
@@ -473,7 +473,7 @@ class MarketEstimator:
 
   def _compute_valuation(self, row: pd.Series) -> pd.Series:
     seg = row.get("segment", "B")
-    bench = self.REFERENCE_BENCHMARKS.get(seg, self.REFERENCE_BENCHMARKS["B"])
+    bench = self.REFERENCE_BENCHMARKS[seg]
 
     ref_price = bench["real_new_price"]
     ref_feeling = bench["ref_feeling"]
@@ -624,7 +624,7 @@ class MarketEstimator:
     df = pd.concat([df, val_df], axis=1)
 
     # Barrière road trip : n'exclut que l'impossible, et seulement dans les segments concernés
-    # (par défaut B). Les autres segments (A) sont conservés et simplement étiquetés.
+    # (par défaut B et C). Les autres segments (A) sont conservés et simplement étiquetés.
     impossible = df["roadtrip_status"].isin(self.ROADTRIP_EXCLUDED)
     gated = impossible & df["segment"].isin(self.roadtrip_gate_segments)
     kept_flagged = int((impossible & ~gated).sum())
