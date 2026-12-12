@@ -427,6 +427,10 @@ def fetch_page_text(url: str, force_browser: bool = False, headless: bool = True
             return text, how
         notes.append(how if not text else f"requests : seulement {len(text)} caractères")
     text, how = fetch_playwright(url, headless=headless)
+    # Certains sites (Spoticar) bloquent le navigateur invisible : second essai en fenêtre visible.
+    if headless and (not text or len(text) < 300) and "retirée" not in how:
+        notes.append(how if not text else f"playwright invisible : seulement {len(text)} caractères")
+        text, how = fetch_playwright(url, headless=False)
     if text and len(text) >= 300:
         return text, how
     notes.append(how if not text else f"playwright : seulement {len(text)} caractères")
