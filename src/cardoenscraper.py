@@ -238,14 +238,14 @@ class CardoenScraper(CarScraperBase):
                     battery = float(batt_match.group(1).replace("-", "."))
                 except ValueError:
                     pass
-            hp_candidates = re.findall(
-                r"-(\d{2,3})(?:-at|-mt|-bva|-bvm|/|-|$)", version_slug, re.IGNORECASE
+            # Puissance : une unité explicite prime (« 118ch », « 306-pk ») ; à défaut, le nombre qui
+            # termine le slug (« ...-95-at »). Un nombre au milieu peut être un nom (500) ou des kWh.
+            hp_match = (
+                re.search(r"(?<![a-z0-9])(\d{2,3})-?(?:ch|pk|cv|hp)(?![a-z])", version_slug, re.IGNORECASE)
+                or re.search(r"-(\d{2,3})(?:-(?:at|mt|bva|bvm))?$", version_slug, re.IGNORECASE)
             )
-            for cand in hp_candidates:
-                    val = int(cand)
-                    if 50 <= val <= 500:
-                        power_hp = val
-                        break
+            if hp_match and 50 <= int(hp_match.group(1)) < 1000 and hp_match.group(0) != "-500":
+                power_hp = int(hp_match.group(1))
         return brand, model, battery, power_hp
 
 from carhelper import CarHelper

@@ -106,6 +106,10 @@ class ModelCatalogMatcher:
         # On combine le champ model et le titre pour maximiser les chances de détection
         search_target = f" {_normalize_text(listing.model)} {_normalize_text(listing.title)} "
 
+        # Les alias nus (« corsa », « mokka ») désignent aussi des thermiques : on écarte les moteurs explicites.
+        if re.search(r"puretech|bluehdi|diesel|\b1[.,][025]\s*turbo", f"{listing.model} {listing.title}", re.IGNORECASE):
+            return None
+
         matched_model: Optional[Dict[str, Any]] = None
         for norm_alias, model_obj in brand_data["model_rules"]:
             # Vérification par frontières de mots pour éviter les faux positifs partiels
