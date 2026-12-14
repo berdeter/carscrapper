@@ -24,7 +24,7 @@
       },
       "maturite_ev": "Qualité de l'expérience électrique vécue par les propriétaires : logiciel, appli, gestion et puissance de charge, planification d'itinéraire. Score = 50 + NPS/2, NPS = % recommandent - % déconseillent (étude USCALE). 'nature' : mesure (marque publiée), estimation (proxy de groupe/plateforme, à vérifier), neutre (aucune donnée = 50)."
     },
-    "version": "v3.2 (2026-11-27) : ajout de Geely (première marque chinoise), notes Chine et réseau « Émergente » ; v3.1 (2026-11-24) : ajout de l'axe maturité EV, nouvelle pondération"
+    "version": "v3.3 (2026-12-13) : 10 marques ajoutées pour le segment C ; le score ne sert plus à exclure ; v3.2 (2026-11-27) : ajout de Geely (première marque chinoise), notes Chine et réseau « Émergente » ; v3.1 (2026-11-24) : ajout de l'axe maturité EV, nouvelle pondération"
   },
   "marques": [
     {
@@ -643,6 +643,314 @@
         "source": "aucune donnée (marque Geely Auto lancée en Europe en 2026, absente des études USCALE)"
       },
       "remarques": "Ajout 27/11/2026 (Claude, à vérifier par Bernard). Lancement Benelux en mars 2026 (E5, Starray EM-i), E2 en concession depuis septembre 2026 ; ~24 points de vente/SAV Benelux en sept. 2026. Fiabilité : aucun recul, notée neutre (50). Géopolitique Chine = 20 et réseau « Émergente » = 40 fixés par Bernard le 27/11/2026. Sous le seuil 55 du BrandFilter : annonces filtrées."
+    },
+    {
+      "id": "bmw",
+      "nom": "BMW",
+      "pays_origine": "Allemagne",
+      "origine_geopolitique": "UE",
+      "origine_capitaux": "UE",
+      "groupe": "BMW Group",
+      "caractere_principal": "Premium",
+      "caracteres_secondaires": [],
+      "specialisation_ev": "Multi-énergie (EV fort)",
+      "presence_reseau_belgique": "Très forte",
+      "reputation_fiabilite": "Bonne",
+      "score_fiabilite": 3.8,
+      "feeling_global": {
+        "score": 87.7,
+        "verdict": "Excellent",
+        "details": {
+          "fiabilite_100": 76.0,
+          "reseau_100": 100.0,
+          "geopolitique_100": 100.0,
+          "maturite_ev_100": 78.5
+        }
+      },
+      "maturite_ev": {
+        "score": 78.5,
+        "nature": "mesure",
+        "source": "USCALE EV Satisfaction Study 2026 (DACH, 4 004 conducteurs, VE ≤ 3 ans) : 63 % / 6 %"
+      },
+      "remarques": "Ajout 13/12/2026 (Claude, à vérifier par Bernard). Fiabilité et réseau = appréciation proposée, non mesurée."
+    },
+    {
+      "id": "mercedes",
+      "nom": "Mercedes-Benz",
+      "pays_origine": "Allemagne",
+      "origine_geopolitique": "UE",
+      "origine_capitaux": "UE",
+      "groupe": "Mercedes-Benz Group",
+      "caractere_principal": "Premium",
+      "caracteres_secondaires": [],
+      "specialisation_ev": "Multi-énergie (EV fort)",
+      "presence_reseau_belgique": "Très forte",
+      "reputation_fiabilite": "Moyenne",
+      "score_fiabilite": 3.3,
+      "feeling_global": {
+        "score": 82.9,
+        "verdict": "Excellent",
+        "details": {
+          "fiabilite_100": 66.0,
+          "reseau_100": 100.0,
+          "geopolitique_100": 100.0,
+          "maturite_ev_100": 70.5
+        }
+      },
+      "maturite_ev": {
+        "score": 70.5,
+        "nature": "mesure",
+        "source": "USCALE EV Satisfaction Study 2026 (DACH, 4 004 conducteurs, VE ≤ 3 ans) : 54 % / 13 %"
+      },
+      "remarques": "Ajout 13/12/2026 (Claude, à vérifier par Bernard). Fiabilité et réseau = appréciation proposée, non mesurée."
+    },
+    {
+      "id": "volvo",
+      "nom": "Volvo",
+      "pays_origine": "Suède",
+      "origine_geopolitique": "UE",
+      "origine_capitaux": "Chine",
+      "groupe": "Zhejiang Geely Holding Group",
+      "caractere_principal": "Premium",
+      "caracteres_secondaires": [],
+      "specialisation_ev": "Multi-énergie (EV fort)",
+      "presence_reseau_belgique": "Forte",
+      "reputation_fiabilite": "Moyenne",
+      "score_fiabilite": 3.2,
+      "feeling_global": {
+        "score": 75.5,
+        "verdict": "Très bon",
+        "details": {
+          "fiabilite_100": 64.0,
+          "reseau_100": 85.0,
+          "geopolitique_100": 100.0,
+          "maturite_ev_100": 59.0
+        }
+      },
+      "maturite_ev": {
+        "score": 59.0,
+        "nature": "mesure",
+        "source": "USCALE EV Satisfaction Study 2026 (DACH, 4 004 conducteurs, VE ≤ 3 ans) : 37 % / 19 %"
+      },
+      "remarques": "Ajout 13/12/2026 (Claude, à vérifier par Bernard). Fiabilité et réseau = appréciation proposée, non mesurée."
+    },
+    {
+      "id": "toyota",
+      "nom": "Toyota",
+      "pays_origine": "Japon",
+      "origine_geopolitique": "Japon",
+      "origine_capitaux": "Japon",
+      "groupe": "Toyota",
+      "caractere_principal": "Généraliste",
+      "caracteres_secondaires": [],
+      "specialisation_ev": "Multi-énergie (Hybride fort)",
+      "presence_reseau_belgique": "Très forte",
+      "reputation_fiabilite": "Excellente",
+      "score_fiabilite": 4.8,
+      "feeling_global": {
+        "score": 76.7,
+        "verdict": "Très bon",
+        "details": {
+          "fiabilite_100": 96.0,
+          "reseau_100": 100.0,
+          "geopolitique_100": 80.0,
+          "maturite_ev_100": 50.0
+        }
+      },
+      "maturite_ev": {
+        "score": 50.0,
+        "nature": "neutre",
+        "source": "absente du classement USCALE 2026 repris"
+      },
+      "remarques": "Ajout 13/12/2026 (Claude, à vérifier par Bernard). Fiabilité et réseau = appréciation proposée, non mesurée."
+    },
+    {
+      "id": "smart",
+      "nom": "Smart",
+      "pays_origine": "Allemagne",
+      "origine_geopolitique": "UE",
+      "origine_capitaux": "Chine",
+      "groupe": "Mercedes-Benz / Geely",
+      "caractere_principal": "Généraliste+",
+      "caracteres_secondaires": [
+        "Premium"
+      ],
+      "specialisation_ev": "100% EV",
+      "presence_reseau_belgique": "Moyenne",
+      "reputation_fiabilite": "Trop récente",
+      "score_fiabilite": null,
+      "feeling_global": {
+        "score": 66.4,
+        "verdict": "Correct",
+        "details": {
+          "fiabilite_100": 50.0,
+          "reseau_100": 60.0,
+          "geopolitique_100": 100.0,
+          "maturite_ev_100": 55.5
+        }
+      },
+      "maturite_ev": {
+        "score": 55.5,
+        "nature": "mesure",
+        "source": "USCALE EV Satisfaction Study 2026 (DACH, 4 004 conducteurs, VE ≤ 3 ans) : 37 % / 26 %"
+      },
+      "remarques": "Ajout 13/12/2026 (Claude, à vérifier par Bernard). Fiabilité et réseau = appréciation proposée, non mesurée."
+    },
+    {
+      "id": "mg",
+      "nom": "MG",
+      "pays_origine": "Royaume-Uni",
+      "origine_geopolitique": "Chine",
+      "origine_capitaux": "Chine",
+      "groupe": "SAIC",
+      "caractere_principal": "Généraliste",
+      "caracteres_secondaires": [
+        "Low-cost"
+      ],
+      "specialisation_ev": "Multi-énergie (EV fort)",
+      "presence_reseau_belgique": "Moyenne",
+      "reputation_fiabilite": "Trop récente",
+      "score_fiabilite": null,
+      "feeling_global": {
+        "score": 44.7,
+        "verdict": "Peu adapté",
+        "details": {
+          "fiabilite_100": 50.0,
+          "reseau_100": 60.0,
+          "geopolitique_100": 20.0,
+          "maturite_ev_100": 50.5
+        }
+      },
+      "maturite_ev": {
+        "score": 50.5,
+        "nature": "mesure",
+        "source": "USCALE EV Satisfaction Study 2026 (DACH, 4 004 conducteurs, VE ≤ 3 ans) : 30 % / 29 %"
+      },
+      "remarques": "Ajout 13/12/2026 (Claude, à vérifier par Bernard). Fiabilité et réseau = appréciation proposée, non mesurée. Environ 34 concessions en Belgique. Géopolitique Chine (et non Near-shore) malgré l’origine britannique."
+    },
+    {
+      "id": "byd",
+      "nom": "BYD",
+      "pays_origine": "Chine",
+      "origine_geopolitique": "Chine",
+      "origine_capitaux": "Chine",
+      "groupe": "BYD",
+      "caractere_principal": "Généraliste",
+      "caracteres_secondaires": [
+        "Généraliste+"
+      ],
+      "specialisation_ev": "Multi-énergie (EV fort)",
+      "presence_reseau_belgique": "Émergente",
+      "reputation_fiabilite": "Trop récente",
+      "score_fiabilite": null,
+      "feeling_global": {
+        "score": 47.2,
+        "verdict": "Peu adapté",
+        "details": {
+          "fiabilite_100": 50.0,
+          "reseau_100": 40.0,
+          "geopolitique_100": 20.0,
+          "maturite_ev_100": 69.0
+        }
+      },
+      "maturite_ev": {
+        "score": 69.0,
+        "nature": "mesure",
+        "source": "USCALE EV Satisfaction Study 2026 (DACH, 4 004 conducteurs, VE ≤ 3 ans) : 47 % / 9 %"
+      },
+      "remarques": "Ajout 13/12/2026 (Claude, à vérifier par Bernard). Fiabilité et réseau = appréciation proposée, non mesurée. Environ 17 à 25 concessions Belux/Belgique selon les sources."
+    },
+    {
+      "id": "leapmotor",
+      "nom": "Leapmotor",
+      "pays_origine": "Chine",
+      "origine_geopolitique": "Chine",
+      "origine_capitaux": "Chine",
+      "groupe": "Leapmotor / Stellantis",
+      "caractere_principal": "Low-cost",
+      "caracteres_secondaires": [
+        "Généraliste"
+      ],
+      "specialisation_ev": "100% EV",
+      "presence_reseau_belgique": "Moyenne",
+      "reputation_fiabilite": "Trop récente",
+      "score_fiabilite": null,
+      "feeling_global": {
+        "score": 51.3,
+        "verdict": "Peu adapté",
+        "details": {
+          "fiabilite_100": 50.0,
+          "reseau_100": 60.0,
+          "geopolitique_100": 20.0,
+          "maturite_ev_100": 69.5
+        }
+      },
+      "maturite_ev": {
+        "score": 69.5,
+        "nature": "mesure",
+        "source": "USCALE EV Satisfaction Study 2026 (DACH, 4 004 conducteurs, VE ≤ 3 ans) : 46 % / 7 %"
+      },
+      "remarques": "Ajout 13/12/2026 (Claude, à vérifier par Bernard). Fiabilité et réseau = appréciation proposée, non mesurée. Environ 55 concessions Belux annoncées fin 2026 (réseau Stellantis)."
+    },
+    {
+      "id": "jeep",
+      "nom": "Jeep",
+      "pays_origine": "États-Unis",
+      "origine_geopolitique": "USA",
+      "origine_capitaux": "UE",
+      "groupe": "Stellantis",
+      "caractere_principal": "Généraliste+",
+      "caracteres_secondaires": [],
+      "specialisation_ev": "Multi-énergie (Hybride fort)",
+      "presence_reseau_belgique": "Forte",
+      "reputation_fiabilite": "Délicate",
+      "score_fiabilite": 2.4,
+      "feeling_global": {
+        "score": 51.2,
+        "verdict": "Peu adapté",
+        "details": {
+          "fiabilite_100": 48.0,
+          "reseau_100": 85.0,
+          "geopolitique_100": 50.0,
+          "maturite_ev_100": 34.5
+        }
+      },
+      "maturite_ev": {
+        "score": 34.5,
+        "nature": "estimation",
+        "source": "proxy Stellantis (note Peugeot/Citroën)"
+      },
+      "remarques": "Ajout 13/12/2026 (Claude, à vérifier par Bernard). Fiabilité et réseau = appréciation proposée, non mesurée."
+    },
+    {
+      "id": "ds",
+      "nom": "DS Automobiles",
+      "pays_origine": "France",
+      "origine_geopolitique": "UE",
+      "origine_capitaux": "UE",
+      "groupe": "Stellantis",
+      "caractere_principal": "Premium",
+      "caracteres_secondaires": [],
+      "specialisation_ev": "Multi-énergie (Hybride fort)",
+      "presence_reseau_belgique": "Moyenne",
+      "reputation_fiabilite": "Délicate",
+      "score_fiabilite": 2.1,
+      "feeling_global": {
+        "score": 57.5,
+        "verdict": "Correct",
+        "details": {
+          "fiabilite_100": 42.0,
+          "reseau_100": 60.0,
+          "geopolitique_100": 100.0,
+          "maturite_ev_100": 34.5
+        }
+      },
+      "maturite_ev": {
+        "score": 34.5,
+        "nature": "estimation",
+        "source": "proxy Stellantis (note Peugeot/Citroën)"
+      },
+      "remarques": "Ajout 13/12/2026 (Claude, à vérifier par Bernard). Fiabilité et réseau = appréciation proposée, non mesurée."
     }
   ]
 }

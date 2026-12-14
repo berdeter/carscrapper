@@ -14,3 +14,4 @@ archives/
 *.tmp
 ~$*.xlsx
 output.zip
+*.patch
