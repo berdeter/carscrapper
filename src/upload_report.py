@@ -191,6 +191,10 @@ def post_output(
     if problems:
         raise UploadError("structure non conforme, envoi annulé :\n  - " + "\n  - ".join(problems))
 
+    if not dry_run and (paths.ROOT / "PUBLICATION_DESACTIVEE.txt").exists():
+        raise UploadError("publication désactivée dans ce dossier (PUBLICATION_DESACTIVEE.txt) ; "
+                          "seul --dry-run est autorisé.")
+
     token = (token or os.environ.get(TOKEN_ENV, "")).strip()
     if not token and not dry_run:
         raise UploadError(f"jeton absent : définissez la variable d'environnement {TOKEN_ENV}.")

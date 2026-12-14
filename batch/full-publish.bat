@@ -42,6 +42,10 @@ set ARGS=%ARGS% %1
 shift /1
 goto :args
 :run
+if not defined DRY if exist PUBLICATION_DESACTIVEE.txt (
+  echo [ERREUR] Publication desactivee dans ce dossier. Utiliser full.bat ou full-publish.bat --dry-run.
+  exit /b 1
+)
 if "%HAS_TOP%"=="0" set "ARGS=%ARGS% --review-top 10000"
 echo === Chaine complete + publication (%STAMP%) ===
 call "%~dp0full.bat" %ARGS%

@@ -1,0 +1,2 @@
+Branche de travail segment C : aucun envoi vers le site depuis ce dossier.
+Supprimer ce fichier au moment de l'integration dans main.
