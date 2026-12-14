@@ -1300,6 +1300,772 @@
               }
             }
           ]
+        },
+        {
+          "id": "volkswagen_id_3",
+          "nom_canonique": "ID.3",
+          "segment": "C",
+          "type_ev": "100% EV exclusif",
+          "alias_scraping": [
+            "id.3",
+            "id3",
+            "id 3",
+            "id. 3"
+          ],
+          "variantes": [
+            {
+              "variante_id": "vw_id_3_pure_45",
+              "nom_variante": "ID.3 Pure (45 kWh)",
+              "generation": "Phase 1 (2021-2022)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 45.0,
+                "autonomie_wltp_km": 348,
+                "temps_charge_10_80_min": 31,
+                "puissance_dc_max_kw": 110,
+                "conso_wltp_theorique_kwh_100km": 12.93,
+                "puissance_charge_moyenne_10_80_kw": 61.0,
+                "puissance_moteur_kw": [
+                  93,
+                  110
+                ]
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h58",
+                "temps_minutes": 657.9,
+                "temps_heures_decimales": 10.97,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 52.9,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 52.9,
+                "autonomie_autoroute_km": 232.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "vw_id_3_pro_58",
+              "nom_variante": "ID.3 Pro (58 kWh, 107 kW)",
+              "generation": "Phase 1 (2021-2023)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 58.0,
+                "autonomie_wltp_km": 425,
+                "temps_charge_10_80_min": 35,
+                "puissance_dc_max_kw": 120,
+                "conso_wltp_theorique_kwh_100km": 13.65,
+                "puissance_charge_moyenne_10_80_kw": 69.6,
+                "puissance_moteur_kw": 107
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h36",
+                "temps_minutes": 635.9,
+                "temps_heures_decimales": 10.6,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 30.9,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 30.9,
+                "autonomie_autoroute_km": 283.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "vw_id_3_pro_perf_58",
+              "nom_variante": "ID.3 Pro Performance (58 kWh)",
+              "generation": "Phase 1 (2020-2023)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 58.0,
+                "autonomie_wltp_km": 425,
+                "temps_charge_10_80_min": 35,
+                "puissance_dc_max_kw": 120,
+                "conso_wltp_theorique_kwh_100km": 13.65,
+                "puissance_charge_moyenne_10_80_kw": 69.6,
+                "puissance_moteur_kw": 150
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h36",
+                "temps_minutes": 635.9,
+                "temps_heures_decimales": 10.6,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 30.9,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 30.9,
+                "autonomie_autoroute_km": 283.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "vw_id_3_pro_s_77",
+              "nom_variante": "ID.3 Pro S (77 kWh)",
+              "generation": "Phase 1-2 (2020-2024)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 548,
+                "temps_charge_10_80_min": 35,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 14.05,
+                "puissance_charge_moyenne_10_80_kw": 92.4,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "pro s"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 365.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "vw_id_3_pure_52",
+              "nom_variante": "ID.3 Pure (52 kWh)",
+              "generation": "Phase 2 (2024-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 52.0,
+                "autonomie_wltp_km": 388,
+                "temps_charge_10_80_min": 25,
+                "puissance_dc_max_kw": 145,
+                "conso_wltp_theorique_kwh_100km": 13.4,
+                "puissance_charge_moyenne_10_80_kw": 87.4,
+                "puissance_moteur_kw": 125
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h24",
+                "temps_minutes": 624.1,
+                "temps_heures_decimales": 10.4,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 19.1,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 19.1,
+                "autonomie_autoroute_km": 259.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "vw_id_3_pro_59",
+              "nom_variante": "ID.3 Pro (59 kWh)",
+              "generation": "Phase 2 (2024-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 59.0,
+                "autonomie_wltp_km": 434,
+                "temps_charge_10_80_min": 24,
+                "puissance_dc_max_kw": 165,
+                "conso_wltp_theorique_kwh_100km": 13.59,
+                "puissance_charge_moyenne_10_80_kw": 103.2,
+                "puissance_moteur_kw": [
+                  125,
+                  150
+                ]
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h10",
+                "temps_minutes": 610.1,
+                "temps_heures_decimales": 10.17,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 5.1,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 5.1,
+                "autonomie_autoroute_km": 289.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "vw_id_3_pro_s_79",
+              "nom_variante": "ID.3 Pro S (79 kWh)",
+              "generation": "Phase 2 (2024-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 79.0,
+                "autonomie_wltp_km": 559,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 185,
+                "conso_wltp_theorique_kwh_100km": 14.13,
+                "puissance_charge_moyenne_10_80_kw": 127.6,
+                "puissance_moteur_kw": 170
+              },
+              "mots_cles": [
+                "pro s"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 373.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "vw_id_3_gtx_79",
+              "nom_variante": "ID.3 GTX (79 kWh)",
+              "generation": "Phase 2 (2024-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 79.0,
+                "autonomie_wltp_km": 600,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 185,
+                "conso_wltp_theorique_kwh_100km": 13.17,
+                "puissance_charge_moyenne_10_80_kw": 127.6,
+                "puissance_moteur_kw": 210
+              },
+              "mots_cles": [
+                "gtx"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 400.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "vw_id_3_gtx_perf_79",
+              "nom_variante": "ID.3 GTX Performance (79 kWh)",
+              "generation": "Phase 2 (2024-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 79.0,
+                "autonomie_wltp_km": 586,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 185,
+                "conso_wltp_theorique_kwh_100km": 13.48,
+                "puissance_charge_moyenne_10_80_kw": 127.6,
+                "puissance_moteur_kw": 240
+              },
+              "mots_cles": [
+                "gtx performance"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 391.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            }
+          ]
+        },
+        {
+          "id": "volkswagen_id_3_neo",
+          "nom_canonique": "ID.3 Neo",
+          "segment": "C",
+          "type_ev": "100% EV exclusif",
+          "alias_scraping": [
+            "id.3 neo",
+            "id3 neo",
+            "id 3 neo",
+            "id. 3 neo"
+          ],
+          "variantes": [
+            {
+              "variante_id": "vw_id_3_neo_50",
+              "nom_variante": "ID.3 Neo (50 kWh)",
+              "generation": "Neo (2026+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 50.0,
+                "autonomie_wltp_km": 417,
+                "temps_charge_10_80_min": 24,
+                "puissance_dc_max_kw": 105,
+                "conso_wltp_theorique_kwh_100km": 11.99,
+                "puissance_charge_moyenne_10_80_kw": 87.5,
+                "puissance_moteur_kw": 125
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h14",
+                "temps_minutes": 614.0,
+                "temps_heures_decimales": 10.23,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 9.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 9.0,
+                "autonomie_autoroute_km": 278.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "vw_id_3_neo_58",
+              "nom_variante": "ID.3 Neo (58 kWh)",
+              "generation": "Neo (2026+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 58.0,
+                "autonomie_wltp_km": 494,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 105,
+                "conso_wltp_theorique_kwh_100km": 11.74,
+                "puissance_charge_moyenne_10_80_kw": 93.7,
+                "puissance_moteur_kw": 140
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 329.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "vw_id_3_neo_79",
+              "nom_variante": "ID.3 Neo (79 kWh)",
+              "generation": "Neo (2026+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 79.0,
+                "autonomie_wltp_km": 630,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 183,
+                "conso_wltp_theorique_kwh_100km": 12.54,
+                "puissance_charge_moyenne_10_80_kw": 114.4,
+                "puissance_moteur_kw": 170
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 420.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            }
+          ]
         }
       ]
     },
@@ -4920,6 +5686,513 @@
                 },
                 "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
               }
+            }
+          ]
+        },
+        {
+          "id": "cupra_born",
+          "nom_canonique": "Born",
+          "segment": "C",
+          "type_ev": "100% EV exclusif",
+          "alias_scraping": [
+            "born",
+            "cupra born"
+          ],
+          "variantes": [
+            {
+              "variante_id": "cupra_born_45",
+              "nom_variante": "Born (45 kWh)",
+              "generation": "Phase 1 (2022-2023)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 45.0,
+                "autonomie_wltp_km": 340,
+                "temps_charge_10_80_min": 31,
+                "puissance_dc_max_kw": 100,
+                "conso_wltp_theorique_kwh_100km": 13.24,
+                "puissance_charge_moyenne_10_80_kw": 61.0,
+                "puissance_moteur_kw": 110
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "11h02",
+                "temps_minutes": 662.0,
+                "temps_heures_decimales": 11.03,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 57.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 4,
+                "pause_supplementaire_min": 57.0,
+                "autonomie_autoroute_km": 227.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "cupra_born_58",
+              "nom_variante": "Born (58 kWh)",
+              "generation": "Phase 1 (2021-2024)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 58.0,
+                "autonomie_wltp_km": 426,
+                "temps_charge_10_80_min": 35,
+                "puissance_dc_max_kw": 120,
+                "conso_wltp_theorique_kwh_100km": 13.62,
+                "puissance_charge_moyenne_10_80_kw": 69.6,
+                "puissance_moteur_kw": 150
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h36",
+                "temps_minutes": 635.5,
+                "temps_heures_decimales": 10.59,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 30.5,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 30.5,
+                "autonomie_autoroute_km": 284.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "cupra_born_58_eboost",
+              "nom_variante": "Born e-Boost (58 kWh)",
+              "generation": "Phase 1 (2022-2024)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 58.0,
+                "autonomie_wltp_km": 422,
+                "temps_charge_10_80_min": 35,
+                "puissance_dc_max_kw": 120,
+                "conso_wltp_theorique_kwh_100km": 13.74,
+                "puissance_charge_moyenne_10_80_kw": 69.6,
+                "puissance_moteur_kw": 170
+              },
+              "mots_cles": [
+                "eboost",
+                "e boost"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h37",
+                "temps_minutes": 636.9,
+                "temps_heures_decimales": 10.62,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 31.9,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 31.9,
+                "autonomie_autoroute_km": 281.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "cupra_born_59",
+              "nom_variante": "Born (59 kWh)",
+              "generation": "Phase 1 (2024-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 59.0,
+                "autonomie_wltp_km": 428,
+                "temps_charge_10_80_min": 25,
+                "puissance_dc_max_kw": 165,
+                "conso_wltp_theorique_kwh_100km": 13.79,
+                "puissance_charge_moyenne_10_80_kw": 99.1,
+                "puissance_moteur_kw": [
+                  150,
+                  170
+                ]
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h13",
+                "temps_minutes": 613.3,
+                "temps_heures_decimales": 10.22,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 8.3,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 8.3,
+                "autonomie_autoroute_km": 285.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "cupra_born_77",
+              "nom_variante": "Born e-Boost (77 kWh)",
+              "generation": "Phase 1 (2022-2025)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 551,
+                "temps_charge_10_80_min": 30,
+                "puissance_dc_max_kw": 170,
+                "conso_wltp_theorique_kwh_100km": 13.97,
+                "puissance_charge_moyenne_10_80_kw": 107.8,
+                "puissance_moteur_kw": 170
+              },
+              "mots_cles": [
+                "eboost",
+                "e boost"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 367.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "cupra_born_79",
+              "nom_variante": "Born (79 kWh)",
+              "generation": "Phase 1-2 (2025+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 79.0,
+                "autonomie_wltp_km": 600,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 183,
+                "conso_wltp_theorique_kwh_100km": 13.17,
+                "puissance_charge_moyenne_10_80_kw": 114.4,
+                "puissance_moteur_kw": 170
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 400.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "cupra_born_vz_79",
+              "nom_variante": "Born VZ (79 kWh)",
+              "generation": "Phase 1-2 (2024+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 79.0,
+                "autonomie_wltp_km": 570,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 185,
+                "conso_wltp_theorique_kwh_100km": 13.86,
+                "puissance_charge_moyenne_10_80_kw": 127.6,
+                "puissance_moteur_kw": 240
+              },
+              "mots_cles": [
+                "vz"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 380.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "cupra_born_58_2026",
+              "nom_variante": "Born (58 kWh, 140 kW)",
+              "generation": "Phase 2 (2026+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 58.0,
+                "autonomie_wltp_km": 450,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 105,
+                "conso_wltp_theorique_kwh_100km": 12.89,
+                "puissance_charge_moyenne_10_80_kw": 93.7,
+                "puissance_moteur_kw": 140
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h10",
+                "temps_minutes": 609.9,
+                "temps_heures_decimales": 10.16,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 4.9,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 4.9,
+                "autonomie_autoroute_km": 300.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (14/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Autonomie WLTP 450 km et charge estimées : à vérifier sur le tarif Cupra."
             }
           ]
         }

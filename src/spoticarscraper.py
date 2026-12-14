@@ -26,6 +26,7 @@ from carhelper import CarHelper
 class SpoticarScraper(CarScraperBase):
     URL = "https://www.spoticar.be/fr/voitures-occasion?page=1&filters[0][energy]=electrique&gps[lat]=50.647693&gps[lon]=5.55916&filters[3][location][lat]=50.647693&filters[3][location][lon]=5.55916&filters[3][location][place]=4000%2C%20Li%C3%A8ge%2C%20Belgique&filters[3][location][radius]=50&filters[4][category]=citadine"
     SITE = "https://www.spoticar.be"
+    SEARCH_URLS = (URL, URL.replace("[category]=citadine", "[category]=berline"))
     USER_AGENT = (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
         " (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
@@ -38,16 +39,19 @@ class SpoticarScraper(CarScraperBase):
     # ------------------------------------------------------------------
     def scrape_base_data(self, max_pages: int = 200) -> List[CarListing]:
         """`max_pages` = nombre de lots de cartes chargés (1 lot initial + max_pages-1 clics)."""
-        print("[Spoticar] Chargement du catalogue complet (clics sur 'Afficher plus')...")
-        html, total = self._load_catalog_html(max_pages)
-        listings = self._parse_cards(html, limit=total)
+        def fetch(url):
+            print("[Spoticar] Chargement du catalogue (clics sur 'Afficher plus')...")
+            html, total = self._load_catalog_html(url, max_pages)
+            return self._parse_cards(html, limit=total)
+
+        listings = self._merge_searches(self.SEARCH_URLS, fetch)
         print(f"[Spoticar] Total : {len(listings)} véhicules extraits.")
         return listings
 
     # ------------------------------------------------------------------
     # Navigateur
     # ------------------------------------------------------------------
-    def _load_catalog_html(self, max_pages: int) -> Tuple[str, Optional[int]]:
+    def _load_catalog_html(self, url: str, max_pages: int) -> Tuple[str, Optional[int]]:
         """(HTML de la page après chargement, total annoncé par le site ou None). En cas d'erreur de navigation,
         renvoie ce qui est déjà chargé (des résultats partiels valent mieux que rien : le pipeline les fusionne
         dans raw_listings.json)."""
@@ -66,7 +70,7 @@ class SpoticarScraper(CarScraperBase):
                 page = context.new_page()
                 total = None
                 try:
-                    page.goto(self.URL, wait_until="domcontentloaded", timeout=60000)
+                    page.goto(url, wait_until="domcontentloaded", timeout=60000)
                     self._dismiss_cookies(page)
                     self._wait_for_cards(page)
                     total = self._announced_total(page)

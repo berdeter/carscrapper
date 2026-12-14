@@ -101,6 +101,8 @@ class RenewScraper(CarScraperBase):
     BASE = "https://fr-be.renew.auto"
     SEARCH_PATH = "/achat-vehicules-occasions.html?battery.leasingMode.raw=B&bodyType.groupLabel.raw=citadine&energy.groupLabel.raw=electrique&location=50.63507569999999%2C5.5628874%2C50%2C4000%2CLi%C3%A8ge%2C4000%20Li%C3%A8ge"
 
+    SEARCH_PATHS = (SEARCH_PATH, SEARCH_PATH.replace("groupLabel.raw=citadine", "groupLabel.raw=berline"))
+
     def __init__(
         self,
         helper: CarHelper,
@@ -146,6 +148,9 @@ class RenewScraper(CarScraperBase):
     def scrape_base_data(self, max_pages: int = 10) -> List[CarListing]:
         print("[Renew] Chargement du catalogue électrique Belgique...")
         self.stats = {k: 0 for k in self.stats}
+        return self._merge_searches(self.SEARCH_PATHS, lambda path: self._scrape_search(path, max_pages))
+
+    def _scrape_search(self, search_path: str, max_pages: int) -> List[CarListing]:
         seen_ids: Set[str] = set()
         listings: List[CarListing] = []
 
@@ -153,7 +158,7 @@ class RenewScraper(CarScraperBase):
             params = {"energy.groupLabel.raw": "electrique"}
             if page > 1:
                 params["page"] = str(page)
-            url = f"{urljoin(self.BASE, self.SEARCH_PATH)}?{urlencode(params)}"
+            url = f"{urljoin(self.BASE, search_path)}?{urlencode(params)}"
 
             soup = self._get(url)
             if soup is None:

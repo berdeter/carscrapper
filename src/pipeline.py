@@ -222,6 +222,9 @@ class CarPipeline:
             keys.append(key)
 
         gone = 0
+        if mark_missing and not getattr(scraper, "complete", True):
+            print(f"   ⚠️ Collecte {name} incomplète : annonces disparues non marquées.")
+            mark_missing = False
         if mark_missing and listings:
             seen = set(keys)
             for k, rec in self.raw.items():

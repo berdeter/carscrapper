@@ -57,6 +57,21 @@ class DetailsGoneError(DetailsFetchError):
 
 
 class CarScraperBase(ABC):
+    complete = True   # False : une recherche n'a rien ramené, --mark-missing doit être ignoré
+
+    def _merge_searches(self, searches, fetch) -> List[CarListing]:
+        """Lance `fetch(recherche)` pour chaque carrosserie et réunit les annonces (sans doublon d'URL)."""
+        self.complete = True
+        merged = {}
+        for search in searches:
+            found = fetch(search)
+            if not found:
+                self.complete = False
+                print(f"[{type(self).__name__}] ⚠️ Aucune annonce pour la recherche : {search}")
+            for listing in found:
+                merged.setdefault(listing.url or id(listing), listing)
+        return list(merged.values())
+
     @abstractmethod
     def scrape_base_data(self, max_pages: int = 200)  -> List[CarListing]:
         """Extrait les données de base des annonces d'une page de liste"""

@@ -50,19 +50,25 @@ class AutoscoutScraper(CarScraperBase):
         "https://www.autoscout24.be/fr/lst/cit_liege-belgium/bt_citadine/ft_electrique?cy=B&damaged_listing=exclude&desc=0&powerfrom=20&powertype=kw&pricefrom=5000&sort=standard&ustate=N%2CU&zip=Li%C3%A8ge+%28Belgium%29&zipr=50&lat=50.64396&lon=5.57074&atype=C&search_id=m9mmcxptw6&source=listpage_pagination"
     )
     SITE = "https://www.autoscout24.be"
+    # Citadines puis berlines (les compactes y sont classées) : deux recherches, un seul scraper.
+    SEARCH_URLS = (BASE_URL, BASE_URL.replace("/bt_citadine/", "/bt_berline/"))
+    PAGE_LIMIT = 20   # au-delà, AutoScout24 ne sert plus de résultats
 
     def __init__(self, helper: CarHelper):
         self.helper = helper
 
     # ------------------------------------------------------------------
     def scrape_base_data(self, max_pages: int = 200) -> List[CarListing]:
+        return self._merge_searches(self.SEARCH_URLS, lambda url: self._scrape_search(url, max_pages))
+
+    def _scrape_search(self, base_url: str, max_pages: int) -> List[CarListing]:
         print(f"[AutoScout24] Chargement des annonces (jusqu'à {max_pages} pages)...")
         listings: List[CarListing] = []
         seen_urls = set()
 
         for page_num in range(1, max_pages + 1):
-            sep = "&" if "?" in self.BASE_URL else "?"
-            url = f"{self.BASE_URL}{sep}page={page_num}" if page_num > 1 else self.BASE_URL
+            sep = "&" if "?" in base_url else "?"
+            url = f"{base_url}{sep}page={page_num}" if page_num > 1 else base_url
 
             try:
                 response = requests.get(url, headers=self.helper.headers, timeout=15)
@@ -104,6 +110,9 @@ class AutoscoutScraper(CarScraperBase):
             )
             if page_added == 0:
                 break
+            if page_num == self.PAGE_LIMIT and len(items) >= 20:
+                print(f"[AutoScout24] ⚠️ {self.PAGE_LIMIT} pages pleines : résultats probablement tronqués.")
+                self.complete = False
 
             # Pause courtoise entre deux PAGES pour éviter le bannissement IP
             time.sleep(random.uniform(0.8, 1.6))
