@@ -434,6 +434,1143 @@
               }
             }
           ]
+        },
+        {
+          "id": "skoda_enyaq",
+          "nom_canonique": "Enyaq",
+          "segment": "C",
+          "type_ev": "100% EV exclusif",
+          "alias_scraping": [
+            "enyaq"
+          ],
+          "variantes": [
+            {
+              "variante_id": "skoda_enyaq_60_62",
+              "nom_variante": "Enyaq 60 (58 kWh utile / 62 kWh)",
+              "generation": "Gén 1 (2021-2024)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 58.0,
+                "autonomie_wltp_km": 400,
+                "temps_charge_10_80_min": 35,
+                "puissance_dc_max_kw": 120,
+                "conso_wltp_theorique_kwh_100km": 14.5,
+                "puissance_charge_moyenne_10_80_kw": 69.6,
+                "puissance_moteur_kw": 132
+              },
+              "mots_cles": [
+                "60"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h46",
+                "temps_minutes": 645.8,
+                "temps_heures_decimales": 10.76,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 40.8,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 40.8,
+                "autonomie_autoroute_km": 267.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "skoda_enyaq_60_63",
+              "nom_variante": "Enyaq 60 (59 kWh utile / 63 kWh)",
+              "generation": "Gén 1 (2025)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 59.0,
+                "autonomie_wltp_km": 444,
+                "temps_charge_10_80_min": 24,
+                "puissance_dc_max_kw": 165,
+                "conso_wltp_theorique_kwh_100km": 13.29,
+                "puissance_charge_moyenne_10_80_kw": 103.2,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "60"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h08",
+                "temps_minutes": 608.1,
+                "temps_heures_decimales": 10.13,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 3.1,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 3.1,
+                "autonomie_autoroute_km": 296.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "skoda_enyaq_60_lfp",
+              "nom_variante": "Enyaq 60 LFP (58 kWh utile / 61 kWh)",
+              "generation": "Gén 1 (2026+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 58.0,
+                "autonomie_wltp_km": 410,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 105,
+                "conso_wltp_theorique_kwh_100km": 14.15,
+                "puissance_charge_moyenne_10_80_kw": 93.7,
+                "puissance_moteur_kw": 140
+              },
+              "mots_cles": [
+                "60"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h20",
+                "temps_minutes": 619.9,
+                "temps_heures_decimales": 10.33,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 14.9,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 14.9,
+                "autonomie_autoroute_km": 273.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "skoda_enyaq_80",
+              "nom_variante": "Enyaq 80 (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2021-2024)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 500,
+                "temps_charge_10_80_min": 32,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 15.4,
+                "puissance_charge_moyenne_10_80_kw": 101.1,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "80"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h07",
+                "temps_minutes": 607.3,
+                "temps_heures_decimales": 10.12,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 2.3,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 2.3,
+                "autonomie_autoroute_km": 333.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "skoda_enyaq_85",
+              "nom_variante": "Enyaq 85 (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2024-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 566,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 165,
+                "conso_wltp_theorique_kwh_100km": 13.6,
+                "puissance_charge_moyenne_10_80_kw": 111.5,
+                "puissance_moteur_kw": [
+                  210,
+                  220
+                ]
+              },
+              "mots_cles": [
+                "85"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 377.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "skoda_enyaq_rs_77",
+              "nom_variante": "Enyaq RS (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2022-2023)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 460,
+                "temps_charge_10_80_min": 36,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 16.74,
+                "puissance_charge_moyenne_10_80_kw": 89.8,
+                "puissance_moteur_kw": [
+                  220,
+                  225
+                ]
+              },
+              "mots_cles": [
+                "rs"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h26",
+                "temps_minutes": 625.7,
+                "temps_heures_decimales": 10.43,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 20.7,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 20.7,
+                "autonomie_autoroute_km": 307.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "skoda_enyaq_rs_79",
+              "nom_variante": "Enyaq RS (79 kWh utile / 84 kWh)",
+              "generation": "Gén 1 (2024+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 79.0,
+                "autonomie_wltp_km": 542,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 165,
+                "conso_wltp_theorique_kwh_100km": 14.58,
+                "puissance_charge_moyenne_10_80_kw": 114.4,
+                "puissance_moteur_kw": 250
+              },
+              "mots_cles": [
+                "rs"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 361.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            }
+          ]
+        },
+        {
+          "id": "skoda_enyaq_coupe",
+          "nom_canonique": "Enyaq Coupé",
+          "segment": "C",
+          "type_ev": "100% EV exclusif",
+          "alias_scraping": [
+            "enyaq coupe",
+            "enyaq coupé"
+          ],
+          "variantes": [
+            {
+              "variante_id": "skoda_enyaq_coupe_60_lfp",
+              "nom_variante": "Enyaq Coupé 60 LFP (58 kWh utile / 61 kWh)",
+              "generation": "Gén 1 (2026+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 58.0,
+                "autonomie_wltp_km": 426,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 105,
+                "conso_wltp_theorique_kwh_100km": 13.62,
+                "puissance_charge_moyenne_10_80_kw": 93.7,
+                "puissance_moteur_kw": 140
+              },
+              "mots_cles": [
+                "60"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h16",
+                "temps_minutes": 615.5,
+                "temps_heures_decimales": 10.26,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 10.5,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 10.5,
+                "autonomie_autoroute_km": 284.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "skoda_enyaq_coupe_80",
+              "nom_variante": "Enyaq Coupé 80 (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2021-2024)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 520,
+                "temps_charge_10_80_min": 32,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 14.81,
+                "puissance_charge_moyenne_10_80_kw": 101.1,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "80"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 347.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "skoda_enyaq_coupe_85",
+              "nom_variante": "Enyaq Coupé 85 (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2024-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 591,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 165,
+                "conso_wltp_theorique_kwh_100km": 13.03,
+                "puissance_charge_moyenne_10_80_kw": 111.5,
+                "puissance_moteur_kw": [
+                  210,
+                  220
+                ]
+              },
+              "mots_cles": [
+                "85"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 394.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "skoda_enyaq_coupe_rs_77",
+              "nom_variante": "Enyaq Coupé RS (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2022-2023)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 497,
+                "temps_charge_10_80_min": 36,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 15.49,
+                "puissance_charge_moyenne_10_80_kw": 89.8,
+                "puissance_moteur_kw": [
+                  220,
+                  225
+                ]
+              },
+              "mots_cles": [
+                "rs"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h14",
+                "temps_minutes": 614.4,
+                "temps_heures_decimales": 10.24,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 9.4,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 9.4,
+                "autonomie_autoroute_km": 331.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "skoda_enyaq_coupe_rs_79",
+              "nom_variante": "Enyaq Coupé RS (79 kWh utile / 84 kWh)",
+              "generation": "Gén 1 (2024+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 79.0,
+                "autonomie_wltp_km": 548,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 165,
+                "conso_wltp_theorique_kwh_100km": 14.42,
+                "puissance_charge_moyenne_10_80_kw": 114.4,
+                "puissance_moteur_kw": 250
+              },
+              "mots_cles": [
+                "rs"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 365.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            }
+          ]
+        },
+        {
+          "id": "skoda_elroq",
+          "nom_canonique": "Elroq",
+          "segment": "C",
+          "type_ev": "100% EV exclusif",
+          "alias_scraping": [
+            "elroq"
+          ],
+          "variantes": [
+            {
+              "variante_id": "skoda_elroq_50",
+              "nom_variante": "Elroq 50 (52 kWh utile / 55 kWh)",
+              "generation": "Gén 1 (2025+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 52.0,
+                "autonomie_wltp_km": 375,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 145,
+                "conso_wltp_theorique_kwh_100km": 13.87,
+                "puissance_charge_moyenne_10_80_kw": 78.0,
+                "puissance_moteur_kw": 125
+              },
+              "mots_cles": [
+                "50"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h37",
+                "temps_minutes": 637.0,
+                "temps_heures_decimales": 10.62,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 32.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 32.0,
+                "autonomie_autoroute_km": 250.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "skoda_elroq_60_63",
+              "nom_variante": "Elroq 60 (59 kWh utile / 63 kWh)",
+              "generation": "Gén 1 (2025)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 59.0,
+                "autonomie_wltp_km": 422,
+                "temps_charge_10_80_min": 24,
+                "puissance_dc_max_kw": 165,
+                "conso_wltp_theorique_kwh_100km": 13.98,
+                "puissance_charge_moyenne_10_80_kw": 103.2,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "60"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h13",
+                "temps_minutes": 612.8,
+                "temps_heures_decimales": 10.21,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 7.8,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 7.8,
+                "autonomie_autoroute_km": 281.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "skoda_elroq_60_lfp",
+              "nom_variante": "Elroq 60 LFP (58 kWh utile / 61 kWh)",
+              "generation": "Gén 1 (2026+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 58.0,
+                "autonomie_wltp_km": 410,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 105,
+                "conso_wltp_theorique_kwh_100km": 14.15,
+                "puissance_charge_moyenne_10_80_kw": 93.7,
+                "puissance_moteur_kw": 140
+              },
+              "mots_cles": [
+                "60"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h20",
+                "temps_minutes": 619.9,
+                "temps_heures_decimales": 10.33,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 14.9,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 14.9,
+                "autonomie_autoroute_km": 273.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "skoda_elroq_85",
+              "nom_variante": "Elroq 85 (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2025+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 560,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 165,
+                "conso_wltp_theorique_kwh_100km": 13.75,
+                "puissance_charge_moyenne_10_80_kw": 111.5,
+                "puissance_moteur_kw": [
+                  210,
+                  220
+                ]
+              },
+              "mots_cles": [
+                "85"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 373.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "skoda_elroq_rs",
+              "nom_variante": "Elroq RS (79 kWh utile / 84 kWh)",
+              "generation": "Gén 1 (2025+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 79.0,
+                "autonomie_wltp_km": 560,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 165,
+                "conso_wltp_theorique_kwh_100km": 14.11,
+                "puissance_charge_moyenne_10_80_kw": 127.6,
+                "puissance_moteur_kw": 250
+              },
+              "mots_cles": [
+                "rs"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 373.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            }
+          ]
         }
       ]
     },
@@ -2064,6 +3201,804 @@
                 },
                 "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
               }
+            }
+          ]
+        },
+        {
+          "id": "volkswagen_id_4",
+          "nom_canonique": "ID.4",
+          "segment": "C",
+          "type_ev": "100% EV exclusif",
+          "alias_scraping": [
+            "id.4",
+            "id4",
+            "id 4",
+            "id. 4"
+          ],
+          "variantes": [
+            {
+              "variante_id": "vw_id_4_pure_52",
+              "nom_variante": "ID.4 Pure (52 kWh utile / 55 kWh)",
+              "generation": "Gén 1 (2021-2024)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 52.0,
+                "autonomie_wltp_km": 363,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 110,
+                "conso_wltp_theorique_kwh_100km": 14.33,
+                "puissance_charge_moyenne_10_80_kw": 75.3,
+                "puissance_moteur_kw": [
+                  109,
+                  125
+                ]
+              },
+              "mots_cles": [
+                "pure"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h45",
+                "temps_minutes": 644.8,
+                "temps_heures_decimales": 10.75,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 39.8,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 39.8,
+                "autonomie_autoroute_km": 242.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              }
+            },
+            {
+              "variante_id": "vw_id_4_pro_77_128",
+              "nom_variante": "ID.4 Pro (77 kWh utile / 82 kWh, 128 kW)",
+              "generation": "Gén 1 (2021-2025)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 519,
+                "temps_charge_10_80_min": 32,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 14.84,
+                "puissance_charge_moyenne_10_80_kw": 101.1,
+                "puissance_moteur_kw": 128
+              },
+              "mots_cles": [
+                "pro"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 346.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "vw_id_4_pro_perf_77",
+              "nom_variante": "ID.4 Pro Performance (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2021-2024)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 522,
+                "temps_charge_10_80_min": 32,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 14.75,
+                "puissance_charge_moyenne_10_80_kw": 101.1,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "pro performance"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 348.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "vw_id_4_pro_77_210",
+              "nom_variante": "ID.4 Pro (77 kWh utile / 82 kWh, 210 kW)",
+              "generation": "Gén 1 (2024-2025)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 546,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 175,
+                "conso_wltp_theorique_kwh_100km": 14.1,
+                "puissance_charge_moyenne_10_80_kw": 115.5,
+                "puissance_moteur_kw": 210
+              },
+              "mots_cles": [
+                "pro"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 364.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "vw_id_4_pro_79",
+              "nom_variante": "ID.4 Pro (79 kWh utile / 84 kWh)",
+              "generation": "Gén 1 (2026+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 79.0,
+                "autonomie_wltp_km": 564,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 165,
+                "conso_wltp_theorique_kwh_100km": 14.01,
+                "puissance_charge_moyenne_10_80_kw": 114.4,
+                "puissance_moteur_kw": 210
+              },
+              "mots_cles": [
+                "pro"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 376.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "vw_id_4_gtx_77",
+              "nom_variante": "ID.4 GTX 4Motion (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2021-2024)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 512,
+                "temps_charge_10_80_min": 32,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 15.04,
+                "puissance_charge_moyenne_10_80_kw": 101.1,
+                "puissance_moteur_kw": 220
+              },
+              "mots_cles": [
+                "gtx"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 341.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "vw_id_4_gtx_79",
+              "nom_variante": "ID.4 GTX 4Motion (79 kWh utile / 84 kWh)",
+              "generation": "Gén 1 (2025+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 79.0,
+                "autonomie_wltp_km": 529,
+                "temps_charge_10_80_min": 27,
+                "puissance_dc_max_kw": 185,
+                "conso_wltp_theorique_kwh_100km": 14.93,
+                "puissance_charge_moyenne_10_80_kw": 122.9,
+                "puissance_moteur_kw": 250
+              },
+              "mots_cles": [
+                "gtx"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 353.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            }
+          ]
+        },
+        {
+          "id": "volkswagen_id_5",
+          "nom_canonique": "ID.5",
+          "segment": "C",
+          "type_ev": "100% EV exclusif",
+          "alias_scraping": [
+            "id.5",
+            "id5",
+            "id 5",
+            "id. 5"
+          ],
+          "variantes": [
+            {
+              "variante_id": "vw_id_5_pro_128",
+              "nom_variante": "ID.5 Pro (77 kWh utile / 82 kWh, 128 kW)",
+              "generation": "Gén 1 (2022-2025)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 520,
+                "temps_charge_10_80_min": 30,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 14.81,
+                "puissance_charge_moyenne_10_80_kw": 107.8,
+                "puissance_moteur_kw": 128
+              },
+              "mots_cles": [
+                "pro"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 347.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "vw_id_5_pro_perf",
+              "nom_variante": "ID.5 Pro Performance (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2022-2025)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 520,
+                "temps_charge_10_80_min": 30,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 14.81,
+                "puissance_charge_moyenne_10_80_kw": 107.8,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "pro performance"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 347.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "vw_id_5_pro_210",
+              "nom_variante": "ID.5 Pro (77 kWh utile / 82 kWh, 210 kW)",
+              "generation": "Gén 1 (2024-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 553,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 175,
+                "conso_wltp_theorique_kwh_100km": 13.92,
+                "puissance_charge_moyenne_10_80_kw": 115.5,
+                "puissance_moteur_kw": 210
+              },
+              "mots_cles": [
+                "pro"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 369.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "vw_id_5_gtx_77",
+              "nom_variante": "ID.5 GTX 4Motion (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2022-2024)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 490,
+                "temps_charge_10_80_min": 32,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 15.71,
+                "puissance_charge_moyenne_10_80_kw": 101.1,
+                "puissance_moteur_kw": 220
+              },
+              "mots_cles": [
+                "gtx"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h10",
+                "temps_minutes": 609.8,
+                "temps_heures_decimales": 10.16,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 4.8,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 4.8,
+                "autonomie_autoroute_km": 327.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "vw_id_5_gtx_79",
+              "nom_variante": "ID.5 GTX 4Motion (79 kWh utile / 84 kWh)",
+              "generation": "Gén 1 (2025+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 79.0,
+                "autonomie_wltp_km": 526,
+                "temps_charge_10_80_min": 27,
+                "puissance_dc_max_kw": 185,
+                "conso_wltp_theorique_kwh_100km": 15.02,
+                "puissance_charge_moyenne_10_80_kw": 122.9,
+                "puissance_moteur_kw": 250
+              },
+              "mots_cles": [
+                "gtx"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 351.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
             }
           ]
         }
@@ -4838,6 +6773,800 @@
               }
             }
           ]
+        },
+        {
+          "id": "audi_q4_etron",
+          "nom_canonique": "Q4 e-tron",
+          "segment": "C",
+          "type_ev": "100% EV exclusif",
+          "alias_scraping": [
+            "q4 e-tron",
+            "q4 etron",
+            "q4"
+          ],
+          "variantes": [
+            {
+              "variante_id": "audi_q4_35",
+              "nom_variante": "Q4 e-tron 35 (52 kWh utile / 55 kWh)",
+              "generation": "Gén 1 (2023-2024)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 52.0,
+                "autonomie_wltp_km": 341,
+                "temps_charge_10_80_min": 38,
+                "puissance_dc_max_kw": 100,
+                "conso_wltp_theorique_kwh_100km": 15.25,
+                "puissance_charge_moyenne_10_80_kw": 57.5,
+                "puissance_moteur_kw": 125
+              },
+              "mots_cles": [
+                "35"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "11h25",
+                "temps_minutes": 685.1,
+                "temps_heures_decimales": 11.42,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 80.1,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 4,
+                "pause_supplementaire_min": 80.1,
+                "autonomie_autoroute_km": 227.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "audi_q4_40_82",
+              "nom_variante": "Q4 e-tron 40 (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2021-2024)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 520,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 14.81,
+                "puissance_charge_moyenne_10_80_kw": 111.5,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "40"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 347.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "audi_q4_40_63",
+              "nom_variante": "Q4 e-tron 40 (59 kWh utile / 63 kWh)",
+              "generation": "Gén 1 (2025-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 59.0,
+                "autonomie_wltp_km": 412,
+                "temps_charge_10_80_min": 24,
+                "puissance_dc_max_kw": 165,
+                "conso_wltp_theorique_kwh_100km": 14.32,
+                "puissance_charge_moyenne_10_80_kw": 103.2,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "40"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h15",
+                "temps_minutes": 615.2,
+                "temps_heures_decimales": 10.25,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 10.2,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 10.2,
+                "autonomie_autoroute_km": 275.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "audi_q4_45",
+              "nom_variante": "Q4 e-tron 45 (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2024-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 560,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 175,
+                "conso_wltp_theorique_kwh_100km": 13.75,
+                "puissance_charge_moyenne_10_80_kw": 115.5,
+                "puissance_moteur_kw": 210
+              },
+              "mots_cles": [
+                "45"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 373.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "audi_q4_50",
+              "nom_variante": "Q4 e-tron 50 quattro (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2021-2024)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 488,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 15.78,
+                "puissance_charge_moyenne_10_80_kw": 111.5,
+                "puissance_moteur_kw": 220
+              },
+              "mots_cles": [
+                "50"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h06",
+                "temps_minutes": 605.9,
+                "temps_heures_decimales": 10.1,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.9,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.9,
+                "autonomie_autoroute_km": 325.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "audi_q4_55",
+              "nom_variante": "Q4 e-tron 55 quattro (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2024-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 520,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 175,
+                "conso_wltp_theorique_kwh_100km": 14.81,
+                "puissance_charge_moyenne_10_80_kw": 115.5,
+                "puissance_moteur_kw": 250
+              },
+              "mots_cles": [
+                "55"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 347.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            }
+          ]
+        },
+        {
+          "id": "audi_q4_sportback_etron",
+          "nom_canonique": "Q4 Sportback e-tron",
+          "segment": "C",
+          "type_ev": "100% EV exclusif",
+          "alias_scraping": [
+            "q4 sportback e-tron",
+            "q4 sportback etron",
+            "q4 sportback"
+          ],
+          "variantes": [
+            {
+              "variante_id": "audi_q4_sb_35",
+              "nom_variante": "Q4 Sportback e-tron 35 (52 kWh utile / 55 kWh)",
+              "generation": "Gén 1 (2023-2024)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 52.0,
+                "autonomie_wltp_km": 349,
+                "temps_charge_10_80_min": 38,
+                "puissance_dc_max_kw": 100,
+                "conso_wltp_theorique_kwh_100km": 14.9,
+                "puissance_charge_moyenne_10_80_kw": 57.5,
+                "puissance_moteur_kw": 125
+              },
+              "mots_cles": [
+                "35"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "11h20",
+                "temps_minutes": 680.1,
+                "temps_heures_decimales": 11.34,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 75.1,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 75.1,
+                "autonomie_autoroute_km": 233.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "audi_q4_sb_40_82",
+              "nom_variante": "Q4 Sportback e-tron 40 (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2021-2024)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 534,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 14.42,
+                "puissance_charge_moyenne_10_80_kw": 111.5,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "40"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 356.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "audi_q4_sb_40_63",
+              "nom_variante": "Q4 Sportback e-tron 40 (59 kWh utile / 63 kWh)",
+              "generation": "Gén 1 (2025-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 59.0,
+                "autonomie_wltp_km": 423,
+                "temps_charge_10_80_min": 24,
+                "puissance_dc_max_kw": 165,
+                "conso_wltp_theorique_kwh_100km": 13.95,
+                "puissance_charge_moyenne_10_80_kw": 103.2,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "40"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h13",
+                "temps_minutes": 612.6,
+                "temps_heures_decimales": 10.21,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 7.6,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 7.6,
+                "autonomie_autoroute_km": 282.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "audi_q4_sb_45",
+              "nom_variante": "Q4 Sportback e-tron 45 (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2024-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 570,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 175,
+                "conso_wltp_theorique_kwh_100km": 13.51,
+                "puissance_charge_moyenne_10_80_kw": 115.5,
+                "puissance_moteur_kw": 210
+              },
+              "mots_cles": [
+                "45"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 380.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "audi_q4_sb_50",
+              "nom_variante": "Q4 Sportback e-tron 50 quattro (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2021-2024)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 497,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 15.49,
+                "puissance_charge_moyenne_10_80_kw": 111.5,
+                "puissance_moteur_kw": 220
+              },
+              "mots_cles": [
+                "50"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 331.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "audi_q4_sb_55",
+              "nom_variante": "Q4 Sportback e-tron 55 quattro (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2024-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 539,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 175,
+                "conso_wltp_theorique_kwh_100km": 14.29,
+                "puissance_charge_moyenne_10_80_kw": 115.5,
+                "puissance_moteur_kw": 250
+              },
+              "mots_cles": [
+                "55"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 359.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            }
+          ]
         }
       ]
     },
@@ -6193,6 +8922,145 @@
                 "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
               },
               "remarque": "Autonomie WLTP 450 km et charge estimées : à vérifier sur le tarif Cupra."
+            }
+          ]
+        },
+        {
+          "id": "cupra_tavascan",
+          "nom_canonique": "Tavascan",
+          "segment": "C",
+          "type_ev": "100% EV exclusif",
+          "alias_scraping": [
+            "tavascan"
+          ],
+          "variantes": [
+            {
+              "variante_id": "cupra_tavascan_endurance",
+              "nom_variante": "Tavascan Endurance (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2024+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 550,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 14.0,
+                "puissance_charge_moyenne_10_80_kw": 115.5,
+                "puissance_moteur_kw": 210
+              },
+              "mots_cles": [
+                "endurance"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 367.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "cupra_tavascan_vz",
+              "nom_variante": "Tavascan VZ (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2024+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 517,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 14.89,
+                "puissance_charge_moyenne_10_80_kw": 115.5,
+                "puissance_moteur_kw": 250
+              },
+              "mots_cles": [
+                "vz"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 345.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
             }
           ]
         }
