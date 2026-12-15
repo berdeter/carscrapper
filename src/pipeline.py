@@ -32,6 +32,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import sys
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -122,13 +123,17 @@ class CarPipeline:
         scrapers_list = []
         search_paths = glob.glob(str(paths.SRC_DIR / "*scraper.py"))  # indépendant du dossier courant
 
-        for filepath in set(search_paths):
+        for filepath in sorted(search_paths):
             module_name = os.path.splitext(os.path.basename(filepath))[0]
             try:
                 spec = importlib.util.spec_from_file_location(module_name, filepath)
                 if spec and spec.loader:
-                    module = importlib.util.module_from_spec(spec)
-                    spec.loader.exec_module(module)
+                    module = sys.modules.get(module_name)
+                    if module is None:
+                        module = importlib.util.module_from_spec(spec)
+                        # Sans référence durable, le ramasse-miettes peut détruire la classe avant la découverte.
+                        sys.modules[module_name] = module
+                        spec.loader.exec_module(module)
             except Exception as e:
                 print(f"⚠️ Impossible d'importer {filepath} : {e}")
 
