@@ -16,7 +16,7 @@ import time
 import unicodedata
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
-from urllib.parse import parse_qs, urlencode, urljoin, urlparse
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
 import requests
 from bs4 import BeautifulSoup
@@ -158,7 +158,11 @@ class RenewScraper(CarScraperBase):
             params = {"energy.groupLabel.raw": "electrique"}
             if page > 1:
                 params["page"] = str(page)
-            url = f"{urljoin(self.BASE, search_path)}?{urlencode(params)}"
+            # Fusion propre des paramètres : un second « ? » (ancienne forme) est désormais refusé par le site.
+            parts = urlsplit(urljoin(self.BASE, search_path))
+            query = dict(parse_qsl(parts.query))
+            query.update(params)
+            url = urlunsplit(parts._replace(query=urlencode(query)))
 
             soup = self._get(url)
             if soup is None:
