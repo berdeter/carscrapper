@@ -1,0 +1,3 @@
+Branche historique-json : aucun envoi JSON vers le site depuis ce dossier.
+Le site ne sait pas encore lire ce format (credits Base44 en attente).
+Supprimer ce fichier au moment de l integration, apres adaptation du site.

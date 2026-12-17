@@ -20,3 +20,4 @@ EXPORT_BASENAME = "best_ev_opportunities"
 OFFER_REVIEWS = DATA_DIR / "offer_reviews.json"   # revues d'offres par IA (batch\review.bat)
 REVIEWS_DIR = OUTPUT_DIR / "reviews"               # rapports Markdown des revues
 PUBLIC_DIR = OUTPUT_DIR / "public"                 # version publiable (site) : sans prix estimé ni indice
+INGEST_JSON = OUTPUT_DIR / "ingest" / "ingest.json"   # charge utile JSON v2 (hors de output/public : pas dans l'archive zip)

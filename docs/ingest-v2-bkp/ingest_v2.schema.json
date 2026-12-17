@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ingest_v2",
+  "title": "Charge utile envoyee a /api/public-routes/ingest (schema_version 2)",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "data_date", "offers", "retired_offers", "docs"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {"const": 2},
+    "generated_at": {"$ref": "#/$defs/datetime"},
+    "data_date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "offers": {"type": "array", "items": {"$ref": "#/$defs/offer"}},
+    "retired_offers": {"type": "array", "items": {"$ref": "#/$defs/retired_offer"}},
+    "docs": {"type": "array", "items": {"$ref": "#/$defs/doc"}}
+  },
+  "$defs": {
+    "datetime": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}[T ]\\d{2}:\\d{2}(:\\d{2})?$"},
+    "id": {"type": "string", "pattern": "^[0-9a-f]{12}$"},
+    "nullable_number": {"type": ["number", "null"]},
+    "variant": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {"id": {"type": ["string", "null"]}, "name": {"type": "string"}}
+    },
+    "event": {
+      "type": "object",
+      "required": ["at", "price", "event"],
+      "properties": {
+        "at": {"$ref": "#/$defs/datetime"},
+        "price": {"type": ["number", "null"]},
+        "event": {"enum": ["first_collection", "price_change", "retirement", "return"]}
+      }
+    },
+    "review": {
+      "type": ["object", "null"],
+      "properties": {
+        "confidence": {"type": ["number", "null"], "minimum": -1, "maximum": 1},
+        "summary": {"type": ["string", "null"]},
+        "key_points": {"type": ["string", "null"]},
+        "report_md": {"type": ["string", "null"]}
+      }
+    },
+    "offer": {
+      "type": "object",
+      "required": ["id", "status", "brand", "model", "variant", "segment", "year", "mileage_km", "price",
+                   "first_seen_at", "last_seen_at", "history", "ranking", "source", "url"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "status": {"const": "active"},
+        "brand": {"type": "string"},
+        "model": {"type": "string"},
+        "variant": {"$ref": "#/$defs/variant"},
+        "segment": {"type": "string"},
+        "year": {"type": ["integer", "null"]},
+        "mileage_km": {"type": ["integer", "null"]},
+        "soh_percent": {"$ref": "#/$defs/nullable_number"},
+        "battery_kwh": {"$ref": "#/$defs/nullable_number"},
+        "wltp_km": {"$ref": "#/$defs/nullable_number"},
+        "dc_charge_kw": {"$ref": "#/$defs/nullable_number"},
+        "time_1000km_min": {"$ref": "#/$defs/nullable_number"},
+        "time_lost_min": {"$ref": "#/$defs/nullable_number"},
+        "highway_range_km": {"$ref": "#/$defs/nullable_number"},
+        "road_trip": {"type": ["string", "null"]},
+        "brand_score": {"$ref": "#/$defs/nullable_number"},
+        "platform": {"type": ["string", "null"]},
+        "winter_equipment": {"type": ["string", "null"]},
+        "data_reliability": {"type": ["string", "number", "null"]},
+        "price": {
+          "type": "object",
+          "required": ["asking", "initial", "last_change_at"],
+          "properties": {
+            "asking": {"type": ["number", "null"]},
+            "initial": {"type": ["number", "null"]},
+            "last_change_at": {"anyOf": [{"$ref": "#/$defs/datetime"}, {"type": "null"}]}
+          }
+        },
+        "first_seen_at": {"$ref": "#/$defs/datetime"},
+        "last_seen_at": {"$ref": "#/$defs/datetime"},
+        "history": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/event"}},
+        "ranking": {
+          "type": "object",
+          "required": ["stars", "rank"],
+          "properties": {
+            "stars": {"type": ["integer", "null"], "minimum": 1, "maximum": 5},
+            "rank": {"type": "integer", "minimum": 1}
+          }
+        },
+        "review": {"$ref": "#/$defs/review"},
+        "source": {"type": "string"},
+        "url": {"type": "string"}
+      }
+    },
+    "retired_offer": {
+      "type": "object",
+      "required": ["id", "status", "brand", "model", "variant", "segment", "year", "mileage_km", "price",
+                   "first_seen_at", "last_seen_at", "retired_at", "history", "source"],
+      "not": {"anyOf": [{"required": ["url"]}, {"required": ["ranking"]}, {"required": ["review"]}]},
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "status": {"const": "retired"},
+        "brand": {"type": "string"},
+        "model": {"type": "string"},
+        "variant": {"$ref": "#/$defs/variant"},
+        "segment": {"type": "string"},
+        "year": {"type": ["integer", "null"]},
+        "mileage_km": {"type": ["integer", "null"]},
+        "soh_percent": {"$ref": "#/$defs/nullable_number"},
+        "battery_kwh": {"$ref": "#/$defs/nullable_number"},
+        "wltp_km": {"$ref": "#/$defs/nullable_number"},
+        "dc_charge_kw": {"$ref": "#/$defs/nullable_number"},
+        "price": {
+          "type": "object",
+          "required": ["initial", "last_known"],
+          "properties": {"initial": {"type": ["number", "null"]}, "last_known": {"type": ["number", "null"]},
+                         "last_change_at": {"anyOf": [{"$ref": "#/$defs/datetime"}, {"type": "null"}]}}
+        },
+        "first_seen_at": {"$ref": "#/$defs/datetime"},
+        "last_seen_at": {"$ref": "#/$defs/datetime"},
+        "retired_at": {"$ref": "#/$defs/datetime"},
+        "history": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/event"}},
+        "source": {"type": "string"}
+      }
+    },
+    "doc": {
+      "type": "object",
+      "required": ["id", "title", "markdown"],
+      "properties": {
+        "id": {"enum": ["lisez-moi", "colonnes", "methode", "road-trip", "revue-ia"]},
+        "title": {"type": "string"},
+        "markdown": {"type": "string"}
+      }
+    }
+  }
+}

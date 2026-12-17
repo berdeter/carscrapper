@@ -216,10 +216,13 @@ class CarPipeline:
                 new += 1
             else:
                 old_price = rec["listing"].get("price")
+                was_gone = not rec.get("active", True)
                 rec["listing"] = _merge_listing(rec["listing"], data)
                 rec.update(scraper=name, last_seen=now, seen_count=rec.get("seen_count", 1) + 1, active=True)
                 rec.pop("gone_at", None)
                 new_price = rec["listing"].get("price")
+                if was_gone:   # l'offre est revenue : on garde la trace du retrait et du retour
+                    rec.setdefault("back_log", []).append([now, new_price])
                 if new_price != old_price:
                     rec["price_history"].append([now, new_price])
                     changed += 1
@@ -232,6 +235,7 @@ class CarPipeline:
             for k, rec in self.raw.items():
                 if rec.get("scraper") == name and k not in seen and rec.get("active", True):
                     rec["active"], rec["gone_at"] = False, now
+                    rec.setdefault("gone_log", []).append([now, rec["listing"].get("price")])
                     gone += 1
             self.raw.touch()
         self.raw.save()
@@ -316,6 +320,8 @@ class CarPipeline:
             try:
                 result = scraper.scrape_details(listing)
             except DetailsGoneError as e:
+                if rec.get("active", True):
+                    rec.setdefault("gone_log", []).append([now, rec["listing"].get("price")])
                 rec.update(active=False, gone_at=now, details_error=f"disparue : {e}")
                 self.raw.touch()
                 stats["gone"] += 1

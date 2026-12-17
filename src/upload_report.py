@@ -20,6 +20,7 @@ Usage en ligne de commande :
     python upload_report.py --dir C:\\chemin\\output
     python upload_report.py --dry-run            # contrôle + zip, sans envoi
     python upload_report.py --keep-zip           # conserve output.zip dans le dossier courant
+    python upload_report.py --format json --dry-run   # valide output/ingest/ingest.json sans rien envoyer
 
 Usage depuis Python :
     from upload_report import post_output
@@ -28,6 +29,7 @@ Usage depuis Python :
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import os
 import shutil
@@ -236,6 +238,67 @@ def post_output(
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
+JSON_BLOCK = paths.ROOT / "ENVOI_JSON_DESACTIVE.txt"   # présent tant que le site n'accepte pas le format JSON
+
+
+def post_json(
+    json_path: str | os.PathLike = paths.INGEST_JSON,
+    url: str | None = None,
+    token: str | None = None,
+    dry_run: bool = False,
+    timeout: int = DEFAULT_TIMEOUT,
+) -> dict:
+    """Valide puis envoie la charge utile JSON v2 (output/ingest/ingest.json), compressée en gzip."""
+    from ingest_payload import validate
+    from public_export import find_leaks
+
+    path = Path(json_path).expanduser().resolve()
+    if not path.is_file():
+        raise UploadError(f"fichier introuvable : {path} (lancer l'estimation pour le générer)")
+    raw = path.read_bytes()
+    payload = json.loads(raw.decode("utf-8"))
+
+    problems = validate(payload)
+    texts = [(f"offre {o['id']}", (o.get("review") or {}).get("report_md") or "") for o in payload.get("offers", [])]
+    texts += [(f"doc {d['id']}", d["markdown"]) for d in payload.get("docs", [])]
+    problems += [f"{name} : {line}" for name, md in texts for line in find_leaks(md)]
+    if problems:
+        raise UploadError("charge utile non conforme, envoi annulé :\n  - " + "\n  - ".join(problems[:20]))
+
+    body = gzip.compress(raw)
+    print(f"Charge utile JSON : {len(payload['offers'])} actives, {len(payload['retired_offers'])} retirées, "
+          f"{len(payload['docs'])} documents, {len(raw) / 1024:.0f} Ko ({len(body) / 1024:.0f} Ko compressés)")
+    if dry_run:
+        print("Mode --dry-run : charge utile valide, aucun envoi.")
+        return {"dry_run": True, "offers": len(payload["offers"]), "retired": len(payload["retired_offers"])}
+    if JSON_BLOCK.exists():
+        raise UploadError(f"envoi JSON désactivé dans ce dossier ({JSON_BLOCK.name}) : le site n'accepte pas encore "
+                          "ce format. Supprimer ce fichier une fois le site adapté.")
+
+    token = (token or os.environ.get(TOKEN_ENV, "")).strip()
+    if not token:
+        raise UploadError(f"jeton absent : définissez la variable d'environnement {TOKEN_ENV}.")
+    target = _resolve_url(url)
+    print(f"Envoi vers {target} ...")
+    try:
+        response = requests.post(target, data=body, timeout=timeout, headers={
+            "x-ingest-token": token, "Content-Type": "application/json", "Content-Encoding": "gzip"})
+    except requests.RequestException as exc:
+        raise UploadError(f"échec de connexion : {exc}") from exc
+    if response.status_code == 200:
+        try:
+            return response.json()
+        except ValueError:
+            return {"status": "ok", "raw": response.text}
+    if response.status_code == 401:
+        raise UploadError(f"jeton refusé (401). Vérifiez {TOKEN_ENV} et le secret INGEST_TOKEN du site.")
+    if response.status_code == 404:
+        raise UploadError("route introuvable (404) : l'app a-t-elle été republiée ? URL utilisée : " + target)
+    if response.status_code == 422:
+        raise UploadError("charge utile rejetée par le site (422), rien n'a été écrit en base :\n" + _describe_error(response))
+    raise UploadError(f"réponse inattendue HTTP {response.status_code} :\n" + _describe_error(response))
+
+
 # --------------------------------------------------------------------------- #
 # Ligne de commande
 # --------------------------------------------------------------------------- #
@@ -251,11 +314,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="contrôle et zip sans envoi")
     parser.add_argument("--keep-zip", action="store_true", help="conserve output.zip dans le dossier courant")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT, help="délai en secondes")
+    parser.add_argument("--format", choices=("xlsx", "json"), default="xlsx",
+                        help="xlsx : archive zip actuelle (défaut) ; json : charge utile v2 (output/ingest/ingest.json)")
     args = parser.parse_args(argv)
 
     try:
-        resume = post_output(args.dir, url=args.url, dry_run=args.dry_run,
-                             keep_zip=args.keep_zip, timeout=args.timeout)
+        if args.format == "json":
+            resume = post_json(url=args.url, dry_run=args.dry_run, timeout=args.timeout)
+        else:
+            resume = post_output(args.dir, url=args.url, dry_run=args.dry_run,
+                                 keep_zip=args.keep_zip, timeout=args.timeout)
     except UploadError as exc:
         print(f"ERREUR : {exc}", file=sys.stderr)
         return 1

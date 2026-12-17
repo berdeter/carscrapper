@@ -172,6 +172,11 @@ def pct(x: float, decimals: int = 0) -> str:
 class DocSheet:
   """Petit générateur de page : titre, sections, paragraphes et tableaux, sur des colonnes de largeur fixe."""
 
+  def __new__(cls, wb, title: str, widths: Sequence[float]):
+    if isinstance(wb, DocCollector):   # sortie Markdown pour l'envoi JSON au site
+      return MdSheet(wb, title)
+    return super().__new__(cls)
+
   def __init__(self, wb, title: str, widths: Sequence[float]):
     self.ws = wb.create_sheet(title)
     self.ws.sheet_properties.tabColor = DOC_TAB_COLOR
@@ -271,6 +276,61 @@ class DocSheet:
   def gap(self) -> "DocSheet":
     self.row += 1
     return self
+
+
+def _md_cell(v: Any) -> str:
+  return str(v if v is not None else "").replace("|", "/").replace("\n", " ; ").strip()
+
+
+class DocCollector:
+  """Remplace le classeur openpyxl : récupère chaque page de documentation en Markdown (id, titre, texte)."""
+
+  def __init__(self):
+    self.pages: List[Dict[str, str]] = []
+
+
+class MdSheet:
+  """Même interface que DocSheet, mais produit du Markdown (aucun HTML brut, aucun style)."""
+  IDS = {"Lisez-moi": "lisez-moi", "Colonnes": "colonnes", "Méthode": "methode", "Road trip": "road-trip",
+         "Revue IA": "revue-ia"}
+
+  def __init__(self, collector: DocCollector, title: str):
+    self.collector, self.page_title, self.lines = collector, title, []
+    collector.pages.append({"id": self.IDS.get(title, title.lower().replace(" ", "-")), "title": title, "markdown": ""})
+
+  def _flush(self) -> "MdSheet":
+    self.collector.pages[-1]["markdown"] = "\n".join(self.lines).strip() + "\n"
+    return self
+
+  def _add(self, *lines: str) -> "MdSheet":
+    self.lines.extend(lines)
+    return self._flush()
+
+  def title(self, text: str, subtitle: Optional[str] = None) -> "MdSheet":
+    self._add(f"# {text}", "")
+    return self._add(f"*{subtitle}*", "") if subtitle else self
+
+  def h2(self, text: str) -> "MdSheet":
+    return self._add("", f"## {text}", "")
+
+  def p(self, text: str, font: Any = None) -> "MdSheet":
+    return self._add(str(text), "")
+
+  def note(self, text: str) -> "MdSheet":
+    return self._add(f"> {text}", "")
+
+  def bullets(self, items: Sequence[str]) -> "MdSheet":
+    return self._add(*[f"- {it}" for it in items], "")
+
+  def kv(self, rows: Sequence[Sequence[Any]]) -> "MdSheet":
+    return self._add(*[f"- **{label}** : {text}" for label, text in rows], "")
+
+  def table(self, headers: Sequence[str], rows: Sequence[Sequence[Any]], fills: Any = None, fill_col: int = 0) -> "MdSheet":
+    self._add("| " + " | ".join(_md_cell(h) for h in headers) + " |", "|" + " --- |" * len(headers))
+    return self._add(*["| " + " | ".join(_md_cell(v) for v in r) + " |" for r in rows], "")
+
+  def gap(self) -> "MdSheet":
+    return self._add("")
 
 
 # ----------------------------------------------------------------------------------------------------
@@ -800,3 +860,14 @@ def add_documentation(wb, data_ws, estimator, export_df, public: bool = False) -
     wb.active = wb.index(data_ws)
   except Exception as e:  # noqa: BLE001 - un problème de documentation ne doit pas bloquer l'export des résultats
     print(f"⚠️ Onglets de documentation non générés : {e}")
+
+
+def public_docs_markdown(estimator, export_df, data_sheet_title: str = "Analyse Opportunités EV") -> List[Dict[str, str]]:
+  """Les pages de documentation publiques en Markdown, pour le champ `docs` de l'envoi JSON."""
+  collector = DocCollector()
+  _sheet_readme(collector, estimator, export_df, data_sheet_title, public=True)
+  _sheet_columns(collector, export_df, public=True)
+  _sheet_method_public(collector, estimator)
+  _sheet_roadtrip(collector, estimator, public=True)
+  _sheet_review(collector, estimator, public=True)
+  return collector.pages

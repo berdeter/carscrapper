@@ -5,6 +5,7 @@ playwright>=1.65        # puis : python -m playwright install chromium   (scrape
 tinydb>=4.9
 pandas>=3.1
 openpyxl>=3.1
+jsonschema>=4.23      # validation de la charge utile JSON (upload_report --format json)
 pydantic>=2.14
 
 # Optionnel : arbitrage LLM (option --llm, désactivée par défaut) et src/analyzer.py

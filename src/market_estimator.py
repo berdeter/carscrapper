@@ -299,6 +299,7 @@ class MarketEstimator:
     # pour indiquer le potentiel (« Indice si meilleure variante »).
     var_obj = d.get("variante_resolue")
     flat["variante_resolue_flag"] = isinstance(var_obj, dict)
+    flat["variante_id"] = var_obj.get("variante_id") if isinstance(var_obj, dict) else None   # envoi JSON (offres similaires)
     best_obj = var_obj if isinstance(var_obj, dict) else None
     flat["nb_variantes_possibles"] = 1 if isinstance(var_obj, dict) else 0
     if not isinstance(var_obj, dict):
@@ -751,6 +752,11 @@ class MarketEstimator:
     # Version publiable (site) : sans prix estimé, indice ni coefficients ; voir public_export.py.
     from public_export import write_public_export
     public_path = write_public_export(self, export_df, review_levels, verbose=verbose)
+    try:   # charge utile JSON v2 (historique) : un échec ne doit jamais bloquer l'export actuel
+      from ingest_payload import write_ingest_json
+      write_ingest_json(self, df, export_df, verbose=verbose)
+    except Exception as e:  # noqa: BLE001
+      print(f"⚠️ Charge utile JSON non générée : {e}")
 
     if verbose:
       cols_to_show = [
