@@ -101,7 +101,8 @@ class RenewScraper(CarScraperBase):
     BASE = "https://fr-be.renew.auto"
     SEARCH_PATH = "/achat-vehicules-occasions.html?battery.leasingMode.raw=B&bodyType.groupLabel.raw=citadine&energy.groupLabel.raw=electrique&location=50.63507569999999%2C5.5628874%2C50%2C4000%2CLi%C3%A8ge%2C4000%20Li%C3%A8ge"
 
-    SEARCH_PATHS = (SEARCH_PATH, SEARCH_PATH.replace("groupLabel.raw=citadine", "groupLabel.raw=berline"))
+    SEARCH_PATHS = (SEARCH_PATH, SEARCH_PATH.replace("groupLabel.raw=citadine", "groupLabel.raw=berline"),
+                    SEARCH_PATH.replace("groupLabel.raw=citadine", "groupLabel.raw=SUV"))
 
     def __init__(
         self,

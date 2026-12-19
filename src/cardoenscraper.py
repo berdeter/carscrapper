@@ -20,7 +20,7 @@ class CardoenScraper(CarScraperBase):
         self.helper = helper   
     def scrape_base_data(self, max_pages: int = 200)  -> List[CarListing]:
         return self._merge_searches(
-            [f"https://www.cardoen.be/fr/achat/occasions/{body}/electrique/" for body in ("citadine", "berline-compacte")],
+            [f"https://www.cardoen.be/fr/achat/occasions/{body}/electrique/" for body in ("citadine", "berline-compacte", "suv")],
             lambda url: self._scrape_search(url, max_pages))
 
     def _scrape_search(self, base_url: str, max_pages: int) -> List[CarListing]:

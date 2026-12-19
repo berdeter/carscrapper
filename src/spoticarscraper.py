@@ -26,7 +26,8 @@ from carhelper import CarHelper
 class SpoticarScraper(CarScraperBase):
     URL = "https://www.spoticar.be/fr/voitures-occasion?page=1&filters[0][energy]=electrique&gps[lat]=50.647693&gps[lon]=5.55916&filters[3][location][lat]=50.647693&filters[3][location][lon]=5.55916&filters[3][location][place]=4000%2C%20Li%C3%A8ge%2C%20Belgique&filters[3][location][radius]=50&filters[4][category]=citadine"
     SITE = "https://www.spoticar.be"
-    SEARCH_URLS = (URL, URL.replace("[category]=citadine", "[category]=berline"))
+    SEARCH_URLS = (URL, URL.replace("[category]=citadine", "[category]=berline"),
+                   URL.replace("[category]=citadine", "[category]=suv"))
     USER_AGENT = (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
         " (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"

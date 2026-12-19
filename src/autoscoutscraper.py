@@ -10,6 +10,7 @@ import random
 import re
 import time
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import requests
 from bs4 import BeautifulSoup
@@ -50,18 +51,52 @@ class AutoscoutScraper(CarScraperBase):
         "https://www.autoscout24.be/fr/lst/cit_liege-belgium/bt_citadine/ft_electrique?cy=B&damaged_listing=exclude&desc=0&powerfrom=20&powertype=kw&pricefrom=5000&sort=standard&ustate=N%2CU&zip=Li%C3%A8ge+%28Belgium%29&zipr=50&lat=50.64396&lon=5.57074&atype=C&search_id=m9mmcxptw6&source=listpage_pagination"
     )
     SITE = "https://www.autoscout24.be"
-    # Citadines puis berlines (les compactes y sont classées) : deux recherches, un seul scraper.
-    SEARCH_URLS = (BASE_URL, BASE_URL.replace("/bt_citadine/", "/bt_berline/"))
+    # Citadines, berlines (les compactes y sont classées) et SUV : trois recherches, un seul scraper.
+    SEARCH_URLS = (BASE_URL, BASE_URL.replace("/bt_citadine/", "/bt_berline/"),
+                   BASE_URL.replace("/bt_citadine/", "/bt_suv-4x4-pick-up/"))
     PAGE_LIMIT = 20   # au-delà, AutoScout24 ne sert plus de résultats
+    PRICE_MIN, PRICE_MAX = 5000, 250000   # bornes de la découpe par tranches de prix
+    MIN_BAND = 1000                       # on ne découpe plus une tranche plus étroite
+    MAX_SEARCHES = 40                     # garde-fou : nombre maximal de recherches par type de carrosserie
 
     def __init__(self, helper: CarHelper):
         self.helper = helper
 
     # ------------------------------------------------------------------
     def scrape_base_data(self, max_pages: int = 200) -> List[CarListing]:
-        return self._merge_searches(self.SEARCH_URLS, lambda url: self._scrape_search(url, max_pages))
+        return self._merge_searches(
+            self.SEARCH_URLS, lambda url: self._scrape_adaptive(url, max_pages, self.PRICE_MIN, self.PRICE_MAX))
+
+    @staticmethod
+    def _with_price(url: str, low: int, high: int) -> str:
+        parts = urlsplit(url)
+        query = dict(parse_qsl(parts.query))
+        query["pricefrom"], query["priceto"] = str(low), str(high)
+        return urlunsplit(parts._replace(query=urlencode(query)))
+
+    def _scrape_adaptive(self, base_url: str, max_pages: int, low: int, high: int,
+                         budget: Optional[List[int]] = None) -> List[CarListing]:
+        """Une recherche sur [low, high] euros ; si le site tronque (20 pages pleines), on la coupe en deux tranches."""
+        budget = budget if budget is not None else [self.MAX_SEARCHES]
+        budget[0] -= 1
+        listings = self._scrape_search(self._with_price(base_url, low, high), max_pages)
+        if not self._capped:
+            return listings
+        if high - low <= self.MIN_BAND or budget[0] <= 0:
+            print(f"[AutoScout24] ⚠️ Tranche {low}-{high} € encore tronquée : collecte marquée incomplète.")
+            self.complete = False
+            return listings
+        mid = (low + high) // 2
+        print(f"[AutoScout24] Résultats tronqués : découpe en {low}-{mid} € et {mid + 1}-{high} €.")
+        merged = {lst.url: lst for lst in listings}
+        for part in (self._scrape_adaptive(base_url, max_pages, low, mid, budget),
+                     self._scrape_adaptive(base_url, max_pages, mid + 1, high, budget)):
+            for lst in part:
+                merged.setdefault(lst.url, lst)
+        return list(merged.values())
 
     def _scrape_search(self, base_url: str, max_pages: int) -> List[CarListing]:
+        self._capped = False
         print(f"[AutoScout24] Chargement des annonces (jusqu'à {max_pages} pages)...")
         listings: List[CarListing] = []
         seen_urls = set()
@@ -112,7 +147,8 @@ class AutoscoutScraper(CarScraperBase):
                 break
             if page_num == self.PAGE_LIMIT and len(items) >= 20:
                 print(f"[AutoScout24] ⚠️ {self.PAGE_LIMIT} pages pleines : résultats probablement tronqués.")
-                self.complete = False
+                self._capped = True
+                break
 
             # Pause courtoise entre deux PAGES pour éviter le bannissement IP
             time.sleep(random.uniform(0.8, 1.6))
