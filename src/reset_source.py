@@ -23,7 +23,7 @@ DATA = ROOT / "data"
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 PATTERNS = {"renew": "renew.auto", "myway": "myway.be", "cardoen": "cardoen.be",
-            "spoticar": "spoticar.be", "autoscout24": "autoscout24", "ayvens": "ayvens.com"}
+            "spoticar": "spoticar.be", "autoscout24": "autoscout24"}
 
 
 def load(path: Path):
@@ -46,7 +46,7 @@ def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     apply, reviews = "--apply" in sys.argv, "--reviews" in sys.argv
     if not args or args[0].lower() not in PATTERNS and "." not in args[0]:
-        print("Usage : reset_source.py <renew|myway|cardoen|spoticar|autoscout24|ayvens|motif> [--apply] [--reviews]")
+        print("Usage : reset_source.py <renew|myway|cardoen|spoticar|autoscout24|motif> [--apply] [--reviews]")
         return 1
     pat = PATTERNS.get(args[0].lower(), args[0])
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")

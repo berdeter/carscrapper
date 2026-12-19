@@ -2,7 +2,7 @@
 
 Outil d'aide au choix d'une **voiture électrique d'occasion** en Belgique (segments A et B).
 
-Il collecte les annonces de plusieurs sites (AutoScout24, MyWay, Spoticar, Renew, Ayvens, Cardoen),
+Il collecte les annonces de plusieurs sites (AutoScout24, MyWay, Spoticar, Renew, Cardoen),
 identifie la variante technique exacte de chaque voiture, puis la compare à une **voiture de référence
 neuve** du même segment, que vous choisissez vous-même (voir ci-dessous).
 
@@ -113,7 +113,7 @@ ou la variable `CARSCRAPPER_REVIEW=0` la désactivent.
 - Outil personnel, partagé tel quel. Les estimations reposent sur des hypothèses et des données en partie
   estimées (signalées « à vérifier » dans les fichiers). Ce n'est pas un conseil d'achat.
 - Respectez les conditions d'utilisation des sites consultés. Les scrapers limitent leur rythme de requêtes,
-  et le scraper Ayvens respecte le robots.txt.
+  et le scraper Ayvens a été retiré : son robots.txt interdit la collecte.
 
 ## Licence
 
