@@ -15,7 +15,7 @@ setlocal
 call "%~dp0_env.bat"
 if errorlevel 1 exit /b 1
 if "%~1"=="" (
-  echo Usage : refresh-source.bat ^<renew^|myway^|cardoen^|spoticar^|autoscout^|ayvens^> [options du pipeline]
+  echo Usage : refresh-source.bat ^<renew^|myway^|cardoen^|spoticar^|autoscout^> [options du pipeline]
   exit /b 1
 )
 set "SRC=%~1"
