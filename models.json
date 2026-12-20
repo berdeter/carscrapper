@@ -9302,6 +9302,1090 @@
           ]
         }
       ]
+    },
+    {
+      "marque_id": "bmw",
+      "marque_nom": "BMW",
+      "feeling_marque": 87.7,
+      "modeles": [
+        {
+          "id": "bmw_ix1",
+          "nom_canonique": "iX1",
+          "segment": "C",
+          "type_ev": "Variante 100% EV",
+          "alias_scraping": [
+            "ix1"
+          ],
+          "variantes": [
+            {
+              "variante_id": "bmw_ix1_edrive20_647",
+              "nom_variante": "iX1 eDrive20 (64.7 kWh utile / 66.5 kWh)",
+              "generation": "Phase 1 (2022-2025)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 64.7,
+                "autonomie_wltp_km": 475,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 130,
+                "conso_wltp_theorique_kwh_100km": 13.62,
+                "puissance_charge_moyenne_10_80_kw": 93.7,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "edrive20"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h09",
+                "temps_minutes": 608.7,
+                "temps_heures_decimales": 10.14,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 3.7,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 3.7,
+                "autonomie_autoroute_km": 317.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "UKL2/FAAR (BMW)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "bmw_ix1_edrive20_652",
+              "nom_variante": "iX1 eDrive20 (65.2 kWh utile / 66.5 kWh)",
+              "generation": "LCI (2026+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 65.2,
+                "autonomie_wltp_km": 514,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 130,
+                "conso_wltp_theorique_kwh_100km": 12.68,
+                "puissance_charge_moyenne_10_80_kw": 94.4,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "edrive20"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 343.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "UKL2/FAAR (BMW)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "bmw_ix1_xdrive30_647",
+              "nom_variante": "iX1 xDrive30 (64.7 kWh utile / 66.5 kWh)",
+              "generation": "Phase 1 (2022-2025)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 64.7,
+                "autonomie_wltp_km": 440,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 130,
+                "conso_wltp_theorique_kwh_100km": 14.7,
+                "puissance_charge_moyenne_10_80_kw": 93.7,
+                "puissance_moteur_kw": 230
+              },
+              "mots_cles": [
+                "xdrive30"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h18",
+                "temps_minutes": 617.8,
+                "temps_heures_decimales": 10.3,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 12.8,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 12.8,
+                "autonomie_autoroute_km": 293.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "UKL2/FAAR (BMW)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "bmw_ix1_xdrive30_652",
+              "nom_variante": "iX1 xDrive30 (65.2 kWh utile / 66.5 kWh)",
+              "generation": "LCI (2026+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 65.2,
+                "autonomie_wltp_km": 449,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 130,
+                "conso_wltp_theorique_kwh_100km": 14.52,
+                "puissance_charge_moyenne_10_80_kw": 94.4,
+                "puissance_moteur_kw": 230
+              },
+              "mots_cles": [
+                "xdrive30"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h15",
+                "temps_minutes": 615.3,
+                "temps_heures_decimales": 10.25,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 10.3,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 10.3,
+                "autonomie_autoroute_km": 299.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "UKL2/FAAR (BMW)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            }
+          ]
+        },
+        {
+          "id": "bmw_ix2",
+          "nom_canonique": "iX2",
+          "segment": "C",
+          "type_ev": "Variante 100% EV",
+          "alias_scraping": [
+            "ix2"
+          ],
+          "variantes": [
+            {
+              "variante_id": "bmw_ix2_edrive20_647",
+              "nom_variante": "iX2 eDrive20 (64.7 kWh utile / 66.5 kWh)",
+              "generation": "Phase 1 (2024-2025)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 64.7,
+                "autonomie_wltp_km": 449,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 130,
+                "conso_wltp_theorique_kwh_100km": 14.41,
+                "puissance_charge_moyenne_10_80_kw": 93.7,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "edrive20"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h15",
+                "temps_minutes": 615.3,
+                "temps_heures_decimales": 10.25,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 10.3,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 10.3,
+                "autonomie_autoroute_km": 299.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "UKL2/FAAR (BMW)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "bmw_ix2_edrive20_652",
+              "nom_variante": "iX2 eDrive20 (65.2 kWh utile / 66.5 kWh)",
+              "generation": "LCI (2026+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 65.2,
+                "autonomie_wltp_km": 512,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 130,
+                "conso_wltp_theorique_kwh_100km": 12.73,
+                "puissance_charge_moyenne_10_80_kw": 94.4,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "edrive20"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 341.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "UKL2/FAAR (BMW)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "bmw_ix2_xdrive30_647",
+              "nom_variante": "iX2 xDrive30 (64.7 kWh utile / 66.5 kWh)",
+              "generation": "Phase 1 (2024-2025)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 64.7,
+                "autonomie_wltp_km": 430,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 130,
+                "conso_wltp_theorique_kwh_100km": 15.05,
+                "puissance_charge_moyenne_10_80_kw": 93.7,
+                "puissance_moteur_kw": 230
+              },
+              "mots_cles": [
+                "xdrive30"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h21",
+                "temps_minutes": 620.8,
+                "temps_heures_decimales": 10.35,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 15.8,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 15.8,
+                "autonomie_autoroute_km": 287.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "UKL2/FAAR (BMW)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "bmw_ix2_xdrive30_652",
+              "nom_variante": "iX2 xDrive30 (65.2 kWh utile / 66.5 kWh)",
+              "generation": "LCI (2026+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 65.2,
+                "autonomie_wltp_km": 449,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 130,
+                "conso_wltp_theorique_kwh_100km": 14.52,
+                "puissance_charge_moyenne_10_80_kw": 94.4,
+                "puissance_moteur_kw": 230
+              },
+              "mots_cles": [
+                "xdrive30"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h15",
+                "temps_minutes": 615.3,
+                "temps_heures_decimales": 10.25,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 10.3,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 10.3,
+                "autonomie_autoroute_km": 299.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "UKL2/FAAR (BMW)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "marque_id": "mercedes",
+      "marque_nom": "Mercedes-Benz",
+      "feeling_marque": 82.9,
+      "modeles": [
+        {
+          "id": "mercedes_eqa",
+          "nom_canonique": "EQA",
+          "segment": "C",
+          "type_ev": "Variante 100% EV",
+          "alias_scraping": [
+            "eqa"
+          ],
+          "variantes": [
+            {
+              "variante_id": "mb_eqa_250",
+              "nom_variante": "EQA 250 (66.5 kWh utile / 70 kWh)",
+              "generation": "H243 (2021-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 66.5,
+                "autonomie_wltp_km": 490,
+                "temps_charge_10_80_min": 33,
+                "puissance_dc_max_kw": 100,
+                "conso_wltp_theorique_kwh_100km": 13.57,
+                "puissance_charge_moyenne_10_80_kw": 84.6,
+                "puissance_moteur_kw": 140
+              },
+              "mots_cles": [
+                "250"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h11",
+                "temps_minutes": 611.4,
+                "temps_heures_decimales": 10.19,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 6.4,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 6.4,
+                "autonomie_autoroute_km": 327.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "MFA2 (Mercedes, GLA/GLB thermique)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "mb_eqa_250plus",
+              "nom_variante": "EQA 250+ (70.5 kWh utile / 74 kWh)",
+              "generation": "H243 (2022-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 70.5,
+                "autonomie_wltp_km": 560,
+                "temps_charge_10_80_min": 33,
+                "puissance_dc_max_kw": 100,
+                "conso_wltp_theorique_kwh_100km": 12.59,
+                "puissance_charge_moyenne_10_80_kw": 89.7,
+                "puissance_moteur_kw": 140
+              },
+              "mots_cles": [
+                "250+",
+                "250 plus"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 373.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "MFA2 (Mercedes, GLA/GLB thermique)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "mb_eqa_300",
+              "nom_variante": "EQA 300 4MATIC (66.5 kWh utile / 70 kWh)",
+              "generation": "H243 (2021-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 66.5,
+                "autonomie_wltp_km": 426,
+                "temps_charge_10_80_min": 33,
+                "puissance_dc_max_kw": 100,
+                "conso_wltp_theorique_kwh_100km": 15.61,
+                "puissance_charge_moyenne_10_80_kw": 84.6,
+                "puissance_moteur_kw": 168
+              },
+              "mots_cles": [
+                "300"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h31",
+                "temps_minutes": 631.0,
+                "temps_heures_decimales": 10.52,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 26.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 26.0,
+                "autonomie_autoroute_km": 284.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "MFA2 (Mercedes, GLA/GLB thermique)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "mb_eqa_350",
+              "nom_variante": "EQA 350 4MATIC (66.5 kWh utile / 70 kWh)",
+              "generation": "H243 (2021-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 66.5,
+                "autonomie_wltp_km": 420,
+                "temps_charge_10_80_min": 33,
+                "puissance_dc_max_kw": 100,
+                "conso_wltp_theorique_kwh_100km": 15.83,
+                "puissance_charge_moyenne_10_80_kw": 84.6,
+                "puissance_moteur_kw": 215
+              },
+              "mots_cles": [
+                "350"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h33",
+                "temps_minutes": 633.1,
+                "temps_heures_decimales": 10.55,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 28.1,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 28.1,
+                "autonomie_autoroute_km": 280.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "MFA2 (Mercedes, GLA/GLB thermique)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            }
+          ]
+        },
+        {
+          "id": "mercedes_eqb",
+          "nom_canonique": "EQB",
+          "segment": "C",
+          "type_ev": "Variante 100% EV",
+          "alias_scraping": [
+            "eqb"
+          ],
+          "variantes": [
+            {
+              "variante_id": "mb_eqb_250",
+              "nom_variante": "EQB 250 (66.5 kWh utile / 70 kWh)",
+              "generation": "X243 (2021-2023)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 66.5,
+                "autonomie_wltp_km": 471,
+                "temps_charge_10_80_min": 33,
+                "puissance_dc_max_kw": 100,
+                "conso_wltp_theorique_kwh_100km": 14.12,
+                "puissance_charge_moyenne_10_80_kw": 84.6,
+                "puissance_moteur_kw": 140
+              },
+              "mots_cles": [
+                "250"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h17",
+                "temps_minutes": 616.7,
+                "temps_heures_decimales": 10.28,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 11.7,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 11.7,
+                "autonomie_autoroute_km": 314.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "MFA2 (Mercedes, GLA/GLB thermique)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "mb_eqb_250plus",
+              "nom_variante": "EQB 250+ (70.5 kWh utile / 74 kWh)",
+              "generation": "X243 (2023-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 70.5,
+                "autonomie_wltp_km": 533,
+                "temps_charge_10_80_min": 35,
+                "puissance_dc_max_kw": 100,
+                "conso_wltp_theorique_kwh_100km": 13.23,
+                "puissance_charge_moyenne_10_80_kw": 84.6,
+                "puissance_moteur_kw": 140
+              },
+              "mots_cles": [
+                "250+",
+                "250 plus"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 355.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "MFA2 (Mercedes, GLA/GLB thermique)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "mb_eqb_300",
+              "nom_variante": "EQB 300 4MATIC (66.5 kWh utile / 70 kWh)",
+              "generation": "X243 (2021-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 66.5,
+                "autonomie_wltp_km": 448,
+                "temps_charge_10_80_min": 33,
+                "puissance_dc_max_kw": 100,
+                "conso_wltp_theorique_kwh_100km": 14.84,
+                "puissance_charge_moyenne_10_80_kw": 84.6,
+                "puissance_moteur_kw": 168
+              },
+              "mots_cles": [
+                "300"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h24",
+                "temps_minutes": 623.6,
+                "temps_heures_decimales": 10.39,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 18.6,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 18.6,
+                "autonomie_autoroute_km": 299.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "MFA2 (Mercedes, GLA/GLB thermique)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "mb_eqb_350",
+              "nom_variante": "EQB 350 4MATIC (66.5 kWh utile / 70 kWh)",
+              "generation": "X243 (2021-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 66.5,
+                "autonomie_wltp_km": 448,
+                "temps_charge_10_80_min": 33,
+                "puissance_dc_max_kw": 100,
+                "conso_wltp_theorique_kwh_100km": 14.84,
+                "puissance_charge_moyenne_10_80_kw": 84.6,
+                "puissance_moteur_kw": 215
+              },
+              "mots_cles": [
+                "350"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h24",
+                "temps_minutes": 623.6,
+                "temps_heures_decimales": 10.39,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 18.6,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 18.6,
+                "autonomie_autoroute_km": 299.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "MFA2 (Mercedes, GLA/GLB thermique)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
