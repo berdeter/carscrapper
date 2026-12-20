@@ -114,11 +114,11 @@
                   "confiance": "haute"
                 },
                 "sieges_chauffants": {
-                  "valeur": "absent",
+                  "valeur": "selon_finition",
                   "confiance": "moyenne"
                 },
                 "volant_chauffant": {
-                  "valeur": "absent",
+                  "valeur": "selon_finition",
                   "confiance": "moyenne"
                 },
                 "pare_brise_chauffant": {
@@ -129,7 +129,7 @@
                   "valeur": "selon_finition",
                   "confiance": "moyenne"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Siège et volant chauffants selon finition (fiches équipements officielles Dacia Belgique (fr.dacia.be))",
                 "remarque": "préclimatisation via My Dacia selon finition (connectivité absente sur certaines Spring, forum automobile-propre ; Journey seulement sur la Spring 2026), contrairement à Gemini (vérifié par Claude le 05/12/2026)"
               }
             }
@@ -299,7 +299,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Pompe à chaleur : selon_finition (cohérent avec la remarque existante) — article/récapitulatif Electra (go-electra.com, oct. 2026, citant la brochure/tarifs Škoda Epiq) indiquant la pompe à chaleur en option à 990 €",
                 "remarque": "PAC en option à 990 € (go-electra.com) ; préconditionnement non confirmé (vérifié par Claude le 05/12/2026)"
               }
             },
@@ -364,7 +364,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Pompe à chaleur : selon_finition (cohérent avec la remarque existante) — article/récapitulatif Electra (go-electra.com, oct. 2026, citant la brochure/tarifs Škoda Epiq) indiquant la pompe à chaleur en option à 990 €.",
                 "remarque": "PAC en option à 990 € (go-electra.com) ; préconditionnement non confirmé (vérifié par Claude le 05/12/2026)"
               }
             },
@@ -429,7 +429,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Pompe à chaleur : selon_finition (cohérent avec la remarque existante) — article/récapitulatif Electra (go-electra.com, oct. 2026, citant la brochure/tarifs Škoda Epiq) indiquant la pompe à chaleur en option à 990 €",
                 "remarque": "PAC en option à 990 € (go-electra.com) ; préconditionnement non confirmé (vérifié par Claude le 05/12/2026)"
               }
             }
@@ -1663,7 +1663,7 @@
               "generation": "Gén 4 (2026+)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 27.5,
-                "autonomie_wltp_km": 263,
+                "autonomie_wltp_km": 262,
                 "temps_charge_10_80_min": 30,
                 "puissance_dc_max_kw": 50,
                 "conso_wltp_theorique_kwh_100km": 10.46,
@@ -1691,7 +1691,7 @@
                 "nom": "AmpR Small (Renault)",
                 "refroidissement_batterie": "air passif",
                 "confiance": "moyenne",
-                "source": "Automobile Propre (22/11/2025) : refroidissement par air, « absence de refroidissement liquide » ; L'argus (24/06/2026) classe la Twingo E-Tech en air passif",
+                "source": "Automobile Propre (22/11/2025) : refroidissement par air, « absence de refroidissement liquide » ; L'argus (24/06/2026) classe la Twingo E-Tech en air passif. Autonomie WLTP ajustée suivant fiche technique officielle Renault Belgique (fr.renault.be)",
                 "remarque": "batterie LFP 27,5 kWh refroidie par air, sans circuit liquide ni préconditionnement"
               },
               "hiver": {
@@ -1966,9 +1966,9 @@
                   "valeur": "inconnu"
                 },
                 "preclimatisation_distance": {
-                  "valeur": "inconnu"
+                  "valeur": "selon_finition"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Préconditionnement / climatisation à distance : selon_finition / disponible via l’application constructeur selon équipement — manuel d’utilisation officiel Renault (user-manual.renault.com) indiquant la programmation du conditionnement d’air via l’application et l’activation automatique du chauffage volant/sièges si le véhicule en est équipé.",
                 "remarque": "PAC absente sur la finition Five (40 kWh), présente au-dessus : largus.fr (essai R5 Five, 2025) (vérifié par Claude le 05/12/2026)"
               }
             },
@@ -2037,9 +2037,9 @@
                   "valeur": "inconnu"
                 },
                 "preclimatisation_distance": {
-                  "valeur": "inconnu"
+                  "valeur": "selon_finition"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Préconditionnement / climatisation à distance : selon_finition / disponible via l’application constructeur selon équipement — manuel d’utilisation officiel Renault (user-manual.renault.com) indiquant la programmation du conditionnement d’air via l’application et l’activation automatique du chauffage volant/sièges si le véhicule en est équipé.",
                 "remarque": "PAC de série dès Techno (tarif Renault CH), absente seulement sur Five qui n'existe qu'en 40 kWh (largus.fr) ; la 52 kWh existe aussi en Evolution (renault.fr), donc préconditionnement (Google Maps dès Techno, largus.fr) laissé selon finition, contrairement à Gemini (vérifié par Claude le 05/12/2026)"
               }
             }
@@ -4574,7 +4574,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Chimie batterie : NMC rapporté par Autohled (autohled.cz) pour les packs 42 et 49 kWh, mais non confirmé par un communiqué/brochure officiel Hyundai dans cette passe ; le JSON indique inconnu, il est préférable de garder inconnu (ou de noter cette piste à confirmer sur doc Hyundai) plutôt que de forcer NMC sans source constructeur.",
                 "remarque": "PAC + chauffage batterie de série au Royaume-Uni, mais en option dans le dossier de presse Europe et versions « No Heat Pump » chez parkers.co.uk : selon marché / finition ; volant chauffant seulement en finition 02 (vérifié par Claude le 05/12/2026)"
               }
             },
@@ -4639,7 +4639,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Chimie batterie : NMC rapporté par Autohled (autohled.cz) pour les packs 42 et 49 kWh, mais non confirmé par un communiqué/brochure officiel Hyundai dans cette passe ; le JSON indique inconnu, il est préférable de garder inconnu (ou de noter cette piste à confirmer sur doc Hyundai) plutôt que de forcer NMC sans source constructeur.",
                 "remarque": "PAC + chauffage batterie de série au Royaume-Uni, mais en option dans le dossier de presse Europe et versions « No Heat Pump » chez parkers.co.uk : selon marché / finition ; volant chauffant seulement en finition 02 (vérifié par Claude le 05/12/2026)"
               }
             }
@@ -4723,7 +4723,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Pompe à chaleur & chauffage batterie : communiqué officiel Hyundai Europe (hyundai.news) confirmant la présence d’une pompe à chaleur et d’un mode Hiver / réchauffeur de batterie sur Kona Electric (à affiner par génération/finition pour serie vs selon_finition)"
               }
             },
             {
@@ -4787,7 +4787,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Pompe à chaleur & chauffage batterie : communiqué officiel Hyundai Europe (hyundai.news) confirmant la présence d’une pompe à chaleur et d’un mode Hiver / réchauffeur de batterie sur Kona Electric (à affiner par génération/finition pour serie vs selon_finition)"
               }
             },
             {
@@ -4851,7 +4851,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Pompe à chaleur & chauffage batterie : communiqué officiel Hyundai Europe (hyundai.news) confirmant la présence d’une pompe à chaleur et d’un mode Hiver / réchauffeur de batterie sur Kona Electric (à affiner par génération/finition pour serie vs selon_finition)"
               }
             },
             {
@@ -4915,7 +4915,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Pompe à chaleur & chauffage batterie : communiqué officiel Hyundai Europe (hyundai.news) confirmant la présence d’une pompe à chaleur et d’un mode Hiver / réchauffeur de batterie sur Kona Electric (à affiner par génération/finition pour serie vs selon_finition)"
               }
             }
           ]
@@ -6673,18 +6673,18 @@
                   "valeur": "inconnu"
                 },
                 "sieges_chauffants": {
-                  "valeur": "inconnu"
+                  "valeur": "selon_finition"
                 },
                 "volant_chauffant": {
                   "valeur": "inconnu"
                 },
                 "pare_brise_chauffant": {
-                  "valeur": "inconnu"
+                  "valeur": "selon_finition"
                 },
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Sièges chauffants / pare-brise chauffant : selon_finition — pages/brochures officielles Fiat (fiat.be, fiat.fr) mentionnant sièges et pare-brise chauffants selon version/équipement."
               }
             },
             {
@@ -6744,18 +6744,18 @@
                   "valeur": "inconnu"
                 },
                 "sieges_chauffants": {
-                  "valeur": "inconnu"
+                  "valeur": "selon_finition"
                 },
                 "volant_chauffant": {
                   "valeur": "inconnu"
                 },
                 "pare_brise_chauffant": {
-                  "valeur": "inconnu"
+                  "valeur": "selon_finition"
                 },
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Sièges chauffants / pare-brise chauffant : selon_finition — pages/brochures officielles Fiat (fiat.be, fiat.fr) mentionnant sièges et pare-brise chauffants selon version/équipement."
               }
             }
           ]
@@ -6822,18 +6822,18 @@
                   "valeur": "inconnu"
                 },
                 "sieges_chauffants": {
-                  "valeur": "inconnu"
+                  "valeur": "selon_finition"
                 },
                 "volant_chauffant": {
-                  "valeur": "inconnu"
+                  "valeur": "selon_finition"
                 },
                 "pare_brise_chauffant": {
-                  "valeur": "inconnu"
+                  "valeur": "selon_finition"
                 },
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : sieges_chauffants, volant_chauffant, pare_brise_chauffant selon_finition (Pack Hiver visible sur La Prima chez Fiat Belgique)"
               }
             }
           ]
@@ -6914,7 +6914,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : sieges_chauffants, volant_chauffant, pare_brise_chauffant selon_finition (Pack Hiver visible sur La Prima chez Fiat Belgique)",
                 "remarque": "PAC de série sur toutes les finitions britanniques (whatcar.com Pop et Icon, expressandstar.com) ; sièges chauffants seulement sur La Prima (vérifié par Claude le 05/12/2026)"
               }
             }
@@ -6996,7 +6996,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : PAC possible en option (non de série sur les fiches EV-Database consultées) ; préconditionnement auto via navigation évoqué sur versions MY26/27"
               }
             },
             {
@@ -7057,7 +7057,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : PAC possible en option (non de série sur les fiches EV-Database consultées) ; préconditionnement auto via navigation évoqué sur versions MY26/27"
               }
             },
             {
@@ -7118,7 +7118,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : PAC possible en option (non de série sur les fiches EV-Database consultées) ; préconditionnement auto via navigation évoqué sur versions MY26/27"
               }
             }
           ]
@@ -7194,7 +7194,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, pompe_a_chaleur, preclimatisation_distance\tPréconditionnement/départ programmé documenté par Audi ; PAC et sièges chauffants variables selon millésime/finition"
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
             },
@@ -7258,7 +7258,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, pompe_a_chaleur, preclimatisation_distance\tPréconditionnement/départ programmé documenté par Audi ; PAC et sièges chauffants variables selon millésime/finition"
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
             },
@@ -7322,7 +7322,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, pompe_a_chaleur, preclimatisation_distance\tPréconditionnement/départ programmé documenté par Audi ; PAC et sièges chauffants variables selon millésime/finition"
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
             },
@@ -7450,7 +7450,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, pompe_a_chaleur, preclimatisation_distance\tPréconditionnement/départ programmé documenté par Audi ; PAC et sièges chauffants variables selon millésime/finition"
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
             },
@@ -7514,7 +7514,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, pompe_a_chaleur, preclimatisation_distance\tPréconditionnement/départ programmé documenté par Audi ; PAC et sièges chauffants variables selon millésime/finition"
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
             }
@@ -7591,7 +7591,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, pompe_a_chaleur, preclimatisation_distance\tPréconditionnement/départ programmé documenté par Audi ; PAC et sièges chauffants variables selon millésime/finition"
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
             },
@@ -7655,7 +7655,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, pompe_a_chaleur, preclimatisation_distance\tPréconditionnement/départ programmé documenté par Audi ; PAC et sièges chauffants variables selon millésime/finition"
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
             },
@@ -7719,7 +7719,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, pompe_a_chaleur, preclimatisation_distance\tPréconditionnement/départ programmé documenté par Audi ; PAC et sièges chauffants variables selon millésime/finition"
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
             },
@@ -7783,7 +7783,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, pompe_a_chaleur, preclimatisation_distance\tPréconditionnement/départ programmé documenté par Audi ; PAC et sièges chauffants variables selon millésime/finition"
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
             },
@@ -7847,7 +7847,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, pompe_a_chaleur, preclimatisation_distance\tPréconditionnement/départ programmé documenté par Audi ; PAC et sièges chauffants variables selon millésime/finition"
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
             },
@@ -7911,7 +7911,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, pompe_a_chaleur, preclimatisation_distance\tPréconditionnement/départ programmé documenté par Audi ; PAC et sièges chauffants variables selon millésime/finition"
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
             }
@@ -8001,7 +8001,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Cohérent avec l’existant : pompe à chaleur présente, pack froid (sièges et volant chauffants) en option selon marché/finition, et préconditionnement batterie lié à Google Maps dès Advance (à garder en selon_finition sur 40 kWh Engage/Advance).",
                 "remarque": "PAC de série dès Engage, sièges et volant chauffants seulement sur Evolve : automobile-propre.com, nissan.co.uk, topgear.com (vérifié par Claude le 05/12/2026)"
               }
             },
@@ -8069,7 +8069,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Cohérent avec l’existant : pompe à chaleur présente, pack froid (sièges et volant chauffants) en option selon marché/finition, et préconditionnement batterie lié à Google Maps dès Advance (à garder en selon_finition sur 40 kWh Engage/Advance).",
                 "remarque": "PAC de série dès Engage, sièges et volant chauffants seulement sur Evolve : automobile-propre.com, nissan.co.uk, topgear.com (vérifié par Claude le 05/12/2026) | préconditionnement de série selon automobile-propre.com, mais autoexpress.co.uk écrit l'inverse : confiance faible (vérifié par Claude le 05/12/2026)"
               }
             }
@@ -8157,7 +8157,7 @@
                   "valeur": "serie",
                   "confiance": "moyenne"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Préclimatisation et chauffage des sièges/volant ressortent dans la documentation/retours propriétaires, mais sans confirmation officielle de la chimie ni de la PAC ici ; conserver la prudence sur chimie_batterie et pompe_a_chaleur.",
                 "remarque": "concorde avec Gemini (brochure Honda e 2020, 05/12/2026), non revérifié"
               }
             }
@@ -8224,18 +8224,18 @@
                   "valeur": "inconnu"
                 },
                 "sieges_chauffants": {
-                  "valeur": "inconnu"
+                  "valeur": "selon_finition"
                 },
                 "volant_chauffant": {
-                  "valeur": "inconnu"
+                  "valeur": "selon_finition"
                 },
                 "pare_brise_chauffant": {
                   "valeur": "inconnu"
                 },
                 "preclimatisation_distance": {
-                  "valeur": "inconnu"
+                  "valeur": "selon_finition"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Peut passer de inconnu à selon_finition (sièges avant chauffants dès Elegance, volant chauffant sur Advance) et serie / selon_finition pour la préclimatisation via application ; chauffage/refroidissement batterie mentionné, PAC non confirmée."
               }
             }
           ]
@@ -8327,7 +8327,7 @@
                   "valeur": "serie",
                   "confiance": "moyenne"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Maintenir la prudence : les retours propriétaires signalent l’absence de préconditionnement batterie dédié (contrairement à la climatisation habitacle).",
                 "remarque": "concorde avec Gemini (MINI, préparation de la batterie, 05/12/2026), non revérifié | PAC de série : communiqué BMW Group « The new MINI Cooper SE » ; pas de préconditionnement batterie dédié selon les propriétaires (insideevsforum) (vérifié par Claude le 05/12/2026)"
               }
             },
@@ -8396,7 +8396,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Préparation/pré-température batterie documentée sous MINI Operating System 9 (auto ou manuel vers borne) ; pompe_a_chaleur et chimie_batterie restent à confirmer par brochure.",
                 "remarque": "préparation de la batterie pour la recharge DC de série (MINI Connected Base, Operating System 9) : FAQ MINI ; volant chauffant = option SA 248 (FAQ MINI) ; PAC de série non confirmée (Gemini la dit de série) (vérifié par Claude le 05/12/2026)"
               }
             },
@@ -8465,7 +8465,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Préparation/pré-température batterie documentée sous MINI Operating System 9 (auto ou manuel vers borne) ; pompe_a_chaleur et chimie_batterie restent à confirmer par brochure.",
                 "remarque": "préparation de la batterie pour la recharge DC de série (MINI Connected Base, Operating System 9) : FAQ MINI ; volant chauffant = option SA 248 (FAQ MINI) ; PAC de série non confirmée (Gemini la dit de série) (vérifié par Claude le 05/12/2026)"
               }
             }
@@ -8547,7 +8547,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Préparation/pré-température batterie documentée sous MINI Operating System 9 (auto ou manuel vers borne) ; pompe_a_chaleur et chimie_batterie restent à confirmer par brochure.",
                 "remarque": "préparation de la batterie pour la recharge DC de série (MINI Connected Base, Operating System 9) : FAQ MINI ; volant chauffant = option SA 248 (FAQ MINI) ; PAC de série non confirmée (Gemini la dit de série) (vérifié par Claude le 05/12/2026)"
               }
             },
@@ -8616,7 +8616,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Préparation/pré-température batterie documentée sous MINI Operating System 9 (auto ou manuel vers borne) ; pompe_a_chaleur et chimie_batterie restent à confirmer par brochure.",
                 "remarque": "préparation de la batterie pour la recharge DC de série (MINI Connected Base, Operating System 9) : FAQ MINI ; volant chauffant = option SA 248 (FAQ MINI) ; PAC de série non confirmée (Gemini la dit de série) (vérifié par Claude le 05/12/2026)"
               }
             }
@@ -8699,7 +8699,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Chimies LFP (37 kWh) et NMC (52 kWh) cohérentes ; pompe_a_chaleur à passer de inconnu à selon_finition (option) et preconditionnement_batterie lié à la navigation (à vérifier selon millésime/marché)."
               }
             },
             {
@@ -8762,7 +8762,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Chimies LFP (37 kWh) et NMC (52 kWh) cohérentes ; pompe_a_chaleur à passer de inconnu à selon_finition (option) et preconditionnement_batterie lié à la navigation (à vérifier selon millésime/marché)."
               }
             }
           ]
@@ -8834,7 +8834,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, Chimie NMC cohérente ; préconditionnement batterie surtout confirmé sur millésimes récents (MY25–26) selon logiciel/navigation. Garder NMC et pompe_a_chaleur: selon_finition ; passer preconditionnement_batterie à selon_finition (ou serie sur 59/79/VZ après contrôle tarif) ; garder inconnu sur sièges/volant/pare-brise."
               }
             },
             {
@@ -8894,7 +8894,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, Chimie NMC cohérente ; préconditionnement batterie surtout confirmé sur millésimes récents (MY25–26) selon logiciel/navigation. Garder NMC et pompe_a_chaleur: selon_finition ; passer preconditionnement_batterie à selon_finition (ou serie sur 59/79/VZ après contrôle tarif) ; garder inconnu sur sièges/volant/pare-brise."
               }
             },
             {
@@ -8958,7 +8958,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, Chimie NMC cohérente ; préconditionnement batterie surtout confirmé sur millésimes récents (MY25–26) selon logiciel/navigation. Garder NMC et pompe_a_chaleur: selon_finition ; passer preconditionnement_batterie à selon_finition (ou serie sur 59/79/VZ après contrôle tarif) ; garder inconnu sur sièges/volant/pare-brise."
               }
             },
             {
@@ -9021,7 +9021,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, Chimie NMC cohérente ; préconditionnement batterie surtout confirmé sur millésimes récents (MY25–26) selon logiciel/navigation. Garder NMC et pompe_a_chaleur: selon_finition ; passer preconditionnement_batterie à selon_finition (ou serie sur 59/79/VZ après contrôle tarif) ; garder inconnu sur sièges/volant/pare-brise."
               }
             },
             {
@@ -9085,7 +9085,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, Chimie NMC cohérente ; préconditionnement batterie surtout confirmé sur millésimes récents (MY25–26) selon logiciel/navigation. Garder NMC et pompe_a_chaleur: selon_finition ; passer preconditionnement_batterie à selon_finition (ou serie sur 59/79/VZ après contrôle tarif) ; garder inconnu sur sièges/volant/pare-brise."
               }
             },
             {
@@ -9145,7 +9145,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, Chimie NMC cohérente ; préconditionnement batterie surtout confirmé sur millésimes récents (MY25–26) selon logiciel/navigation. Garder NMC et pompe_a_chaleur: selon_finition ; passer preconditionnement_batterie à selon_finition (ou serie sur 59/79/VZ après contrôle tarif) ; garder inconnu sur sièges/volant/pare-brise."
               }
             },
             {
@@ -9208,7 +9208,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, Chimie NMC cohérente ; préconditionnement batterie surtout confirmé sur millésimes récents (MY25–26) selon logiciel/navigation. Garder NMC et pompe_a_chaleur: selon_finition ; passer preconditionnement_batterie à selon_finition (ou serie sur 59/79/VZ après contrôle tarif) ; garder inconnu sur sièges/volant/pare-brise."
               }
             },
             {
@@ -9268,7 +9268,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (14/12/2026) : équipement non vérifié, L’extrait le classe en LFP (confiance moyenne) avec WLTP 450 km estimé.\tÀ confirmer sur brochure/tarif Cupra avant d’en faire une certitude (ne pas écraser la remarque existante)."
               },
               "remarque": "Autonomie WLTP 450 km et charge estimées : à vérifier sur le tarif Cupra."
             }
@@ -9343,7 +9343,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, Plateforme MEB, chimie NMC ; gestion thermique et planification hiver documentées chez Cupra, mais dotations de série variables selon pays.\tConserver NMC et pompe_a_chaleur: selon_finition ; vérifier preclimatisation_distance via My CUPRA."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
             },
@@ -9407,7 +9407,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (15/12/2026) : équipement non vérifié, Plateforme MEB, chimie NMC ; gestion thermique et planification hiver documentées chez Cupra, mais dotations de série variables selon pays.\tConserver NMC et pompe_a_chaleur: selon_finition ; vérifier preclimatisation_distance via My CUPRA."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
             }
@@ -9495,7 +9495,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : L’extrait signale PAC absente ; essais/tarifs UK confirment l’absence de pompe à chaleur (même en option) et un Winter Pack (sièges/volant chauffants).\tGarder pompe_a_chaleur: absent ; passer sieges_chauffants et volant_chauffant à selon_finition (en précisant le marché dans remarque).",
                 "remarque": "PAC absente selon Gemini (FAQ Ford Puma Gen-E, 05/12/2026), non revérifié"
               }
             }
@@ -9571,7 +9571,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Support officiel Ford BE confirme le préchauffage batterie (manuel et auto via planificateur) ainsi que le conditionnement lié à l’heure de départ.\tPasser preconditionnement_batterie à serie (ou selon_finition selon millésime/SYNC) ; laisser pompe_a_chaleur prudent tant que le tarif local n’est pas tranché."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
@@ -9636,7 +9636,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Support officiel Ford BE confirme le préchauffage batterie (manuel et auto via planificateur) ainsi que le conditionnement lié à l’heure de départ.\tPasser preconditionnement_batterie à serie (ou selon_finition selon millésime/SYNC) ; laisser pompe_a_chaleur prudent tant que le tarif local n’est pas tranché."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
@@ -9765,7 +9765,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Support officiel Ford BE confirme le préchauffage batterie (manuel et auto via planificateur) ainsi que le conditionnement lié à l’heure de départ.\tPasser preconditionnement_batterie à serie (ou selon_finition selon millésime/SYNC) ; laisser pompe_a_chaleur prudent tant que le tarif local n’est pas tranché."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             }
@@ -9841,7 +9841,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Le support officiel Ford confirme le préchauffage batterie (manuel ou automatique vers une borne DC via la navigation) ainsi que le conditionnement lié à l’heure de départ.\tGarder NMC et pompe_a_chaleur: selon_finition ; passer preconditionnement_batterie et preclimatisation_distance à serie / selon_finition selon millésime et logiciel."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
@@ -9906,7 +9906,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Le support officiel Ford confirme le préchauffage batterie (manuel ou automatique vers une borne DC via la navigation) ainsi que le conditionnement lié à l’heure de départ.\tGarder NMC et pompe_a_chaleur: selon_finition ; passer preconditionnement_batterie et preclimatisation_distance à serie / selon_finition selon millésime et logiciel."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
@@ -9971,7 +9971,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Le support officiel Ford confirme le préchauffage batterie (manuel ou automatique vers une borne DC via la navigation) ainsi que le conditionnement lié à l’heure de départ.\tGarder NMC et pompe_a_chaleur: selon_finition ; passer preconditionnement_batterie et preclimatisation_distance à serie / selon_finition selon millésime et logiciel."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
@@ -10035,7 +10035,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Le support officiel Ford confirme le préchauffage batterie (manuel ou automatique vers une borne DC via la navigation) ainsi que le conditionnement lié à l’heure de départ.\tGarder NMC et pompe_a_chaleur: selon_finition ; passer preconditionnement_batterie et preclimatisation_distance à serie / selon_finition selon millésime et logiciel."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             }
@@ -10121,7 +10121,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Sièges avant chauffants mentionnés au catalogue et volant chauffant signalé sur la finition haute Ultra, sans confirmation officielle de la PAC sur l’extrait consulté.\tConserver LFP ; passer sieges_chauffants et volant_chauffant à selon_finition (avec précision marché) ; laisser pompe_a_chaleur et pare_brise_chauffant en inconnu."
               }
             },
             {
@@ -10185,7 +10185,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+                "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Sièges avant chauffants mentionnés au catalogue et volant chauffant signalé sur la finition haute Ultra, sans confirmation officielle de la PAC sur l’extrait consulté.\tConserver LFP ; passer sieges_chauffants et volant_chauffant à selon_finition (avec précision marché) ; laisser pompe_a_chaleur et pare_brise_chauffant en inconnu."
               }
             }
           ]
@@ -10266,7 +10266,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Préconditionnement et climatisation à distance gérés via My BMW / iDrive, avec activation possible du chauffage volant/sièges selon configuration et version OS.\tGarder NMC ; passer preclimatisation_distance à serie (ou selon_finition selon marché) et sieges_chauffants / volant_chauffant à selon_finition."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
@@ -10330,7 +10330,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Préconditionnement et climatisation à distance gérés via My BMW / iDrive, avec activation possible du chauffage volant/sièges selon configuration et version OS.\tGarder NMC ; passer preclimatisation_distance à serie (ou selon_finition selon marché) et sieges_chauffants / volant_chauffant à selon_finition."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
@@ -10394,7 +10394,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Préconditionnement et climatisation à distance gérés via My BMW / iDrive, avec activation possible du chauffage volant/sièges selon configuration et version OS.\tGarder NMC ; passer preclimatisation_distance à serie (ou selon_finition selon marché) et sieges_chauffants / volant_chauffant à selon_finition."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
@@ -10458,7 +10458,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Préconditionnement et climatisation à distance gérés via My BMW / iDrive, avec activation possible du chauffage volant/sièges selon configuration et version OS.\tGarder NMC ; passer preclimatisation_distance à serie (ou selon_finition selon marché) et sieges_chauffants / volant_chauffant à selon_finition."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             }
@@ -10533,7 +10533,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Préconditionnement batterie (auto via navigation / manuel) et climatisation programmée documentés sur la gamme iX2 / BMW EV.\tMême logique que l’iX1 ; vérifier la présence de la PAC par tarif local et garder pare_brise_chauffant en inconnu."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
@@ -10597,7 +10597,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Préconditionnement batterie (auto via navigation / manuel) et climatisation programmée documentés sur la gamme iX2 / BMW EV.\tMême logique que l’iX1 ; vérifier la présence de la PAC par tarif local et garder pare_brise_chauffant en inconnu."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
@@ -10661,7 +10661,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Préconditionnement batterie (auto via navigation / manuel) et climatisation programmée documentés sur la gamme iX2 / BMW EV.\tMême logique que l’iX1 ; vérifier la présence de la PAC par tarif local et garder pare_brise_chauffant en inconnu."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
@@ -10725,7 +10725,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Préconditionnement batterie (auto via navigation / manuel) et climatisation programmée documentés sur la gamme iX2 / BMW EV.\tMême logique que l’iX1 ; vérifier la présence de la PAC par tarif local et garder pare_brise_chauffant en inconnu."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             }
@@ -10807,7 +10807,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Le préconditionnement batterie s’appuie sur la navigation MBUX (Electric Intelligence), et la préclimatisation peut activer sièges et volant chauffants selon équipement. Conserver NMC et pompe_a_chaleur: selon_finition ; passer preconditionnement_batterie et preclimatisation_distance à selon_finition (ou serie selon millésime/services connectés) ; garder sieges_chauffants, volant_chauffant et pare_brise_chauffant prudents."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
@@ -10872,7 +10872,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Le préconditionnement batterie s’appuie sur la navigation MBUX (Electric Intelligence), et la préclimatisation peut activer sièges et volant chauffants selon équipement. Conserver NMC et pompe_a_chaleur: selon_finition ; passer preconditionnement_batterie et preclimatisation_distance à selon_finition (ou serie selon millésime/services connectés) ; garder sieges_chauffants, volant_chauffant et pare_brise_chauffant prudents."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
@@ -10936,7 +10936,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Le préconditionnement batterie s’appuie sur la navigation MBUX (Electric Intelligence), et la préclimatisation peut activer sièges et volant chauffants selon équipement. Conserver NMC et pompe_a_chaleur: selon_finition ; passer preconditionnement_batterie et preclimatisation_distance à selon_finition (ou serie selon millésime/services connectés) ; garder sieges_chauffants, volant_chauffant et pare_brise_chauffant prudents."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
@@ -11000,7 +11000,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Le préconditionnement batterie s’appuie sur la navigation MBUX (Electric Intelligence), et la préclimatisation peut activer sièges et volant chauffants selon équipement. Conserver NMC et pompe_a_chaleur: selon_finition ; passer preconditionnement_batterie et preclimatisation_distance à selon_finition (ou serie selon millésime/services connectés) ; garder sieges_chauffants, volant_chauffant et pare_brise_chauffant prudents."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             }
@@ -11075,7 +11075,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Même logique de planification/conditionnement DC via MBUX que l’EQA, avec dotations d’habitacle dépendantes du pack/marché.\tMême schéma que l’EQA ; vérifier la présence de la PAC par tarif local avant de modifier pompe_a_chaleur."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
@@ -11140,7 +11140,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Même logique de planification/conditionnement DC via MBUX que l’EQA, avec dotations d’habitacle dépendantes du pack/marché.\tMême schéma que l’EQA ; vérifier la présence de la PAC par tarif local avant de modifier pompe_a_chaleur."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
@@ -11204,7 +11204,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Même logique de planification/conditionnement DC via MBUX que l’EQA, avec dotations d’habitacle dépendantes du pack/marché.\tMême schéma que l’EQA ; vérifier la présence de la PAC par tarif local avant de modifier pompe_a_chaleur."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
@@ -11268,7 +11268,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Même logique de planification/conditionnement DC via MBUX que l’EQA, avec dotations d’habitacle dépendantes du pack/marché.\tMême schéma que l’EQA ; vérifier la présence de la PAC par tarif local avant de modifier pompe_a_chaleur."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             }
@@ -11352,7 +11352,7 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, Le chauffage des sièges est documenté au manuel et la commande de climatisation à distance existe via l’application BYD (sous réserve de connectivité/région). Conserver LFP ; passer sieges_chauffants à selon_finition (ou serie selon marché) et preclimatisation_distance à selon_finition ; garder pompe_a_chaleur, preconditionnement_batterie, volant_chauffant et pare_brise_chauffant à confirmer."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
             },
