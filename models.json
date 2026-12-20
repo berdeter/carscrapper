@@ -4288,6 +4288,212 @@
               }
             }
           ]
+        },
+        {
+          "id": "kia_niro_ev",
+          "nom_canonique": "Niro EV / e-Niro",
+          "segment": "C",
+          "type_ev": "Variante 100% EV",
+          "alias_scraping": [
+            "e-niro",
+            "niro ev",
+            "niro"
+          ],
+          "variantes": [
+            {
+              "variante_id": "kia_eniro_39",
+              "nom_variante": "e-Niro (39.2 kWh utile)",
+              "generation": "1ère génération (2019-2021)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 39.2,
+                "autonomie_wltp_km": 289,
+                "temps_charge_10_80_min": 54,
+                "puissance_dc_max_kw": 50,
+                "conso_wltp_theorique_kwh_100km": 13.56,
+                "puissance_charge_moyenne_10_80_kw": 30.5,
+                "puissance_moteur_kw": 100
+              },
+              "mots_cles": [
+                "39"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "13h29",
+                "temps_minutes": 808.8,
+                "temps_heures_decimales": 13.48,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 203.8,
+                "nb_arrets": 6,
+                "nb_etapes_raccourcies": 5,
+                "pause_supplementaire_min": 188.8,
+                "autonomie_autoroute_km": 193.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "K3 / E-GMP non (Niro : plateforme K3 multi-énergie)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "kia_eniro_64",
+              "nom_variante": "e-Niro (64 kWh utile)",
+              "generation": "1ère génération (2019-2022)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 64.0,
+                "autonomie_wltp_km": 455,
+                "temps_charge_10_80_min": 42,
+                "puissance_dc_max_kw": 77,
+                "conso_wltp_theorique_kwh_100km": 14.07,
+                "puissance_charge_moyenne_10_80_kw": 64.0,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "64"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h39",
+                "temps_minutes": 639.1,
+                "temps_heures_decimales": 10.65,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 34.1,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 34.1,
+                "autonomie_autoroute_km": 303.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "K3 / E-GMP non (Niro : plateforme K3 multi-énergie)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "kia_niro_ev_648",
+              "nom_variante": "Niro EV (64.8 kWh utile)",
+              "generation": "2ème génération (2023+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 64.8,
+                "autonomie_wltp_km": 460,
+                "temps_charge_10_80_min": 43,
+                "puissance_dc_max_kw": 85,
+                "conso_wltp_theorique_kwh_100km": 14.09,
+                "puissance_charge_moyenne_10_80_kw": 63.3,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "64.8"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h40",
+                "temps_minutes": 640.0,
+                "temps_heures_decimales": 10.67,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 35.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 35.0,
+                "autonomie_autoroute_km": 307.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "K3 (Kia, multi-énergie)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            }
+          ],
+          "exiger_indice_ev": true
         }
       ]
     },
@@ -5859,6 +6065,149 @@
               }
             }
           ]
+        },
+        {
+          "id": "citroen_e_c5_aircross",
+          "nom_canonique": "ë-C5 Aircross",
+          "segment": "C",
+          "type_ev": "Variante 100% EV",
+          "alias_scraping": [
+            "e-c5 aircross",
+            "ë-c5 aircross",
+            "c5 aircross"
+          ],
+          "variantes": [
+            {
+              "variante_id": "citroen_ec5_73",
+              "nom_variante": "ë-C5 Aircross Electric 210 (73 kWh utile)",
+              "generation": "2025-2026",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 73.0,
+                "autonomie_wltp_km": 520,
+                "temps_charge_10_80_min": 31,
+                "puissance_dc_max_kw": 160,
+                "conso_wltp_theorique_kwh_100km": 14.04,
+                "puissance_charge_moyenne_10_80_kw": 98.9,
+                "puissance_moteur_kw": 157
+              },
+              "mots_cles": [
+                "210"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 347.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "STLA Medium (Stellantis)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "citroen_ec5_97",
+              "nom_variante": "ë-C5 Aircross Long Range 230 (96.9 kWh utile / 102 kWh)",
+              "generation": "2025-2026",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 96.9,
+                "autonomie_wltp_km": 681,
+                "temps_charge_10_80_min": 35,
+                "puissance_dc_max_kw": 160,
+                "conso_wltp_theorique_kwh_100km": 14.23,
+                "puissance_charge_moyenne_10_80_kw": 116.3,
+                "puissance_moteur_kw": 170
+              },
+              "mots_cles": [
+                "long range",
+                "230"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 454.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "STLA Medium (Stellantis)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier. Temps de charge 10-80 % : 32 à 54 min selon les mesures."
+            }
+          ],
+          "exiger_indice_ev": true
         }
       ]
     },
@@ -9151,6 +9500,546 @@
               }
             }
           ]
+        },
+        {
+          "id": "ford_explorer_ev",
+          "nom_canonique": "Explorer Électrique",
+          "segment": "C",
+          "type_ev": "Variante 100% EV",
+          "alias_scraping": [
+            "explorer"
+          ],
+          "variantes": [
+            {
+              "variante_id": "ford_explorer_sr_52",
+              "nom_variante": "Explorer Standard Range RWD (52 kWh utile / 55 kWh)",
+              "generation": "2024-2025",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 52.0,
+                "autonomie_wltp_km": 374,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 110,
+                "conso_wltp_theorique_kwh_100km": 13.9,
+                "puissance_charge_moyenne_10_80_kw": 78.0,
+                "puissance_moteur_kw": 125
+              },
+              "mots_cles": [
+                "standard range",
+                "sr"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h37",
+                "temps_minutes": 637.3,
+                "temps_heures_decimales": 10.62,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 32.3,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 32.3,
+                "autonomie_autoroute_km": 249.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB (VW)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "ford_explorer_er_77",
+              "nom_variante": "Explorer Extended Range RWD (77 kWh utile / 82 kWh)",
+              "generation": "2024-2025",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 602,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 12.79,
+                "puissance_charge_moyenne_10_80_kw": 115.5,
+                "puissance_moteur_kw": 210
+              },
+              "mots_cles": [
+                "extended range",
+                "rwd"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 401.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB (VW)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "ford_explorer_er_awd_77",
+              "nom_variante": "Explorer Extended Range AWD (77 kWh utile / 82 kWh)",
+              "generation": "2024-2025",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 566,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 185,
+                "conso_wltp_theorique_kwh_100km": 13.6,
+                "puissance_charge_moyenne_10_80_kw": 124.4,
+                "puissance_moteur_kw": 250
+              },
+              "mots_cles": [
+                "awd",
+                "4x4"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 377.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB (VW)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "ford_explorer_er_79",
+              "nom_variante": "Explorer Extended Range (79 kWh utile / 84 kWh)",
+              "generation": "2026+",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 79.0,
+                "autonomie_wltp_km": 610,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 12.95,
+                "puissance_charge_moyenne_10_80_kw": 118.5,
+                "puissance_moteur_kw": 210
+              },
+              "mots_cles": [
+                "extended range"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 407.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB (VW)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            }
+          ]
+        },
+        {
+          "id": "ford_capri_ev",
+          "nom_canonique": "Capri Électrique",
+          "segment": "C",
+          "type_ev": "Variante 100% EV",
+          "alias_scraping": [
+            "capri"
+          ],
+          "variantes": [
+            {
+              "variante_id": "ford_capri_sr_52",
+              "nom_variante": "Capri Standard Range RWD (52 kWh utile / 55 kWh)",
+              "generation": "2024-2025",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 52.0,
+                "autonomie_wltp_km": 374,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 110,
+                "conso_wltp_theorique_kwh_100km": 13.9,
+                "puissance_charge_moyenne_10_80_kw": 78.0,
+                "puissance_moteur_kw": 125
+              },
+              "mots_cles": [
+                "standard range",
+                "sr"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h37",
+                "temps_minutes": 637.3,
+                "temps_heures_decimales": 10.62,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 32.3,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 32.3,
+                "autonomie_autoroute_km": 249.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB (VW)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "ford_capri_er_77",
+              "nom_variante": "Capri Extended Range RWD (77 kWh utile / 82 kWh)",
+              "generation": "2024-2025",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 602,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 12.79,
+                "puissance_charge_moyenne_10_80_kw": 115.5,
+                "puissance_moteur_kw": 210
+              },
+              "mots_cles": [
+                "extended range",
+                "rwd"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 401.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB (VW)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "ford_capri_er_awd_77",
+              "nom_variante": "Capri Extended Range AWD (77 kWh utile / 82 kWh)",
+              "generation": "2024-2025",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 566,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 185,
+                "conso_wltp_theorique_kwh_100km": 13.6,
+                "puissance_charge_moyenne_10_80_kw": 124.4,
+                "puissance_moteur_kw": 250
+              },
+              "mots_cles": [
+                "awd",
+                "4x4"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 377.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB (VW)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "ford_capri_er_79",
+              "nom_variante": "Capri Extended Range (79 kWh utile / 84 kWh)",
+              "generation": "2026+",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 79.0,
+                "autonomie_wltp_km": 610,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 12.95,
+                "puissance_charge_moyenne_10_80_kw": 118.5,
+                "puissance_moteur_kw": 210
+              },
+              "mots_cles": [
+                "extended range"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 407.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB (VW)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            }
+          ]
         }
       ]
     },
@@ -10358,6 +11247,216 @@
               "hiver": {
                 "chimie_batterie": {
                   "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "marque_id": "byd",
+      "marque_nom": "BYD",
+      "feeling_marque": 47.2,
+      "modeles": [
+        {
+          "id": "byd_atto_3",
+          "nom_canonique": "Atto 3",
+          "segment": "C",
+          "type_ev": "Variante 100% EV",
+          "alias_scraping": [
+            "atto 3",
+            "atto3"
+          ],
+          "variantes": [
+            {
+              "variante_id": "byd_atto3_50",
+              "nom_variante": "Atto 3 Standard (49.9 kWh utile / 50 kWh)",
+              "generation": "2022-2023",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 49.9,
+                "autonomie_wltp_km": 345,
+                "temps_charge_10_80_min": 48,
+                "puissance_dc_max_kw": 70,
+                "conso_wltp_theorique_kwh_100km": 14.46,
+                "puissance_charge_moyenne_10_80_kw": 43.7,
+                "puissance_moteur_kw": 100
+              },
+              "mots_cles": [
+                "standard",
+                "49"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "12h02",
+                "temps_minutes": 721.5,
+                "temps_heures_decimales": 12.03,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 116.5,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 4,
+                "pause_supplementaire_min": 116.5,
+                "autonomie_autoroute_km": 230.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "e-Platform 3.0 (BYD)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "byd_atto3_60_my23",
+              "nom_variante": "Atto 3 (60.5 kWh utile / 62 kWh)",
+              "generation": "MY23-24 (2022-2025)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 60.5,
+                "autonomie_wltp_km": 420,
+                "temps_charge_10_80_min": 38,
+                "puissance_dc_max_kw": 89,
+                "conso_wltp_theorique_kwh_100km": 14.4,
+                "puissance_charge_moyenne_10_80_kw": 66.9,
+                "puissance_moteur_kw": 150
+              },
+              "mots_cles": [
+                "comfort",
+                "design"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h45",
+                "temps_minutes": 644.6,
+                "temps_heures_decimales": 10.74,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 39.6,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 39.6,
+                "autonomie_autoroute_km": 280.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "e-Platform 3.0 (BYD)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "ajouté par Claude (19/12/2026) : équipement non vérifié, à vérifier par Bernard"
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "byd_atto3_60_my25",
+              "nom_variante": "Atto 3 (60.5 kWh utile / 62 kWh)",
+              "generation": "MY25 (2025-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 60.5,
+                "autonomie_wltp_km": 420,
+                "temps_charge_10_80_min": 36,
+                "puissance_dc_max_kw": 110,
+                "conso_wltp_theorique_kwh_100km": 14.4,
+                "puissance_charge_moyenne_10_80_kw": 70.6,
+                "puissance_moteur_kw": 150
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h40",
+                "temps_minutes": 640.0,
+                "temps_heures_decimales": 10.67,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 35.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 35.0,
+                "autonomie_autoroute_km": 280.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "e-Platform 3.0 (BYD)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (19/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
                   "confiance": "haute"
                 },
                 "pompe_a_chaleur": {

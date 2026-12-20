@@ -109,6 +109,9 @@ class ModelCatalogMatcher:
         # Les alias nus (« corsa », « mokka ») désignent aussi des thermiques : on écarte les moteurs thermiques et hybrides explicites.
         if re.search(r"puretech|bluehdi|diesel|\b1[.,][025]\s*turbo|\bhybrid(e)?\b|\b[pm]hev\b|plug-?in", f"{listing.model} {listing.title}", re.IGNORECASE):
             return None
+        # L'adresse d'AutoScout24 contient le carburant : « …-electrique-essence-… » est un hybride rechargeable.
+        if re.search(r"[-/](essence|diesel|benzine|hybride|hybrid)[-/]", listing.url or "", re.IGNORECASE):
+            return None
 
         matched_model: Optional[Dict[str, Any]] = None
         for norm_alias, model_obj in brand_data["model_rules"]:
@@ -122,6 +125,11 @@ class ModelCatalogMatcher:
                 break  
 
         if not matched_model:
+            return None
+
+        # Modèles vendus aussi en thermique ou hybride (Niro, C5 Aircross) : il faut un indice d'électrique.
+        if matched_model.get("exiger_indice_ev") and not listing.battery_kwh and not re.search(
+                r"[eë]-?(niro|c5)|[eé]lectri|\bev\b|\bbev\b", f"{listing.model} {listing.title} {listing.url or ''}", re.IGNORECASE):
             return None
 
         # Le matcher identifie la marque et le modèle, rien de plus : la variante est résolue par le
