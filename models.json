@@ -514,10 +514,10 @@
               "generation": "Gén 1 (2025)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 59.0,
-                "autonomie_wltp_km": 444,
+                "autonomie_wltp_km": 437,
                 "temps_charge_10_80_min": 24,
                 "puissance_dc_max_kw": 165,
-                "conso_wltp_theorique_kwh_100km": 13.29,
+                "conso_wltp_theorique_kwh_100km": 13.5,
                 "puissance_charge_moyenne_10_80_kw": 103.2,
                 "puissance_moteur_kw": 150
               },
@@ -526,15 +526,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h08",
-                "temps_minutes": 608.1,
-                "temps_heures_decimales": 10.13,
+                "temps_formate": "10h09",
+                "temps_minutes": 609.5,
+                "temps_heures_decimales": 10.16,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 3.1,
+                "temps_perdu_min": 4.5,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 3.1,
-                "autonomie_autoroute_km": 296.0
+                "pause_supplementaire_min": 4.5,
+                "autonomie_autoroute_km": 291.0
               },
               "plateforme": {
                 "type": "native",
@@ -570,7 +570,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://www.skoda-storyboard.com/en/press-kits/new-skoda-enyaq-press-kit-2/batteries-and-powertrains-long-range-and-reduced-charging-times-enhance-customer-experience/",
+                "date": "21/12/2026",
+                "source_type": "constructeur (Škoda)",
+                "champs_verifies": "59 kWh nets, 150 kW, WLTP 437 km, DC 165 kW, 10-80 % en 24 min (dossier de presse Škoda)"
+              }
             },
             {
               "variante_id": "skoda_enyaq_60_lfp",
@@ -578,10 +584,10 @@
               "generation": "Gén 1 (2026+)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 58.0,
-                "autonomie_wltp_km": 410,
+                "autonomie_wltp_km": 463,
                 "temps_charge_10_80_min": 26,
                 "puissance_dc_max_kw": 105,
-                "conso_wltp_theorique_kwh_100km": 14.15,
+                "conso_wltp_theorique_kwh_100km": 12.53,
                 "puissance_charge_moyenne_10_80_kw": 93.7,
                 "puissance_moteur_kw": 140
               },
@@ -590,15 +596,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h20",
-                "temps_minutes": 619.9,
-                "temps_heures_decimales": 10.33,
+                "temps_formate": "10h07",
+                "temps_minutes": 607.1,
+                "temps_heures_decimales": 10.12,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 14.9,
+                "temps_perdu_min": 2.1,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 14.9,
-                "autonomie_autoroute_km": 273.0
+                "pause_supplementaire_min": 2.1,
+                "autonomie_autoroute_km": 309.0
               },
               "plateforme": {
                 "type": "native",
@@ -634,7 +640,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://www.skoda-auto.com/_doc/3cdc50ba-72d6-4794-9fd2-6dacba4aa112",
+                "date": "21/12/2026",
+                "source_type": "constructeur (Škoda)",
+                "champs_verifies": "58 kWh nets (LFP), 140 kW, WLTP 463 km, DC 105 kW, 10-80 % en 26 min (fiche Škoda décembre 2026)"
+              }
             },
             {
               "variante_id": "skoda_enyaq_80",
@@ -703,14 +715,14 @@
             {
               "variante_id": "skoda_enyaq_85",
               "nom_variante": "Enyaq 85 (77 kWh utile / 82 kWh)",
-              "generation": "Gén 1 (2024-2026)",
+              "generation": "Gén 1 (2024-2025)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 566,
-                "temps_charge_10_80_min": 29,
-                "puissance_dc_max_kw": 165,
-                "conso_wltp_theorique_kwh_100km": 13.6,
-                "puissance_charge_moyenne_10_80_kw": 111.5,
+                "autonomie_wltp_km": 582,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 13.23,
+                "puissance_charge_moyenne_10_80_kw": 115.5,
                 "puissance_moteur_kw": [
                   210,
                   220
@@ -729,7 +741,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 377.0
+                "autonomie_autoroute_km": 388.0
               },
               "plateforme": {
                 "type": "native",
@@ -765,7 +777,86 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://www.skoda-storyboard.com/en/press-kits/new-skoda-enyaq-press-kit-2/batteries-and-powertrains-long-range-and-reduced-charging-times-enhance-customer-experience/",
+                "date": "21/12/2026",
+                "source_type": "constructeur (Škoda)",
+                "champs_verifies": "77 kWh nets, 210 kW, WLTP 582 km, DC 135 kW, 10-80 % en 28 min (dossier de presse Škoda)"
+              }
+            },
+            {
+              "variante_id": "skoda_enyaq_85_2026",
+              "nom_variante": "Enyaq 85 (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2026+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 593,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 165,
+                "conso_wltp_theorique_kwh_100km": 12.98,
+                "puissance_charge_moyenne_10_80_kw": 111.5,
+                "puissance_moteur_kw": [
+                  210,
+                  220
+                ]
+              },
+              "mots_cles": [
+                "85"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 395.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://www.skoda-auto.com/_doc/3cdc50ba-72d6-4794-9fd2-6dacba4aa112",
+                "date": "21/12/2026",
+                "source_type": "constructeur (Škoda)",
+                "champs_verifies": "77 kWh nets, WLTP 593 km, DC 165 kW, 10-80 % en 29 min (fiche Škoda décembre 2026)"
+              }
             },
             {
               "variante_id": "skoda_enyaq_rs_77",
@@ -1045,10 +1136,10 @@
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
                 "autonomie_wltp_km": 591,
-                "temps_charge_10_80_min": 29,
-                "puissance_dc_max_kw": 165,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 135,
                 "conso_wltp_theorique_kwh_100km": 13.03,
-                "puissance_charge_moyenne_10_80_kw": 111.5,
+                "puissance_charge_moyenne_10_80_kw": 115.5,
                 "puissance_moteur_kw": [
                   210,
                   220
@@ -1103,7 +1194,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://www.skoda-storyboard.com/en/press-kits/new-skoda-enyaq-press-kit-2/batteries-and-powertrains-long-range-and-reduced-charging-times-enhance-customer-experience/",
+                "date": "21/12/2026",
+                "source_type": "constructeur (Škoda)",
+                "champs_verifies": "77 kWh nets, WLTP 591 km (Coupé), DC 135 kW, 10-80 % en 28 min (dossier de presse Škoda, builds 2024-2025) ; en 2026 : 165 kW / 29 min"
+              }
             },
             {
               "variante_id": "skoda_enyaq_coupe_rs_77",
@@ -1254,10 +1351,10 @@
               "donnees_techniques": {
                 "batterie_utile_kwh": 52.0,
                 "autonomie_wltp_km": 375,
-                "temps_charge_10_80_min": 28,
+                "temps_charge_10_80_min": 25,
                 "puissance_dc_max_kw": 145,
                 "conso_wltp_theorique_kwh_100km": 13.87,
-                "puissance_charge_moyenne_10_80_kw": 78.0,
+                "puissance_charge_moyenne_10_80_kw": 87.4,
                 "puissance_moteur_kw": 125
               },
               "mots_cles": [
@@ -1265,14 +1362,14 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h37",
-                "temps_minutes": 637.0,
-                "temps_heures_decimales": 10.62,
+                "temps_formate": "10h28",
+                "temps_minutes": 628.5,
+                "temps_heures_decimales": 10.47,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 32.0,
+                "temps_perdu_min": 23.5,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 32.0,
+                "pause_supplementaire_min": 23.5,
                 "autonomie_autoroute_km": 250.0
               },
               "plateforme": {
@@ -1309,7 +1406,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://cdn.skoda-storyboard.com/2025/06/Skoda_Elroq_Technical_data_d5686460.pdf",
+                "date": "21/12/2026",
+                "source_type": "constructeur (Škoda)",
+                "champs_verifies": "52 kWh nets, 125 kW, DC 145 kW, 10-80 % en 25 min (fiche technique Škoda 05/2025)"
+              }
             },
             {
               "variante_id": "skoda_elroq_60_63",
@@ -1373,7 +1476,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://cdn.skoda-storyboard.com/2025/06/Skoda_Elroq_Technical_data_d5686460.pdf",
+                "date": "21/12/2026",
+                "source_type": "constructeur (Škoda)",
+                "champs_verifies": "59 kWh nets, 150 kW, DC 165 kW, 10-80 % en 24 min (fiche technique Škoda 05/2025)"
+              }
             },
             {
               "variante_id": "skoda_elroq_60_lfp",
@@ -1381,10 +1490,10 @@
               "generation": "Gén 1 (2026+)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 58.0,
-                "autonomie_wltp_km": 410,
+                "autonomie_wltp_km": 453,
                 "temps_charge_10_80_min": 26,
                 "puissance_dc_max_kw": 105,
-                "conso_wltp_theorique_kwh_100km": 14.15,
+                "conso_wltp_theorique_kwh_100km": 12.8,
                 "puissance_charge_moyenne_10_80_kw": 93.7,
                 "puissance_moteur_kw": 140
               },
@@ -1393,15 +1502,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h20",
-                "temps_minutes": 619.9,
-                "temps_heures_decimales": 10.33,
+                "temps_formate": "10h09",
+                "temps_minutes": 609.2,
+                "temps_heures_decimales": 10.15,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 14.9,
+                "temps_perdu_min": 4.2,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 14.9,
-                "autonomie_autoroute_km": 273.0
+                "pause_supplementaire_min": 4.2,
+                "autonomie_autoroute_km": 302.0
               },
               "plateforme": {
                 "type": "native",
@@ -1437,18 +1546,97 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://www.skoda-auto.com/_doc/ac830d1f-558c-4cb8-940f-d5c2a5aa00b5",
+                "date": "21/12/2026",
+                "source_type": "constructeur (Škoda)",
+                "champs_verifies": "58 kWh nets (LFP), 140 kW, WLTP 453 km, DC 105 kW, 10-80 % en 26 min (fiche Škoda décembre 2026)"
+              }
             },
             {
               "variante_id": "skoda_elroq_85",
               "nom_variante": "Elroq 85 (77 kWh utile / 82 kWh)",
-              "generation": "Gén 1 (2025+)",
+              "generation": "Gén 1 (2025-2025)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 560,
+                "autonomie_wltp_km": 577,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 13.34,
+                "puissance_charge_moyenne_10_80_kw": 115.5,
+                "puissance_moteur_kw": [
+                  210,
+                  220
+                ]
+              },
+              "mots_cles": [
+                "85"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 385.0
+              },
+              "plateforme": {
+                "type": "native",
+                "nom": "MEB",
+                "refroidissement_batterie": "liquide",
+                "confiance": "haute",
+                "source": "ajouté par Claude (15/12/2026)",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "haute"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+              },
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://cdn.skoda-storyboard.com/2025/06/Skoda_Elroq_Technical_data_d5686460.pdf",
+                "date": "21/12/2026",
+                "source_type": "constructeur (Škoda)",
+                "champs_verifies": "77 kWh nets, WLTP 577 km, DC 135 kW, 10-80 % en 28 min (Škoda, builds 2025)"
+              }
+            },
+            {
+              "variante_id": "skoda_elroq_85_2026",
+              "nom_variante": "Elroq 85 (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2026+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 577,
                 "temps_charge_10_80_min": 29,
                 "puissance_dc_max_kw": 165,
-                "conso_wltp_theorique_kwh_100km": 13.75,
+                "conso_wltp_theorique_kwh_100km": 13.34,
                 "puissance_charge_moyenne_10_80_kw": 111.5,
                 "puissance_moteur_kw": [
                   210,
@@ -1468,7 +1656,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 373.0
+                "autonomie_autoroute_km": 385.0
               },
               "plateforme": {
                 "type": "native",
@@ -1504,7 +1692,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://www.skoda-auto.com/_doc/ac830d1f-558c-4cb8-940f-d5c2a5aa00b5",
+                "date": "21/12/2026",
+                "source_type": "constructeur (Škoda)",
+                "champs_verifies": "77 kWh nets, WLTP 577 km, DC 165 kW, 10-80 % en 29 min (fiche Škoda décembre 2026)"
+              }
             },
             {
               "variante_id": "skoda_elroq_rs",
@@ -1512,10 +1706,10 @@
               "generation": "Gén 1 (2025+)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 79.0,
-                "autonomie_wltp_km": 560,
+                "autonomie_wltp_km": 566,
                 "temps_charge_10_80_min": 26,
-                "puissance_dc_max_kw": 165,
-                "conso_wltp_theorique_kwh_100km": 14.11,
+                "puissance_dc_max_kw": 185,
+                "conso_wltp_theorique_kwh_100km": 13.96,
                 "puissance_charge_moyenne_10_80_kw": 127.6,
                 "puissance_moteur_kw": 250
               },
@@ -1532,7 +1726,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 373.0
+                "autonomie_autoroute_km": 377.0
               },
               "plateforme": {
                 "type": "native",
@@ -1568,7 +1762,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://www.skoda-auto.com/_doc/ac830d1f-558c-4cb8-940f-d5c2a5aa00b5",
+                "date": "21/12/2026",
+                "source_type": "constructeur (Škoda)",
+                "champs_verifies": "79 kWh nets (84 bruts), 250 kW, WLTP 566 km, DC 185 kW, 10-80 % en 26 min (Škoda)"
+              }
             }
           ]
         }
@@ -2676,7 +2876,7 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
                   "valeur": "inconnu"
@@ -2694,6 +2894,11 @@
                   "valeur": "inconnu"
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+              },
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1203/Volkswagen-ID3-Long-Range",
+                "date": "21/12/2026",
+                "champs_verifies": "77 kWh utiles (nominale 82), DC 175 kW, 10-80 % en 33 min ; PAC en option (fiche 2020-21). Recharge : valeurs mesurées (Fastned, via EV Database) non retenues ; valeur constructeur conservée (règle : le constructeur prime sur la base)."
               }
             },
             {
@@ -2754,6 +2959,11 @@
                   "valeur": "inconnu"
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+              },
+              "verification_donnees": {
+                "source": "https://volkswagen-newsroom.com/en/press-releases/the-id3-product-line-is-becoming-more-diverse-start-of-pre-sales-for-gtx-pro-and-pure-models-18417",
+                "date": "21/12/2026",
+                "champs_verifies": "Pure : 125 kW, batterie utile 52 kWh, WLTP jusqu'à 388 km, DC jusqu'à 145 kW (communiqué Volkswagen)"
               }
             },
             {
@@ -2817,6 +3027,11 @@
                   "valeur": "inconnu"
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+              },
+              "verification_donnees": {
+                "source": "https://volkswagen-newsroom.com/en/press-releases/the-id3-product-line-is-becoming-more-diverse-start-of-pre-sales-for-gtx-pro-and-pure-models-18417",
+                "date": "21/12/2026",
+                "champs_verifies": "Pro : batterie utile 59 kWh (nominale 63), WLTP jusqu'à 434 km, DC 165 kW (communiqué Volkswagen ; EV Database /car/2213)"
               }
             },
             {
@@ -2825,10 +3040,10 @@
               "generation": "Phase 2 (2024-2026)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 79.0,
-                "autonomie_wltp_km": 559,
+                "autonomie_wltp_km": 568,
                 "temps_charge_10_80_min": 26,
                 "puissance_dc_max_kw": 185,
-                "conso_wltp_theorique_kwh_100km": 14.13,
+                "conso_wltp_theorique_kwh_100km": 13.91,
                 "puissance_charge_moyenne_10_80_kw": 127.6,
                 "puissance_moteur_kw": 170
               },
@@ -2845,7 +3060,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 373.0
+                "autonomie_autoroute_km": 379.0
               },
               "plateforme": {
                 "type": "native",
@@ -2862,10 +3077,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -2879,7 +3095,12 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (21/12/2026, ev-database.org/car/3334 et /2210) : pompe à chaleur en option ; préconditionnement possible, automatique par la navigation. Sièges et volant chauffants : non vérifiés."
+              },
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/3334/Volkswagen-ID3-Pro-S",
+                "date": "21/12/2026",
+                "champs_verifies": "79 kWh utiles, 170 kW, WLTP 568 km, DC 185 kW, 10-80 % en 26 min ; PAC en option ; préconditionnement par navigation"
               }
             },
             {
@@ -2888,10 +3109,10 @@
               "generation": "Phase 2 (2024-2026)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 79.0,
-                "autonomie_wltp_km": 600,
+                "autonomie_wltp_km": 604,
                 "temps_charge_10_80_min": 26,
                 "puissance_dc_max_kw": 185,
-                "conso_wltp_theorique_kwh_100km": 13.17,
+                "conso_wltp_theorique_kwh_100km": 13.08,
                 "puissance_charge_moyenne_10_80_kw": 127.6,
                 "puissance_moteur_kw": 210
               },
@@ -2908,7 +3129,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 400.0
+                "autonomie_autoroute_km": 403.0
               },
               "plateforme": {
                 "type": "native",
@@ -2943,6 +3164,11 @@
                   "valeur": "inconnu"
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+              },
+              "verification_donnees": {
+                "source": "https://volkswagen-newsroom.com/en/press-releases/the-id3-product-line-is-becoming-more-diverse-start-of-pre-sales-for-gtx-pro-and-pure-models-18417",
+                "date": "21/12/2026",
+                "champs_verifies": "GTX : 210 kW, WLTP jusqu'à 604 km, DC 185 kW, 10-80 % en 26 min (communiqué Volkswagen du 30/05/2024)"
               }
             },
             {
@@ -3149,10 +3375,10 @@
               "donnees_techniques": {
                 "batterie_utile_kwh": 79.0,
                 "autonomie_wltp_km": 630,
-                "temps_charge_10_80_min": 29,
-                "puissance_dc_max_kw": 183,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 185,
                 "conso_wltp_theorique_kwh_100km": 12.54,
-                "puissance_charge_moyenne_10_80_kw": 114.4,
+                "puissance_charge_moyenne_10_80_kw": 127.6,
                 "puissance_moteur_kw": 170
               },
               "simulation_humaine_1000km": {
@@ -3182,7 +3408,7 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
                   "valeur": "inconnu"
@@ -3200,6 +3426,11 @@
                   "valeur": "inconnu"
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+              },
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/3522/Volkswagen-ID3-Neo-79-kWh",
+                "date": "21/12/2026",
+                "champs_verifies": "79 kWh utiles, 170 kW, recharge annoncée par Volkswagen : 185 kW, 10-80 % en 26 min. WLTP 630 km non revérifié (EV Database n'en donne pas)"
               }
             }
           ]
@@ -3289,10 +3520,10 @@
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
                 "autonomie_wltp_km": 533,
-                "temps_charge_10_80_min": 27,
-                "puissance_dc_max_kw": 143,
+                "temps_charge_10_80_min": 32,
+                "puissance_dc_max_kw": 135,
                 "conso_wltp_theorique_kwh_100km": 14.45,
-                "puissance_charge_moyenne_10_80_kw": 119.8,
+                "puissance_charge_moyenne_10_80_kw": 101.1,
                 "puissance_moteur_kw": 128
               },
               "mots_cles": [
@@ -3348,7 +3579,7 @@
               "verification_donnees": {
                 "source": "https://ev-database.org/car/1627/Volkswagen-ID4-Pro",
                 "date": "21/12/2026",
-                "champs_verifies": "batterie utile 77 kWh, 128 kW, WLTP 533 km, DC 143 kW, 10-80 % en 27 min"
+                "champs_verifies": "batterie utile 77 kWh, 128 kW, WLTP 533 km, DC 143 kW, 10-80 % en 27 min. Recharge : valeurs mesurées (Fastned, via EV Database) non retenues ; valeur constructeur conservée (règle : le constructeur prime sur la base)."
               }
             },
             {
@@ -3765,10 +3996,10 @@
               "generation": "Gén 1 (2022-2025)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 520,
+                "autonomie_wltp_km": 517,
                 "temps_charge_10_80_min": 30,
                 "puissance_dc_max_kw": 135,
-                "conso_wltp_theorique_kwh_100km": 14.81,
+                "conso_wltp_theorique_kwh_100km": 14.89,
                 "puissance_charge_moyenne_10_80_kw": 107.8,
                 "puissance_moteur_kw": 150
               },
@@ -3785,7 +4016,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 347.0
+                "autonomie_autoroute_km": 345.0
               },
               "plateforme": {
                 "type": "native",
@@ -3802,10 +4033,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "absent",
+                  "confiance": "haute"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -3819,9 +4051,14 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (21/12/2026, ev-database.org/car/1913 et /1556) : pompe à chaleur en option ; préconditionnement de la batterie impossible. Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1557/Volkswagen-ID5-Pro-Performance",
+                "date": "21/12/2026",
+                "champs_verifies": "batterie utile 77 kWh, 150 kW, WLTP 517 km, DC 143 kW, 10-80 % en 27 min. Recharge : valeurs mesurées (Fastned, via EV Database) non retenues ; valeur constructeur conservée (règle : le constructeur prime sur la base)."
+              }
             },
             {
               "variante_id": "vw_id_5_pro_210",
@@ -3829,10 +4066,10 @@
               "generation": "Gén 1 (2024-2026)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 553,
+                "autonomie_wltp_km": 558,
                 "temps_charge_10_80_min": 28,
                 "puissance_dc_max_kw": 175,
-                "conso_wltp_theorique_kwh_100km": 13.92,
+                "conso_wltp_theorique_kwh_100km": 13.8,
                 "puissance_charge_moyenne_10_80_kw": 115.5,
                 "puissance_moteur_kw": 210
               },
@@ -3849,7 +4086,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 369.0
+                "autonomie_autoroute_km": 372.0
               },
               "plateforme": {
                 "type": "native",
@@ -3866,10 +4103,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -3883,9 +4121,14 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (21/12/2026, ev-database.org/car/2031 et /3254) : pompe à chaleur en option ; préconditionnement possible, automatique par la navigation (présenté comme équipement du modèle). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/2031/Volkswagen-ID5-Pro",
+                "date": "21/12/2026",
+                "champs_verifies": "batterie utile 77 kWh, 210 kW, WLTP 558 km (566 km en MY26, 571 km en MY27), DC 175 kW, 10-80 % en 28 min"
+              }
             },
             {
               "variante_id": "vw_id_5_gtx_77",
@@ -4013,7 +4256,7 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier. EV Database : 79 kWh utiles pour le millésime 2026, 77 kWh et WLTP 541 km pour le 2027 : valeurs non revérifiées."
             }
           ]
         }
@@ -7156,10 +7399,10 @@
               "donnees_techniques": {
                 "batterie_utile_kwh": 52.0,
                 "autonomie_wltp_km": 341,
-                "temps_charge_10_80_min": 33,
-                "puissance_dc_max_kw": 118,
+                "temps_charge_10_80_min": 38,
+                "puissance_dc_max_kw": 100,
                 "conso_wltp_theorique_kwh_100km": 15.25,
-                "puissance_charge_moyenne_10_80_kw": 66.2,
+                "puissance_charge_moyenne_10_80_kw": 57.5,
                 "puissance_moteur_kw": 125
               },
               "mots_cles": [
@@ -7167,14 +7410,14 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h08",
-                "temps_minutes": 668.2,
-                "temps_heures_decimales": 11.14,
+                "temps_formate": "11h25",
+                "temps_minutes": 685.1,
+                "temps_heures_decimales": 11.42,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 63.2,
+                "temps_perdu_min": 80.1,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 4,
-                "pause_supplementaire_min": 63.2,
+                "pause_supplementaire_min": 80.1,
                 "autonomie_autoroute_km": 227.0
               },
               "plateforme": {
@@ -7215,7 +7458,7 @@
               "verification_donnees": {
                 "source": "https://ev-database.org/car/1290/Audi-Q4-Sportback-e-tron-35",
                 "date": "21/12/2026",
-                "champs_verifies": "batterie utile 52 kWh, recharge DC 118 kW, 10-80 % en 33 min"
+                "champs_verifies": "batterie utile 52 kWh, recharge DC 118 kW, 10-80 % en 33 min. Recharge : valeurs mesurées (Fastned, via EV Database) non retenues ; valeur constructeur conservée (règle : le constructeur prime sur la base)."
               }
             },
             {
@@ -7563,10 +7806,10 @@
               "donnees_techniques": {
                 "batterie_utile_kwh": 52.0,
                 "autonomie_wltp_km": 349,
-                "temps_charge_10_80_min": 33,
-                "puissance_dc_max_kw": 118,
+                "temps_charge_10_80_min": 38,
+                "puissance_dc_max_kw": 100,
                 "conso_wltp_theorique_kwh_100km": 14.9,
-                "puissance_charge_moyenne_10_80_kw": 66.2,
+                "puissance_charge_moyenne_10_80_kw": 57.5,
                 "puissance_moteur_kw": 125
               },
               "mots_cles": [
@@ -7574,14 +7817,14 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h04",
-                "temps_minutes": 663.9,
-                "temps_heures_decimales": 11.07,
+                "temps_formate": "11h20",
+                "temps_minutes": 680.1,
+                "temps_heures_decimales": 11.34,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 58.9,
+                "temps_perdu_min": 75.1,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 58.9,
+                "pause_supplementaire_min": 75.1,
                 "autonomie_autoroute_km": 233.0
               },
               "plateforme": {
@@ -7622,7 +7865,7 @@
               "verification_donnees": {
                 "source": "https://ev-database.org/car/1290/Audi-Q4-Sportback-e-tron-35",
                 "date": "21/12/2026",
-                "champs_verifies": "batterie utile 52 kWh, recharge DC 118 kW, 10-80 % en 33 min"
+                "champs_verifies": "batterie utile 52 kWh, recharge DC 118 kW, 10-80 % en 33 min. Recharge : valeurs mesurées (Fastned, via EV Database) non retenues ; valeur constructeur conservée (règle : le constructeur prime sur la base)."
               }
             },
             {
@@ -11398,10 +11641,10 @@
               "donnees_techniques": {
                 "batterie_utile_kwh": 60.5,
                 "autonomie_wltp_km": 420,
-                "temps_charge_10_80_min": 37,
+                "temps_charge_10_80_min": 38,
                 "puissance_dc_max_kw": 89,
                 "conso_wltp_theorique_kwh_100km": 14.4,
-                "puissance_charge_moyenne_10_80_kw": 68.7,
+                "puissance_charge_moyenne_10_80_kw": 66.9,
                 "puissance_moteur_kw": 150
               },
               "mots_cles": [
@@ -11410,14 +11653,14 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h42",
-                "temps_minutes": 642.3,
-                "temps_heures_decimales": 10.7,
+                "temps_formate": "10h45",
+                "temps_minutes": 644.6,
+                "temps_heures_decimales": 10.74,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 37.3,
+                "temps_perdu_min": 39.6,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 37.3,
+                "pause_supplementaire_min": 39.6,
                 "autonomie_autoroute_km": 280.0
               },
               "plateforme": {
@@ -11458,7 +11701,7 @@
               "verification_donnees": {
                 "source": "https://ev-database.org/car/1782/BYD-ATTO-3",
                 "date": "21/12/2026",
-                "champs_verifies": "batterie utile 60.5 kWh, WLTP 420 km, DC 89 kW, 10-80 % en 37 min, PAC de série"
+                "champs_verifies": "batterie utile 60.5 kWh, WLTP 420 km, DC 89 kW, 10-80 % en 37 min, PAC de série. Recharge : valeurs mesurées (Fastned, via EV Database) non retenues ; valeur constructeur conservée (règle : le constructeur prime sur la base)."
               }
             },
             {
