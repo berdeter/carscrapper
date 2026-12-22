@@ -15,12 +15,15 @@ Usage
   python src/enrich_evdb.py --segment A,B,C
   python src/enrich_evdb.py --variants audi_q4_45,mb_eqa_250
   python src/enrich_evdb.py --apply              # écrit les propositions « sûres » dans models.json
+  python src/enrich_evdb.py --top 5              # lot de 5 variantes interrogeant le site (défaut 10, 0 = sans limite)
   python src/enrich_evdb.py --llm                # Ollama : complète/contrôle l'extraction quand les motifs échouent
   python src/enrich_evdb.py --debug-page https://ev-database.org/car/3149/Audi-Q4-Sportback-e-tron-40
   python src/enrich_evdb.py --selftest           # tests hors réseau
 
 Politesse : robots.txt est lu, les pages sont mises en cache (data/evdb_cache), 3 s entre deux requêtes, arrêt au premier
-refus (403/429). Les conditions d'EV Database s'appliquent : usage personnel, pas de redistribution des données.
+refus (403/429), et au plus --top variantes (défaut 10) interrogent le site par lot. Les variantes dont toutes les fiches
+sont déjà en cache ne comptent pas : chaque relance avance donc d'un nouveau lot.
+Les conditions d'EV Database s'appliquent : usage personnel, pas de redistribution des données.
 """
 import argparse
 import copy
@@ -44,6 +47,7 @@ import paths
 BASE = "https://ev-database.org"
 USER_AGENT = "carscrapper-catalogue/1.0 (usage personnel ; verification de fiches techniques)"
 DELAY_S = 3.0
+TOP_DEFAULT = 10   # variantes interrogeant le site par lot
 CACHE_DIR = paths.DATA_DIR / "evdb_cache"
 REPORT_JSON = paths.OUTPUT_DIR / "evdb_propositions.json"
 REPORT_MD = paths.OUTPUT_DIR / "evdb_propositions.md"
@@ -174,6 +178,7 @@ def llm_extract(text: str, model: str = OLLAMA_MODEL) -> Optional[Dict[str, Any]
 class Fetcher:
   def __init__(self, delay: float = DELAY_S, refresh: bool = False):
     self.delay, self.refresh, self.last = delay, refresh, 0.0
+    self.requests = 0   # requêtes réellement envoyées au site (hors cache)
     self.session = requests.Session()
     self.session.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "en"})
     self.robots = urllib.robotparser.RobotFileParser()
@@ -190,8 +195,12 @@ class Fetcher:
       self.robots.parse([])
     self.robots_ok = True
 
+  @staticmethod
+  def cache_path(url: str) -> Path:
+    return CACHE_DIR / (re.sub(r"[^A-Za-z0-9]+", "_", url.replace(BASE, "")).strip("_")[:120] + ".html")
+
   def get(self, url: str) -> str:
-    cache = CACHE_DIR / (re.sub(r"[^A-Za-z0-9]+", "_", url.replace(BASE, "")).strip("_")[:120] + ".html")
+    cache = self.cache_path(url)
     if cache.exists() and not self.refresh:
       return cache.read_text(encoding="utf-8")
     self._check_robots()
@@ -202,6 +211,7 @@ class Fetcher:
       time.sleep(wait)
     r = self.session.get(url, timeout=30)
     self.last = time.time()
+    self.requests += 1
     if r.status_code in (403, 429):
       raise PermissionError(f"HTTP {r.status_code} sur {url} : le site refuse l'accès, arrêt.")
     r.raise_for_status()
@@ -386,6 +396,15 @@ def iter_variants(catalog: Dict[str, Any], segments: List[str], only: Optional[L
         yield brand, model, v
 
 
+def all_cached(fetcher: Fetcher, index: List[Dict[str, str]], decisions: Dict[str, str], brand: Dict[str, Any],
+               model: Dict[str, Any], vid: str, pages: Dict[str, Dict[str, Any]]) -> bool:
+  """Vrai si toutes les fiches à lire pour cette variante sont déjà en mémoire ou en cache (aucune requête au site)."""
+  if fetcher.refresh:
+    return False
+  urls = [decisions[vid]] if vid in decisions else [c["url"] for c in candidates(index, brand, model)[:12]]
+  return all(u in pages or fetcher.cache_path(u).exists() for u in urls)
+
+
 def get_page(fetcher: Fetcher, url: str, use_llm: bool, llm_model: str) -> Dict[str, Any]:
   html = fetcher.get(url)
   page = parse_page(html)
@@ -423,11 +442,17 @@ def run(args: argparse.Namespace) -> int:
   pages: Dict[str, Dict[str, Any]] = {}
   by_id = {v["variante_id"]: (b, m, v) for b, m, v in iter_variants(catalog, ["A", "B", "C"], None, True)}
   report["deja_sourcees"] = sum(1 for b, m, v in by_id.values() if v.get("verification_donnees"))
+  lot = args.top if args.top and args.top > 0 else None
+  en_ligne, restantes = 0, 0
   try:
     for brand, model, variant in todo:
       vid = variant["variante_id"]
       if decisions.get(vid) == "skip":
         continue
+      if lot is not None and en_ligne >= lot and not all_cached(fetcher, index, decisions, brand, model, vid, pages):
+        restantes += 1
+        continue
+      avant = fetcher.requests
       cands = ([{"id": "manuel", "slug": "", "url": decisions[vid]}] if vid in decisions else candidates(index, brand, model))
       scored = []
       for c in cands[:12]:
@@ -447,9 +472,14 @@ def run(args: argparse.Namespace) -> int:
         report["ambigu"][vid] = [{"score": s, "pourquoi": w, **c} for s, c, w in top]
       else:
         report["introuvable"].append(vid)
-      print(f"  {vid:34s} {status}")
+      if fetcher.requests > avant:
+        en_ligne += 1
+      print(f"  {vid:34s} {status}" + ("" if fetcher.requests > avant else "  (cache)"))
   except PermissionError as e:
     print(f"⛔ {e}")
+  if restantes:
+    print(f"⏸️ Lot de {lot} variante(s) atteint : {restantes} variante(s) restent à interroger. "
+          "Relancez plus tard (les pages déjà lues restent en cache).")
   paths.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
   REPORT_JSON.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
   REPORT_MD.write_text(render_md(report), encoding="utf-8")
@@ -567,7 +597,9 @@ def main(argv: Optional[List[str]] = None) -> int:
   ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
   ap.add_argument("--segment", default="C", help="segments à traiter (défaut C ; ex. A,B,C)")
   ap.add_argument("--variants", help="liste de variante_id séparés par des virgules")
-  ap.add_argument("--limit", type=int, help="nombre maximal de variantes")
+  ap.add_argument("--limit", type=int, help="nombre maximal de variantes (cache compris)")
+  ap.add_argument("--top", type=int, default=TOP_DEFAULT,
+                  help=f"variantes interrogeant le site par lot (défaut {TOP_DEFAULT}, 0 = sans limite) ; celles en cache ne comptent pas")
   ap.add_argument("--apply", action="store_true", help="écrire les propositions sûres dans models.json")
   ap.add_argument("--force", action="store_true", help="retraiter aussi les variantes déjà sourcées")
   ap.add_argument("--refresh", action="store_true", help="ignorer le cache des pages")
