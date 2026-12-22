@@ -450,10 +450,10 @@
               "generation": "Gén 1 (2021-2024)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 58.0,
-                "autonomie_wltp_km": 400,
+                "autonomie_wltp_km": 413,
                 "temps_charge_10_80_min": 35,
                 "puissance_dc_max_kw": 120,
-                "conso_wltp_theorique_kwh_100km": 14.5,
+                "conso_wltp_theorique_kwh_100km": 14.04,
                 "puissance_charge_moyenne_10_80_kw": 69.6,
                 "puissance_moteur_kw": 132
               },
@@ -462,15 +462,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h46",
-                "temps_minutes": 645.8,
-                "temps_heures_decimales": 10.76,
+                "temps_formate": "10h40",
+                "temps_minutes": 640.4,
+                "temps_heures_decimales": 10.67,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 40.8,
+                "temps_perdu_min": 35.4,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 40.8,
-                "autonomie_autoroute_km": 267.0
+                "pause_supplementaire_min": 35.4,
+                "autonomie_autoroute_km": 275.0
               },
               "plateforme": {
                 "type": "native",
@@ -487,10 +487,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -504,9 +505,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (22/12/2026, https://ev-database.org/car/1279/Skoda-Enyaq-iV-60). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1279/Skoda-Enyaq-iV-60",
+                "date": "22/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km"
+              }
             },
             {
               "variante_id": "skoda_enyaq_60_63",
@@ -654,10 +661,10 @@
               "generation": "Gén 1 (2021-2024)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 500,
+                "autonomie_wltp_km": 548,
                 "temps_charge_10_80_min": 32,
                 "puissance_dc_max_kw": 135,
-                "conso_wltp_theorique_kwh_100km": 15.4,
+                "conso_wltp_theorique_kwh_100km": 14.05,
                 "puissance_charge_moyenne_10_80_kw": 101.1,
                 "puissance_moteur_kw": 150
               },
@@ -666,15 +673,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h07",
-                "temps_minutes": 607.3,
-                "temps_heures_decimales": 10.12,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 2.3,
+                "temps_perdu_min": 0.0,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 2.3,
-                "autonomie_autoroute_km": 333.0
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 365.0
               },
               "plateforme": {
                 "type": "native",
@@ -691,10 +698,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -708,9 +716,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (22/12/2026, https://ev-database.org/car/1280/Skoda-Enyaq-iV-80). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1280/Skoda-Enyaq-iV-80",
+                "date": "22/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 143 kW, ignorée)"
+              }
             },
             {
               "variante_id": "skoda_enyaq_85",
@@ -864,10 +878,10 @@
               "generation": "Gén 1 (2022-2023)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 460,
+                "autonomie_wltp_km": 517,
                 "temps_charge_10_80_min": 36,
                 "puissance_dc_max_kw": 135,
-                "conso_wltp_theorique_kwh_100km": 16.74,
+                "conso_wltp_theorique_kwh_100km": 14.89,
                 "puissance_charge_moyenne_10_80_kw": 89.8,
                 "puissance_moteur_kw": [
                   220,
@@ -879,15 +893,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h26",
-                "temps_minutes": 625.7,
-                "temps_heures_decimales": 10.43,
+                "temps_formate": "10h09",
+                "temps_minutes": 609.0,
+                "temps_heures_decimales": 10.15,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 20.7,
+                "temps_perdu_min": 4.0,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 20.7,
-                "autonomie_autoroute_km": 307.0
+                "pause_supplementaire_min": 4.0,
+                "autonomie_autoroute_km": 345.0
               },
               "plateforme": {
                 "type": "native",
@@ -903,11 +917,12 @@
                   "confiance": "haute"
                 },
                 "pompe_a_chaleur": {
-                  "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "valeur": "serie",
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -921,9 +936,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (22/12/2026, https://ev-database.org/car/1282/Skoda-Enyaq-iV-RS). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1282/Skoda-Enyaq-iV-RS",
+                "date": "22/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 175 kW, ignorée)"
+              }
             },
             {
               "variante_id": "skoda_enyaq_rs_79",
