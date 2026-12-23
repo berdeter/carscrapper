@@ -694,7 +694,7 @@ def _sheet_roadtrip(wb, est, public: bool = False) -> None:
       ["Réserve à l'arrivée en borne", pct(g('soc_min_borne', 0.10)), "On ne descend pas plus bas avant de recharger."],
       ["Recharge jusqu'à", "80 %" if g('arret_auto_80_pct', True) else "100 %", "Au-delà, la recharge rapide devient trop lente."],
       ["Branchement / paiement", f"{fr(g('delai_branchement_min', 3), 0)} min par arrêt", "Temps mort ajouté à chaque recharge."],
-      ["Consommation autoroute", "WLTP × ratio mesuré à 130 km/h du modèle (à défaut : 1,54 en A, 1,57 en B, 1,47 en C) × 0,89 (passage de 130 à 120 km/h)",
+      ["Consommation autoroute", "WLTP × ratio mesuré à 130 km/h du modèle (à défaut : 1,54 en A, 1,57 en B, 1,47 en C) × 0,91 (passage de 130 à 120 km/h)",
        "Sauf mesure réelle disponible pour la variante."],
       ["Vitesse de recharge", "Moyenne déduite du temps de charge 10 → 80 % annoncé", "Puissance supposée constante sur la plage."],
       ["Capacité de batterie", "Capacité utile (× SoH s'il est connu)", "Le catalogue est simulé avec une batterie neuve."],

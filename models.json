@@ -82,15 +82,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "14h18",
-                "temps_minutes": 857.7,
-                "temps_heures_decimales": 14.3,
+                "temps_formate": "14h27",
+                "temps_minutes": 866.5,
+                "temps_heures_decimales": 14.44,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 252.7,
+                "temps_perdu_min": 261.5,
                 "nb_arrets": 8,
                 "nb_etapes_raccourcies": 8,
-                "pause_supplementaire_min": 207.7,
-                "autonomie_autoroute_km": 148.0
+                "pause_supplementaire_min": 216.5,
+                "autonomie_autoroute_km": 145.0
               },
               "plateforme": {
                 "type": "convertie",
@@ -180,15 +180,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "13h23",
-                "temps_minutes": 803.0,
-                "temps_heures_decimales": 13.38,
+                "temps_formate": "13h30",
+                "temps_minutes": 809.6,
+                "temps_heures_decimales": 13.49,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 198.0,
+                "temps_perdu_min": 204.6,
                 "nb_arrets": 7,
                 "nb_etapes_raccourcies": 7,
-                "pause_supplementaire_min": 168.0,
-                "autonomie_autoroute_km": 171.0
+                "pause_supplementaire_min": 174.6,
+                "autonomie_autoroute_km": 167.0
               },
               "plateforme": {
                 "type": "convertie",
@@ -257,15 +257,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h55",
-                "temps_minutes": 714.9,
-                "temps_heures_decimales": 11.92,
+                "temps_formate": "12h15",
+                "temps_minutes": 735.0,
+                "temps_heures_decimales": 12.25,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 109.9,
-                "nb_arrets": 6,
-                "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 94.9,
-                "autonomie_autoroute_km": 180.0
+                "temps_perdu_min": 130.0,
+                "nb_arrets": 7,
+                "nb_etapes_raccourcies": 7,
+                "pause_supplementaire_min": 100.0,
+                "autonomie_autoroute_km": 176.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -322,15 +322,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h01",
-                "temps_minutes": 661.1,
-                "temps_heures_decimales": 11.02,
+                "temps_formate": "11h02",
+                "temps_minutes": 661.7,
+                "temps_heures_decimales": 11.03,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 56.1,
+                "temps_perdu_min": 56.7,
                 "nb_arrets": 6,
                 "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 41.1,
-                "autonomie_autoroute_km": 200.0
+                "pause_supplementaire_min": 41.7,
+                "autonomie_autoroute_km": 195.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -387,15 +387,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h12",
-                "temps_minutes": 611.9,
-                "temps_heures_decimales": 10.2,
+                "temps_formate": "10h14",
+                "temps_minutes": 614.1,
+                "temps_heures_decimales": 10.23,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 6.9,
+                "temps_perdu_min": 9.1,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 6.9,
-                "autonomie_autoroute_km": 284.0
+                "pause_supplementaire_min": 9.1,
+                "autonomie_autoroute_km": 278.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -462,15 +462,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h35",
-                "temps_minutes": 635.3,
-                "temps_heures_decimales": 10.59,
+                "temps_formate": "10h39",
+                "temps_minutes": 638.9,
+                "temps_heures_decimales": 10.65,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 30.3,
+                "temps_perdu_min": 33.9,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 30.3,
-                "autonomie_autoroute_km": 284.0
+                "pause_supplementaire_min": 33.9,
+                "autonomie_autoroute_km": 278.0
               },
               "plateforme": {
                 "type": "native",
@@ -533,15 +533,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h07",
-                "temps_minutes": 606.9,
-                "temps_heures_decimales": 10.11,
+                "temps_formate": "10h09",
+                "temps_minutes": 608.6,
+                "temps_heures_decimales": 10.14,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 1.9,
+                "temps_perdu_min": 3.6,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 1.9,
-                "autonomie_autoroute_km": 301.0
+                "pause_supplementaire_min": 3.6,
+                "autonomie_autoroute_km": 294.0
               },
               "plateforme": {
                 "type": "native",
@@ -603,15 +603,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h05",
-                "temps_minutes": 605.0,
-                "temps_heures_decimales": 10.08,
+                "temps_formate": "10h06",
+                "temps_minutes": 606.3,
+                "temps_heures_decimales": 10.1,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 0.0,
+                "temps_perdu_min": 1.3,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 318.0
+                "pause_supplementaire_min": 1.3,
+                "autonomie_autoroute_km": 311.0
               },
               "plateforme": {
                 "type": "native",
@@ -681,7 +681,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 377.0
+                "autonomie_autoroute_km": 369.0
               },
               "plateforme": {
                 "type": "native",
@@ -755,7 +755,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 400.0
+                "autonomie_autoroute_km": 392.0
               },
               "plateforme": {
                 "type": "native",
@@ -828,7 +828,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 408.0
+                "autonomie_autoroute_km": 399.0
               },
               "plateforme": {
                 "type": "native",
@@ -893,15 +893,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h05",
-                "temps_minutes": 605.0,
-                "temps_heures_decimales": 10.08,
+                "temps_formate": "10h08",
+                "temps_minutes": 607.7,
+                "temps_heures_decimales": 10.13,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 0.0,
+                "temps_perdu_min": 2.7,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 356.0
+                "pause_supplementaire_min": 2.7,
+                "autonomie_autoroute_km": 348.0
               },
               "plateforme": {
                 "type": "native",
@@ -972,7 +972,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 373.0
+                "autonomie_autoroute_km": 365.0
               },
               "plateforme": {
                 "type": "native",
@@ -1040,15 +1040,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h12",
-                "temps_minutes": 612.3,
-                "temps_heures_decimales": 10.2,
+                "temps_formate": "10h15",
+                "temps_minutes": 614.6,
+                "temps_heures_decimales": 10.24,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 7.3,
+                "temps_perdu_min": 9.6,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 7.3,
-                "autonomie_autoroute_km": 293.0
+                "pause_supplementaire_min": 9.6,
+                "autonomie_autoroute_km": 287.0
               },
               "plateforme": {
                 "type": "native",
@@ -1112,7 +1112,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 358.0
+                "autonomie_autoroute_km": 350.0
               },
               "plateforme": {
                 "type": "native",
@@ -1179,7 +1179,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 407.0
+                "autonomie_autoroute_km": 398.0
               },
               "plateforme": {
                 "type": "native",
@@ -1244,15 +1244,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h10",
-                "temps_minutes": 610.1,
-                "temps_heures_decimales": 10.17,
+                "temps_formate": "10h13",
+                "temps_minutes": 613.1,
+                "temps_heures_decimales": 10.22,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 5.1,
+                "temps_perdu_min": 8.1,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 5.1,
-                "autonomie_autoroute_km": 342.0
+                "pause_supplementaire_min": 8.1,
+                "autonomie_autoroute_km": 334.0
               },
               "plateforme": {
                 "type": "native",
@@ -1316,7 +1316,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 377.0
+                "autonomie_autoroute_km": 369.0
               },
               "plateforme": {
                 "type": "native",
@@ -1383,15 +1383,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h24",
-                "temps_minutes": 624.5,
-                "temps_heures_decimales": 10.41,
+                "temps_formate": "10h27",
+                "temps_minutes": 627.3,
+                "temps_heures_decimales": 10.45,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 19.5,
+                "temps_perdu_min": 22.3,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 19.5,
-                "autonomie_autoroute_km": 258.0
+                "pause_supplementaire_min": 22.3,
+                "autonomie_autoroute_km": 252.0
               },
               "plateforme": {
                 "type": "native",
@@ -1453,15 +1453,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h10",
-                "temps_minutes": 609.8,
-                "temps_heures_decimales": 10.16,
+                "temps_formate": "10h12",
+                "temps_minutes": 611.9,
+                "temps_heures_decimales": 10.2,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 4.8,
+                "temps_perdu_min": 6.9,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 4.8,
-                "autonomie_autoroute_km": 290.0
+                "pause_supplementaire_min": 6.9,
+                "autonomie_autoroute_km": 284.0
               },
               "plateforme": {
                 "type": "native",
@@ -1523,15 +1523,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h06",
-                "temps_minutes": 606.2,
-                "temps_heures_decimales": 10.1,
+                "temps_formate": "10h08",
+                "temps_minutes": 608.3,
+                "temps_heures_decimales": 10.14,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 1.2,
+                "temps_perdu_min": 3.3,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 1.2,
-                "autonomie_autoroute_km": 312.0
+                "pause_supplementaire_min": 3.3,
+                "autonomie_autoroute_km": 305.0
               },
               "plateforme": {
                 "type": "native",
@@ -1604,7 +1604,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 397.0
+                "autonomie_autoroute_km": 388.0
               },
               "plateforme": {
                 "type": "native",
@@ -1677,7 +1677,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 397.0
+                "autonomie_autoroute_km": 388.0
               },
               "plateforme": {
                 "type": "native",
@@ -1747,7 +1747,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 389.0
+                "autonomie_autoroute_km": 381.0
               },
               "plateforme": {
                 "type": "native",
@@ -1833,15 +1833,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "18h02",
-                "temps_minutes": 1082.0,
-                "temps_heures_decimales": 18.03,
+                "temps_formate": "18h05",
+                "temps_minutes": 1085.0,
+                "temps_heures_decimales": 18.08,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 477.0,
+                "temps_perdu_min": 480.0,
                 "nb_arrets": 10,
                 "nb_etapes_raccourcies": 10,
-                "pause_supplementaire_min": 402.0,
-                "autonomie_autoroute_km": 125.0
+                "pause_supplementaire_min": 405.0,
+                "autonomie_autoroute_km": 122.0
               },
               "plateforme": {
                 "type": "convertie",
@@ -1898,15 +1898,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "12h23",
-                "temps_minutes": 742.5,
-                "temps_heures_decimales": 12.38,
+                "temps_formate": "12h38",
+                "temps_minutes": 758.0,
+                "temps_heures_decimales": 12.63,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 137.5,
-                "nb_arrets": 7,
-                "nb_etapes_raccourcies": 7,
-                "pause_supplementaire_min": 107.5,
-                "autonomie_autoroute_km": 155.0
+                "temps_perdu_min": 153.0,
+                "nb_arrets": 8,
+                "nb_etapes_raccourcies": 8,
+                "pause_supplementaire_min": 108.0,
+                "autonomie_autoroute_km": 152.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -1988,15 +1988,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "13h20",
-                "temps_minutes": 800.0,
-                "temps_heures_decimales": 13.33,
+                "temps_formate": "13h28",
+                "temps_minutes": 808.3,
+                "temps_heures_decimales": 13.47,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 195.0,
+                "temps_perdu_min": 203.3,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 4,
-                "pause_supplementaire_min": 195.0,
-                "autonomie_autoroute_km": 227.0
+                "pause_supplementaire_min": 203.3,
+                "autonomie_autoroute_km": 222.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -2060,15 +2060,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h37",
-                "temps_minutes": 697.1,
-                "temps_heures_decimales": 11.62,
+                "temps_formate": "11h43",
+                "temps_minutes": 702.8,
+                "temps_heures_decimales": 11.71,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 92.1,
+                "temps_perdu_min": 97.8,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 92.1,
-                "autonomie_autoroute_km": 283.0
+                "pause_supplementaire_min": 97.8,
+                "autonomie_autoroute_km": 277.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -2148,15 +2148,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h31",
-                "temps_minutes": 690.7,
-                "temps_heures_decimales": 11.51,
+                "temps_formate": "11h35",
+                "temps_minutes": 695.2,
+                "temps_heures_decimales": 11.59,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 85.7,
+                "temps_perdu_min": 90.2,
                 "nb_arrets": 6,
                 "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 70.7,
-                "autonomie_autoroute_km": 194.0
+                "pause_supplementaire_min": 75.2,
+                "autonomie_autoroute_km": 189.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -2220,15 +2220,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h40",
-                "temps_minutes": 640.0,
-                "temps_heures_decimales": 10.67,
+                "temps_formate": "10h43",
+                "temps_minutes": 643.4,
+                "temps_heures_decimales": 10.72,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 35.0,
+                "temps_perdu_min": 38.4,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 35.0,
-                "autonomie_autoroute_km": 254.0
+                "pause_supplementaire_min": 38.4,
+                "autonomie_autoroute_km": 249.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -2307,15 +2307,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h28",
-                "temps_minutes": 688.4,
-                "temps_heures_decimales": 11.47,
+                "temps_formate": "11h30",
+                "temps_minutes": 690.3,
+                "temps_heures_decimales": 11.5,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 83.4,
+                "temps_perdu_min": 85.3,
                 "nb_arrets": 6,
                 "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 68.4,
-                "autonomie_autoroute_km": 198.0
+                "pause_supplementaire_min": 70.3,
+                "autonomie_autoroute_km": 194.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -2379,15 +2379,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h35",
-                "temps_minutes": 634.8,
-                "temps_heures_decimales": 10.58,
+                "temps_formate": "10h38",
+                "temps_minutes": 638.1,
+                "temps_heures_decimales": 10.63,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 29.8,
+                "temps_perdu_min": 33.1,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 29.8,
-                "autonomie_autoroute_km": 264.0
+                "pause_supplementaire_min": 33.1,
+                "autonomie_autoroute_km": 258.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -2471,15 +2471,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "12h44",
-                "temps_minutes": 764.0,
-                "temps_heures_decimales": 12.73,
+                "temps_formate": "12h51",
+                "temps_minutes": 770.8,
+                "temps_heures_decimales": 12.85,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 159.0,
+                "temps_perdu_min": 165.8,
                 "nb_arrets": 6,
                 "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 144.0,
-                "autonomie_autoroute_km": 190.0
+                "pause_supplementaire_min": 150.8,
+                "autonomie_autoroute_km": 186.0
               },
               "plateforme": {
                 "type": "convertie",
@@ -2552,15 +2552,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h02",
-                "temps_minutes": 662.0,
-                "temps_heures_decimales": 11.03,
+                "temps_formate": "11h04",
+                "temps_minutes": 663.9,
+                "temps_heures_decimales": 11.06,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 57.0,
+                "temps_perdu_min": 58.9,
                 "nb_arrets": 6,
                 "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 42.0,
-                "autonomie_autoroute_km": 193.0
+                "pause_supplementaire_min": 43.9,
+                "autonomie_autoroute_km": 189.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -2618,15 +2618,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h05",
-                "temps_minutes": 605.0,
-                "temps_heures_decimales": 10.08,
+                "temps_formate": "10h06",
+                "temps_minutes": 606.3,
+                "temps_heures_decimales": 10.11,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 0.0,
+                "temps_perdu_min": 1.3,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 290.0
+                "pause_supplementaire_min": 1.3,
+                "autonomie_autoroute_km": 283.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -2698,15 +2698,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h59",
-                "temps_minutes": 659.4,
-                "temps_heures_decimales": 10.99,
+                "temps_formate": "11h03",
+                "temps_minutes": 663.3,
+                "temps_heures_decimales": 11.06,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 54.4,
+                "temps_perdu_min": 58.3,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 4,
-                "pause_supplementaire_min": 54.4,
-                "autonomie_autoroute_km": 230.0
+                "pause_supplementaire_min": 58.3,
+                "autonomie_autoroute_km": 225.0
               },
               "plateforme": {
                 "type": "native",
@@ -2759,15 +2759,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h37",
-                "temps_minutes": 637.2,
-                "temps_heures_decimales": 10.62,
+                "temps_formate": "10h41",
+                "temps_minutes": 640.8,
+                "temps_heures_decimales": 10.68,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 32.2,
+                "temps_perdu_min": 35.8,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 32.2,
-                "autonomie_autoroute_km": 281.0
+                "pause_supplementaire_min": 35.8,
+                "autonomie_autoroute_km": 275.0
               },
               "plateforme": {
                 "type": "native",
@@ -2820,15 +2820,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h37",
-                "temps_minutes": 637.2,
-                "temps_heures_decimales": 10.62,
+                "temps_formate": "10h41",
+                "temps_minutes": 640.8,
+                "temps_heures_decimales": 10.68,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 32.2,
+                "temps_perdu_min": 35.8,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 32.2,
-                "autonomie_autoroute_km": 281.0
+                "pause_supplementaire_min": 35.8,
+                "autonomie_autoroute_km": 275.0
               },
               "plateforme": {
                 "type": "native",
@@ -2892,7 +2892,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 362.0
+                "autonomie_autoroute_km": 354.0
               },
               "plateforme": {
                 "type": "native",
@@ -2950,15 +2950,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h25",
-                "temps_minutes": 625.2,
-                "temps_heures_decimales": 10.42,
+                "temps_formate": "10h28",
+                "temps_minutes": 628.0,
+                "temps_heures_decimales": 10.47,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 20.2,
+                "temps_perdu_min": 23.0,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 20.2,
-                "autonomie_autoroute_km": 256.0
+                "pause_supplementaire_min": 23.0,
+                "autonomie_autoroute_km": 251.0
               },
               "plateforme": {
                 "type": "native",
@@ -3019,15 +3019,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h11",
-                "temps_minutes": 610.9,
-                "temps_heures_decimales": 10.18,
+                "temps_formate": "10h13",
+                "temps_minutes": 613.1,
+                "temps_heures_decimales": 10.22,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 5.9,
+                "temps_perdu_min": 8.1,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 5.9,
-                "autonomie_autoroute_km": 287.0
+                "pause_supplementaire_min": 8.1,
+                "autonomie_autoroute_km": 281.0
               },
               "plateforme": {
                 "type": "native",
@@ -3096,7 +3096,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 375.0
+                "autonomie_autoroute_km": 367.0
               },
               "plateforme": {
                 "type": "native",
@@ -3166,7 +3166,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 399.0
+                "autonomie_autoroute_km": 390.0
               },
               "plateforme": {
                 "type": "native",
@@ -3235,7 +3235,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 387.0
+                "autonomie_autoroute_km": 379.0
               },
               "plateforme": {
                 "type": "native",
@@ -3302,15 +3302,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h15",
-                "temps_minutes": 614.9,
-                "temps_heures_decimales": 10.25,
+                "temps_formate": "10h17",
+                "temps_minutes": 617.2,
+                "temps_heures_decimales": 10.29,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 9.9,
+                "temps_perdu_min": 12.2,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 9.9,
-                "autonomie_autoroute_km": 276.0
+                "pause_supplementaire_min": 12.2,
+                "autonomie_autoroute_km": 270.0
               },
               "plateforme": {
                 "type": "native",
@@ -3371,7 +3371,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 327.0
+                "autonomie_autoroute_km": 319.0
               },
               "plateforme": {
                 "type": "native",
@@ -3432,7 +3432,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 416.0
+                "autonomie_autoroute_km": 407.0
               },
               "plateforme": {
                 "type": "native",
@@ -3510,15 +3510,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h33",
-                "temps_minutes": 633.0,
-                "temps_heures_decimales": 10.55,
+                "temps_formate": "10h36",
+                "temps_minutes": 636.2,
+                "temps_heures_decimales": 10.6,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 28.0,
+                "temps_perdu_min": 31.2,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 28.0,
-                "autonomie_autoroute_km": 262.0
+                "pause_supplementaire_min": 31.2,
+                "autonomie_autoroute_km": 256.0
               },
               "plateforme": {
                 "type": "native",
@@ -3582,7 +3582,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 385.0
+                "autonomie_autoroute_km": 376.0
               },
               "plateforme": {
                 "type": "native",
@@ -3652,7 +3652,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 377.0
+                "autonomie_autoroute_km": 369.0
               },
               "plateforme": {
                 "type": "native",
@@ -3717,7 +3717,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 415.0
+                "autonomie_autoroute_km": 406.0
               },
               "plateforme": {
                 "type": "native",
@@ -3787,7 +3787,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 415.0
+                "autonomie_autoroute_km": 406.0
               },
               "plateforme": {
                 "type": "native",
@@ -3857,7 +3857,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 370.0
+                "autonomie_autoroute_km": 362.0
               },
               "plateforme": {
                 "type": "native",
@@ -3922,7 +3922,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 382.0
+                "autonomie_autoroute_km": 374.0
               },
               "plateforme": {
                 "type": "native",
@@ -4000,7 +4000,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 358.0
+                "autonomie_autoroute_km": 350.0
               },
               "plateforme": {
                 "type": "native",
@@ -4064,7 +4064,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 356.0
+                "autonomie_autoroute_km": 348.0
               },
               "plateforme": {
                 "type": "native",
@@ -4134,7 +4134,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 384.0
+                "autonomie_autoroute_km": 375.0
               },
               "plateforme": {
                 "type": "native",
@@ -4196,15 +4196,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h06",
-                "temps_minutes": 605.9,
-                "temps_heures_decimales": 10.1,
+                "temps_formate": "10h09",
+                "temps_minutes": 608.6,
+                "temps_heures_decimales": 10.14,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 0.9,
+                "temps_perdu_min": 3.6,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 0.9,
-                "autonomie_autoroute_km": 337.0
+                "pause_supplementaire_min": 3.6,
+                "autonomie_autoroute_km": 330.0
               },
               "plateforme": {
                 "type": "native",
@@ -4268,7 +4268,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 362.0
+                "autonomie_autoroute_km": 354.0
               },
               "plateforme": {
                 "type": "native",
@@ -4345,15 +4345,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h08",
-                "temps_minutes": 667.9,
-                "temps_heures_decimales": 11.13,
+                "temps_formate": "11h09",
+                "temps_minutes": 668.5,
+                "temps_heures_decimales": 11.14,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 62.9,
+                "temps_perdu_min": 63.5,
                 "nb_arrets": 6,
                 "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 47.9,
-                "autonomie_autoroute_km": 206.0
+                "pause_supplementaire_min": 48.5,
+                "autonomie_autoroute_km": 202.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -4407,15 +4407,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h22",
-                "temps_minutes": 622.3,
-                "temps_heures_decimales": 10.37,
+                "temps_formate": "10h25",
+                "temps_minutes": 625.2,
+                "temps_heures_decimales": 10.42,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 17.3,
+                "temps_perdu_min": 20.2,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 17.3,
-                "autonomie_autoroute_km": 283.0
+                "pause_supplementaire_min": 20.2,
+                "autonomie_autoroute_km": 277.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -4484,15 +4484,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "13h17",
-                "temps_minutes": 797.4,
-                "temps_heures_decimales": 13.29,
+                "temps_formate": "13h35",
+                "temps_minutes": 815.0,
+                "temps_heures_decimales": 13.58,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 192.4,
-                "nb_arrets": 6,
-                "nb_etapes_raccourcies": 6,
-                "pause_supplementaire_min": 177.4,
-                "autonomie_autoroute_km": 178.0
+                "temps_perdu_min": 210.0,
+                "nb_arrets": 7,
+                "nb_etapes_raccourcies": 7,
+                "pause_supplementaire_min": 180.0,
+                "autonomie_autoroute_km": 174.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -4548,15 +4548,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h53",
-                "temps_minutes": 652.8,
-                "temps_heures_decimales": 10.88,
+                "temps_formate": "10h57",
+                "temps_minutes": 657.1,
+                "temps_heures_decimales": 10.95,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 47.8,
+                "temps_perdu_min": 52.1,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 47.8,
-                "autonomie_autoroute_km": 291.0
+                "pause_supplementaire_min": 52.1,
+                "autonomie_autoroute_km": 285.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -4625,15 +4625,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "13h12",
-                "temps_minutes": 792.1,
-                "temps_heures_decimales": 13.2,
+                "temps_formate": "13h18",
+                "temps_minutes": 798.3,
+                "temps_heures_decimales": 13.3,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 187.1,
+                "temps_perdu_min": 193.3,
                 "nb_arrets": 6,
                 "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 172.1,
-                "autonomie_autoroute_km": 203.0
+                "pause_supplementaire_min": 178.3,
+                "autonomie_autoroute_km": 199.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -4690,15 +4690,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h30",
-                "temps_minutes": 630.1,
-                "temps_heures_decimales": 10.5,
+                "temps_formate": "10h34",
+                "temps_minutes": 633.8,
+                "temps_heures_decimales": 10.56,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 25.1,
+                "temps_perdu_min": 28.8,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 25.1,
-                "autonomie_autoroute_km": 319.0
+                "pause_supplementaire_min": 28.8,
+                "autonomie_autoroute_km": 312.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -4755,15 +4755,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h30",
-                "temps_minutes": 629.7,
-                "temps_heures_decimales": 10.5,
+                "temps_formate": "10h34",
+                "temps_minutes": 633.5,
+                "temps_heures_decimales": 10.56,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 24.7,
+                "temps_perdu_min": 28.5,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 24.7,
-                "autonomie_autoroute_km": 325.0
+                "pause_supplementaire_min": 28.5,
+                "autonomie_autoroute_km": 318.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -4842,15 +4842,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h00",
-                "temps_minutes": 659.9,
-                "temps_heures_decimales": 11.0,
+                "temps_formate": "11h04",
+                "temps_minutes": 663.8,
+                "temps_heures_decimales": 11.06,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 54.9,
+                "temps_perdu_min": 58.8,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 4,
-                "pause_supplementaire_min": 54.9,
-                "autonomie_autoroute_km": 225.0
+                "pause_supplementaire_min": 58.8,
+                "autonomie_autoroute_km": 220.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -4908,15 +4908,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h40",
-                "temps_minutes": 639.9,
-                "temps_heures_decimales": 10.67,
+                "temps_formate": "10h43",
+                "temps_minutes": 643.3,
+                "temps_heures_decimales": 10.72,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 34.9,
+                "temps_perdu_min": 38.3,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 34.9,
-                "autonomie_autoroute_km": 255.0
+                "pause_supplementaire_min": 38.3,
+                "autonomie_autoroute_km": 249.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -4993,15 +4993,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "12h17",
-                "temps_minutes": 736.6,
-                "temps_heures_decimales": 12.28,
+                "temps_formate": "12h36",
+                "temps_minutes": 756.5,
+                "temps_heures_decimales": 12.61,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 131.6,
-                "nb_arrets": 5,
-                "nb_etapes_raccourcies": 4,
-                "pause_supplementaire_min": 131.6,
-                "autonomie_autoroute_km": 214.0
+                "temps_perdu_min": 151.5,
+                "nb_arrets": 6,
+                "nb_etapes_raccourcies": 5,
+                "pause_supplementaire_min": 136.5,
+                "autonomie_autoroute_km": 210.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -5058,15 +5058,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h32",
-                "temps_minutes": 632.3,
-                "temps_heures_decimales": 10.54,
+                "temps_formate": "10h36",
+                "temps_minutes": 636.3,
+                "temps_heures_decimales": 10.61,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 27.3,
+                "temps_perdu_min": 31.3,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 27.3,
-                "autonomie_autoroute_km": 340.0
+                "pause_supplementaire_min": 31.3,
+                "autonomie_autoroute_km": 332.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -5122,15 +5122,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h20",
-                "temps_minutes": 680.4,
-                "temps_heures_decimales": 11.34,
+                "temps_formate": "11h25",
+                "temps_minutes": 685.3,
+                "temps_heures_decimales": 11.42,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 75.4,
+                "temps_perdu_min": 80.3,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 75.4,
-                "autonomie_autoroute_km": 243.0
+                "pause_supplementaire_min": 80.3,
+                "autonomie_autoroute_km": 237.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -5186,15 +5186,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h22",
-                "temps_minutes": 622.5,
-                "temps_heures_decimales": 10.37,
+                "temps_formate": "10h26",
+                "temps_minutes": 626.0,
+                "temps_heures_decimales": 10.43,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 17.5,
+                "temps_perdu_min": 21.0,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 17.5,
-                "autonomie_autoroute_km": 331.0
+                "pause_supplementaire_min": 21.0,
+                "autonomie_autoroute_km": 324.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -5265,15 +5265,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h44",
-                "temps_minutes": 644.5,
-                "temps_heures_decimales": 10.74,
+                "temps_formate": "10h48",
+                "temps_minutes": 647.7,
+                "temps_heures_decimales": 10.8,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 39.5,
+                "temps_perdu_min": 42.7,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 4,
-                "pause_supplementaire_min": 39.5,
-                "autonomie_autoroute_km": 222.0
+                "pause_supplementaire_min": 42.7,
+                "autonomie_autoroute_km": 217.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -5329,15 +5329,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h09",
-                "temps_minutes": 609.2,
-                "temps_heures_decimales": 10.15,
+                "temps_formate": "10h12",
+                "temps_minutes": 611.9,
+                "temps_heures_decimales": 10.2,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 4.2,
+                "temps_perdu_min": 6.9,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 4.2,
-                "autonomie_autoroute_km": 319.0
+                "pause_supplementaire_min": 6.9,
+                "autonomie_autoroute_km": 312.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -5414,15 +5414,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h44",
-                "temps_minutes": 704.0,
-                "temps_heures_decimales": 11.73,
+                "temps_formate": "11h50",
+                "temps_minutes": 709.5,
+                "temps_heures_decimales": 11.83,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 99.0,
+                "temps_perdu_min": 104.5,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 4,
-                "pause_supplementaire_min": 99.0,
-                "autonomie_autoroute_km": 222.0
+                "pause_supplementaire_min": 104.5,
+                "autonomie_autoroute_km": 217.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -5480,15 +5480,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h04",
-                "temps_minutes": 664.1,
-                "temps_heures_decimales": 11.07,
+                "temps_formate": "11h09",
+                "temps_minutes": 668.7,
+                "temps_heures_decimales": 11.14,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 59.1,
+                "temps_perdu_min": 63.7,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 59.1,
-                "autonomie_autoroute_km": 275.0
+                "pause_supplementaire_min": 63.7,
+                "autonomie_autoroute_km": 269.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -5567,15 +5567,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "13h23",
-                "temps_minutes": 803.3,
-                "temps_heures_decimales": 13.39,
+                "temps_formate": "13h31",
+                "temps_minutes": 811.0,
+                "temps_heures_decimales": 13.52,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 198.3,
+                "temps_perdu_min": 206.0,
                 "nb_arrets": 7,
                 "nb_etapes_raccourcies": 7,
-                "pause_supplementaire_min": 168.3,
-                "autonomie_autoroute_km": 170.0
+                "pause_supplementaire_min": 176.0,
+                "autonomie_autoroute_km": 166.0
               },
               "plateforme": {
                 "type": "convertie",
@@ -5663,15 +5663,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h55",
-                "temps_minutes": 655.3,
-                "temps_heures_decimales": 10.92,
+                "temps_formate": "10h59",
+                "temps_minutes": 659.0,
+                "temps_heures_decimales": 10.98,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 50.3,
+                "temps_perdu_min": 54.0,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 4,
-                "pause_supplementaire_min": 50.3,
-                "autonomie_autoroute_km": 231.0
+                "pause_supplementaire_min": 54.0,
+                "autonomie_autoroute_km": 226.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -5728,15 +5728,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h28",
-                "temps_minutes": 628.4,
-                "temps_heures_decimales": 10.47,
+                "temps_formate": "10h31",
+                "temps_minutes": 631.4,
+                "temps_heures_decimales": 10.52,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 23.4,
+                "temps_perdu_min": 26.4,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 23.4,
-                "autonomie_autoroute_km": 261.0
+                "pause_supplementaire_min": 26.4,
+                "autonomie_autoroute_km": 255.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -5813,15 +5813,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h06",
-                "temps_minutes": 665.6,
-                "temps_heures_decimales": 11.09,
+                "temps_formate": "11h10",
+                "temps_minutes": 669.6,
+                "temps_heures_decimales": 11.16,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 60.6,
+                "temps_perdu_min": 64.6,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 4,
-                "pause_supplementaire_min": 60.6,
-                "autonomie_autoroute_km": 218.0
+                "pause_supplementaire_min": 64.6,
+                "autonomie_autoroute_km": 213.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -5880,15 +5880,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h29",
-                "temps_minutes": 629.1,
-                "temps_heures_decimales": 10.48,
+                "temps_formate": "10h32",
+                "temps_minutes": 632.1,
+                "temps_heures_decimales": 10.53,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 24.1,
+                "temps_perdu_min": 27.1,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 24.1,
-                "autonomie_autoroute_km": 259.0
+                "pause_supplementaire_min": 27.1,
+                "autonomie_autoroute_km": 254.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -5959,15 +5959,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h13",
-                "temps_minutes": 673.1,
-                "temps_heures_decimales": 11.22,
+                "temps_formate": "11h14",
+                "temps_minutes": 673.9,
+                "temps_heures_decimales": 11.23,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 68.1,
+                "temps_perdu_min": 68.9,
                 "nb_arrets": 6,
                 "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 53.1,
-                "autonomie_autoroute_km": 197.0
+                "pause_supplementaire_min": 53.9,
+                "autonomie_autoroute_km": 193.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -6023,15 +6023,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h43",
-                "temps_minutes": 642.6,
-                "temps_heures_decimales": 10.71,
+                "temps_formate": "10h46",
+                "temps_minutes": 646.3,
+                "temps_heures_decimales": 10.77,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 37.6,
+                "temps_perdu_min": 41.3,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 37.6,
-                "autonomie_autoroute_km": 263.0
+                "pause_supplementaire_min": 41.3,
+                "autonomie_autoroute_km": 258.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -6106,15 +6106,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "17h38",
-                "temps_minutes": 1058.4,
-                "temps_heures_decimales": 17.64,
+                "temps_formate": "17h50",
+                "temps_minutes": 1070.4,
+                "temps_heures_decimales": 17.84,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 453.4,
+                "temps_perdu_min": 465.4,
                 "nb_arrets": 17,
                 "nb_etapes_raccourcies": 17,
-                "pause_supplementaire_min": 273.4,
-                "autonomie_autoroute_km": 72.0
+                "pause_supplementaire_min": 285.4,
+                "autonomie_autoroute_km": 71.0
               },
               "plateforme": {
                 "type": "convertie",
@@ -6190,15 +6190,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h11",
-                "temps_minutes": 671.2,
-                "temps_heures_decimales": 11.19,
+                "temps_formate": "11h12",
+                "temps_minutes": 671.9,
+                "temps_heures_decimales": 11.2,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 66.2,
+                "temps_perdu_min": 66.9,
                 "nb_arrets": 6,
                 "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 51.2,
-                "autonomie_autoroute_km": 210.0
+                "pause_supplementaire_min": 51.9,
+                "autonomie_autoroute_km": 205.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -6269,15 +6269,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h13",
-                "temps_minutes": 673.1,
-                "temps_heures_decimales": 11.22,
+                "temps_formate": "11h14",
+                "temps_minutes": 673.9,
+                "temps_heures_decimales": 11.23,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 68.1,
+                "temps_perdu_min": 68.9,
                 "nb_arrets": 6,
                 "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 53.1,
-                "autonomie_autoroute_km": 197.0
+                "pause_supplementaire_min": 53.9,
+                "autonomie_autoroute_km": 193.0
               },
               "mots_cles": [
                 "comfort range"
@@ -6336,15 +6336,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h46",
-                "temps_minutes": 646.3,
-                "temps_heures_decimales": 10.77,
+                "temps_formate": "10h50",
+                "temps_minutes": 650.0,
+                "temps_heures_decimales": 10.83,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 41.3,
+                "temps_perdu_min": 45.0,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 41.3,
-                "autonomie_autoroute_km": 258.0
+                "pause_supplementaire_min": 45.0,
+                "autonomie_autoroute_km": 252.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -6418,7 +6418,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 358.0
+                "autonomie_autoroute_km": 350.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -6483,7 +6483,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 468.0
+                "autonomie_autoroute_km": 458.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -6560,15 +6560,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "17h38",
-                "temps_minutes": 1058.4,
-                "temps_heures_decimales": 17.64,
+                "temps_formate": "17h50",
+                "temps_minutes": 1070.4,
+                "temps_heures_decimales": 17.84,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 453.4,
+                "temps_perdu_min": 465.4,
                 "nb_arrets": 17,
                 "nb_etapes_raccourcies": 17,
-                "pause_supplementaire_min": 273.4,
-                "autonomie_autoroute_km": 72.0
+                "pause_supplementaire_min": 285.4,
+                "autonomie_autoroute_km": 71.0
               },
               "plateforme": {
                 "type": "convertie",
@@ -6644,15 +6644,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h50",
-                "temps_minutes": 649.6,
-                "temps_heures_decimales": 10.83,
+                "temps_formate": "10h53",
+                "temps_minutes": 653.3,
+                "temps_heures_decimales": 10.89,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 44.6,
+                "temps_perdu_min": 48.3,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 44.6,
-                "autonomie_autoroute_km": 239.0
+                "pause_supplementaire_min": 48.3,
+                "autonomie_autoroute_km": 234.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -6713,15 +6713,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h23",
-                "temps_minutes": 623.4,
-                "temps_heures_decimales": 10.39,
+                "temps_formate": "10h26",
+                "temps_minutes": 626.2,
+                "temps_heures_decimales": 10.44,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 18.4,
+                "temps_perdu_min": 21.2,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 18.4,
-                "autonomie_autoroute_km": 271.0
+                "pause_supplementaire_min": 21.2,
+                "autonomie_autoroute_km": 265.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -6797,15 +6797,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h02",
-                "temps_minutes": 662.0,
-                "temps_heures_decimales": 11.03,
+                "temps_formate": "11h06",
+                "temps_minutes": 665.9,
+                "temps_heures_decimales": 11.1,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 57.0,
+                "temps_perdu_min": 60.9,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 4,
-                "pause_supplementaire_min": 57.0,
-                "autonomie_autoroute_km": 222.0
+                "pause_supplementaire_min": 60.9,
+                "autonomie_autoroute_km": 217.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -6865,15 +6865,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h28",
-                "temps_minutes": 628.0,
-                "temps_heures_decimales": 10.47,
+                "temps_formate": "10h31",
+                "temps_minutes": 631.0,
+                "temps_heures_decimales": 10.52,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 23.0,
+                "temps_perdu_min": 26.0,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 23.0,
-                "autonomie_autoroute_km": 262.0
+                "pause_supplementaire_min": 26.0,
+                "autonomie_autoroute_km": 256.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -6960,15 +6960,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "13h49",
-                "temps_minutes": 828.6,
-                "temps_heures_decimales": 13.81,
+                "temps_formate": "13h56",
+                "temps_minutes": 835.9,
+                "temps_heures_decimales": 13.93,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 223.6,
+                "temps_perdu_min": 230.9,
                 "nb_arrets": 10,
                 "nb_etapes_raccourcies": 10,
-                "pause_supplementaire_min": 148.6,
-                "autonomie_autoroute_km": 119.0
+                "pause_supplementaire_min": 155.9,
+                "autonomie_autoroute_km": 116.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -7029,14 +7029,14 @@
               "simulation_humaine_1000km": {
                 "realisable": true,
                 "temps_formate": "11h09",
-                "temps_minutes": 668.8,
-                "temps_heures_decimales": 11.15,
+                "temps_minutes": 669.5,
+                "temps_heures_decimales": 11.16,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 63.8,
+                "temps_perdu_min": 64.5,
                 "nb_arrets": 6,
                 "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 48.8,
-                "autonomie_autoroute_km": 200.0
+                "pause_supplementaire_min": 49.5,
+                "autonomie_autoroute_km": 195.0
               },
               "mots_cles": [
                 "la prima",
@@ -7111,14 +7111,14 @@
               "simulation_humaine_1000km": {
                 "realisable": true,
                 "temps_formate": "11h16",
-                "temps_minutes": 675.6,
-                "temps_heures_decimales": 11.26,
+                "temps_minutes": 676.3,
+                "temps_heures_decimales": 11.27,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 70.6,
+                "temps_perdu_min": 71.3,
                 "nb_arrets": 6,
                 "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 55.6,
-                "autonomie_autoroute_km": 206.0
+                "pause_supplementaire_min": 56.3,
+                "autonomie_autoroute_km": 202.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -7190,15 +7190,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h27",
-                "temps_minutes": 627.1,
-                "temps_heures_decimales": 10.45,
+                "temps_formate": "10h30",
+                "temps_minutes": 630.0,
+                "temps_heures_decimales": 10.5,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 22.1,
+                "temps_perdu_min": 25.0,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 22.1,
-                "autonomie_autoroute_km": 263.0
+                "pause_supplementaire_min": 25.0,
+                "autonomie_autoroute_km": 258.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -7276,15 +7276,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h16",
-                "temps_minutes": 616.1,
-                "temps_heures_decimales": 10.27,
+                "temps_formate": "10h18",
+                "temps_minutes": 618.4,
+                "temps_heures_decimales": 10.31,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 11.1,
+                "temps_perdu_min": 13.4,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 11.1,
-                "autonomie_autoroute_km": 272.0
+                "pause_supplementaire_min": 13.4,
+                "autonomie_autoroute_km": 266.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -7345,7 +7345,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 323.0
+                "autonomie_autoroute_km": 316.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -7406,7 +7406,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 418.0
+                "autonomie_autoroute_km": 409.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -7471,15 +7471,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h18",
-                "temps_minutes": 678.4,
-                "temps_heures_decimales": 11.31,
+                "temps_formate": "11h23",
+                "temps_minutes": 683.1,
+                "temps_heures_decimales": 11.39,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 73.4,
+                "temps_perdu_min": 78.1,
                 "nb_arrets": 5,
-                "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 73.4,
-                "autonomie_autoroute_km": 235.0
+                "nb_etapes_raccourcies": 4,
+                "pause_supplementaire_min": 78.1,
+                "autonomie_autoroute_km": 229.0
               },
               "plateforme": {
                 "type": "native",
@@ -7548,7 +7548,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 358.0
+                "autonomie_autoroute_km": 350.0
               },
               "plateforme": {
                 "type": "native",
@@ -7604,15 +7604,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h12",
-                "temps_minutes": 612.1,
-                "temps_heures_decimales": 10.2,
+                "temps_formate": "10h14",
+                "temps_minutes": 614.3,
+                "temps_heures_decimales": 10.24,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 7.1,
+                "temps_perdu_min": 9.3,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 7.1,
-                "autonomie_autoroute_km": 283.0
+                "pause_supplementaire_min": 9.3,
+                "autonomie_autoroute_km": 277.0
               },
               "plateforme": {
                 "type": "native",
@@ -7681,7 +7681,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 385.0
+                "autonomie_autoroute_km": 377.0
               },
               "plateforme": {
                 "type": "native",
@@ -7745,7 +7745,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 336.0
+                "autonomie_autoroute_km": 328.0
               },
               "plateforme": {
                 "type": "native",
@@ -7809,7 +7809,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 358.0
+                "autonomie_autoroute_km": 350.0
               },
               "plateforme": {
                 "type": "native",
@@ -7878,15 +7878,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h14",
-                "temps_minutes": 673.6,
-                "temps_heures_decimales": 11.23,
+                "temps_formate": "11h18",
+                "temps_minutes": 678.2,
+                "temps_heures_decimales": 11.3,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 68.6,
+                "temps_perdu_min": 73.2,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 68.6,
-                "autonomie_autoroute_km": 240.0
+                "pause_supplementaire_min": 73.2,
+                "autonomie_autoroute_km": 235.0
               },
               "plateforme": {
                 "type": "native",
@@ -7955,7 +7955,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 367.0
+                "autonomie_autoroute_km": 359.0
               },
               "plateforme": {
                 "type": "native",
@@ -8011,15 +8011,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h10",
-                "temps_minutes": 609.6,
-                "temps_heures_decimales": 10.16,
+                "temps_formate": "10h12",
+                "temps_minutes": 611.7,
+                "temps_heures_decimales": 10.2,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 4.6,
+                "temps_perdu_min": 6.7,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 4.6,
-                "autonomie_autoroute_km": 291.0
+                "pause_supplementaire_min": 6.7,
+                "autonomie_autoroute_km": 285.0
               },
               "plateforme": {
                 "type": "native",
@@ -8088,7 +8088,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 392.0
+                "autonomie_autoroute_km": 383.0
               },
               "plateforme": {
                 "type": "native",
@@ -8152,7 +8152,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 342.0
+                "autonomie_autoroute_km": 334.0
               },
               "plateforme": {
                 "type": "native",
@@ -8216,7 +8216,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 371.0
+                "autonomie_autoroute_km": 363.0
               },
               "plateforme": {
                 "type": "native",
@@ -8295,15 +8295,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h27",
-                "temps_minutes": 687.4,
-                "temps_heures_decimales": 11.46,
+                "temps_formate": "11h28",
+                "temps_minutes": 688.2,
+                "temps_heures_decimales": 11.47,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 82.4,
+                "temps_perdu_min": 83.2,
                 "nb_arrets": 6,
                 "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 67.4,
-                "autonomie_autoroute_km": 204.0
+                "pause_supplementaire_min": 68.2,
+                "autonomie_autoroute_km": 200.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -8363,15 +8363,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h32",
-                "temps_minutes": 632.4,
-                "temps_heures_decimales": 10.54,
+                "temps_formate": "10h36",
+                "temps_minutes": 635.6,
+                "temps_heures_decimales": 10.59,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 27.4,
+                "temps_perdu_min": 30.6,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 27.4,
-                "autonomie_autoroute_km": 268.0
+                "pause_supplementaire_min": 30.6,
+                "autonomie_autoroute_km": 262.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -8451,15 +8451,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "12h47",
-                "temps_minutes": 767.2,
-                "temps_heures_decimales": 12.79,
+                "temps_formate": "12h53",
+                "temps_minutes": 773.3,
+                "temps_heures_decimales": 12.89,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 162.2,
+                "temps_perdu_min": 168.3,
                 "nb_arrets": 8,
                 "nb_etapes_raccourcies": 8,
-                "pause_supplementaire_min": 117.2,
-                "autonomie_autoroute_km": 143.0
+                "pause_supplementaire_min": 123.3,
+                "autonomie_autoroute_km": 140.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -8533,15 +8533,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h15",
-                "temps_minutes": 675.1,
-                "temps_heures_decimales": 11.25,
+                "temps_formate": "11h20",
+                "temps_minutes": 680.0,
+                "temps_heures_decimales": 11.33,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 70.1,
+                "temps_perdu_min": 75.0,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 70.1,
-                "autonomie_autoroute_km": 265.0
+                "pause_supplementaire_min": 75.0,
+                "autonomie_autoroute_km": 260.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -8621,15 +8621,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "12h32",
-                "temps_minutes": 752.0,
-                "temps_heures_decimales": 12.53,
+                "temps_formate": "12h33",
+                "temps_minutes": 752.6,
+                "temps_heures_decimales": 12.54,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 147.0,
+                "temps_perdu_min": 147.6,
                 "nb_arrets": 8,
                 "nb_etapes_raccourcies": 8,
-                "pause_supplementaire_min": 102.0,
-                "autonomie_autoroute_km": 151.0
+                "pause_supplementaire_min": 102.6,
+                "autonomie_autoroute_km": 147.0
               },
               "plateforme": {
                 "type": "convertie",
@@ -8693,15 +8693,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h03",
-                "temps_minutes": 663.4,
-                "temps_heures_decimales": 11.06,
+                "temps_formate": "11h19",
+                "temps_minutes": 679.4,
+                "temps_heures_decimales": 11.32,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 58.4,
-                "nb_arrets": 5,
-                "nb_etapes_raccourcies": 4,
-                "pause_supplementaire_min": 58.4,
-                "autonomie_autoroute_km": 211.0
+                "temps_perdu_min": 74.4,
+                "nb_arrets": 6,
+                "nb_etapes_raccourcies": 5,
+                "pause_supplementaire_min": 59.4,
+                "autonomie_autoroute_km": 207.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -8763,15 +8763,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h27",
-                "temps_minutes": 627.0,
-                "temps_heures_decimales": 10.45,
+                "temps_formate": "10h30",
+                "temps_minutes": 630.1,
+                "temps_heures_decimales": 10.5,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 22.0,
+                "temps_perdu_min": 25.1,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 22.0,
-                "autonomie_autoroute_km": 278.0
+                "pause_supplementaire_min": 25.1,
+                "autonomie_autoroute_km": 272.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -8845,15 +8845,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h20",
-                "temps_minutes": 680.5,
-                "temps_heures_decimales": 11.34,
+                "temps_formate": "11h21",
+                "temps_minutes": 681.2,
+                "temps_heures_decimales": 11.35,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 75.5,
+                "temps_perdu_min": 76.2,
                 "nb_arrets": 6,
                 "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 60.5,
-                "autonomie_autoroute_km": 200.0
+                "pause_supplementaire_min": 61.2,
+                "autonomie_autoroute_km": 195.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -8914,15 +8914,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h36",
-                "temps_minutes": 635.9,
-                "temps_heures_decimales": 10.6,
+                "temps_formate": "10h39",
+                "temps_minutes": 639.3,
+                "temps_heures_decimales": 10.65,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 30.9,
+                "temps_perdu_min": 34.3,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 30.9,
-                "autonomie_autoroute_km": 261.0
+                "pause_supplementaire_min": 34.3,
+                "autonomie_autoroute_km": 256.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -9000,15 +9000,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h02",
-                "temps_minutes": 662.4,
-                "temps_heures_decimales": 11.04,
+                "temps_formate": "11h06",
+                "temps_minutes": 665.9,
+                "temps_heures_decimales": 11.1,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 57.4,
+                "temps_perdu_min": 60.9,
                 "nb_arrets": 6,
                 "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 42.4,
-                "autonomie_autoroute_km": 191.0
+                "pause_supplementaire_min": 45.9,
+                "autonomie_autoroute_km": 187.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -9064,15 +9064,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h13",
-                "temps_minutes": 613.4,
-                "temps_heures_decimales": 10.22,
+                "temps_formate": "10h16",
+                "temps_minutes": 615.6,
+                "temps_heures_decimales": 10.26,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 8.4,
+                "temps_perdu_min": 10.6,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 8.4,
-                "autonomie_autoroute_km": 280.0
+                "pause_supplementaire_min": 10.6,
+                "autonomie_autoroute_km": 274.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -9135,15 +9135,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h57",
-                "temps_minutes": 656.6,
-                "temps_heures_decimales": 10.94,
+                "temps_formate": "11h00",
+                "temps_minutes": 660.4,
+                "temps_heures_decimales": 11.01,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 51.6,
+                "temps_perdu_min": 55.4,
                 "nb_arrets": 5,
-                "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 51.6,
-                "autonomie_autoroute_km": 234.0
+                "nb_etapes_raccourcies": 4,
+                "pause_supplementaire_min": 55.4,
+                "autonomie_autoroute_km": 229.0
               },
               "plateforme": {
                 "type": "native",
@@ -9195,15 +9195,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h31",
-                "temps_minutes": 630.6,
-                "temps_heures_decimales": 10.51,
+                "temps_formate": "10h34",
+                "temps_minutes": 634.1,
+                "temps_heures_decimales": 10.57,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 25.6,
+                "temps_perdu_min": 29.1,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 25.6,
-                "autonomie_autoroute_km": 293.0
+                "pause_supplementaire_min": 29.1,
+                "autonomie_autoroute_km": 287.0
               },
               "plateforme": {
                 "type": "native",
@@ -9259,15 +9259,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h32",
-                "temps_minutes": 632.0,
-                "temps_heures_decimales": 10.53,
+                "temps_formate": "10h35",
+                "temps_minutes": 635.4,
+                "temps_heures_decimales": 10.59,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 27.0,
+                "temps_perdu_min": 30.4,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 27.0,
-                "autonomie_autoroute_km": 290.0
+                "pause_supplementaire_min": 30.4,
+                "autonomie_autoroute_km": 284.0
               },
               "plateforme": {
                 "type": "native",
@@ -9322,15 +9322,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h10",
-                "temps_minutes": 610.1,
-                "temps_heures_decimales": 10.17,
+                "temps_formate": "10h12",
+                "temps_minutes": 612.4,
+                "temps_heures_decimales": 10.21,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 5.1,
+                "temps_perdu_min": 7.4,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 5.1,
-                "autonomie_autoroute_km": 294.0
+                "pause_supplementaire_min": 7.4,
+                "autonomie_autoroute_km": 288.0
               },
               "plateforme": {
                 "type": "native",
@@ -9394,7 +9394,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 379.0
+                "autonomie_autoroute_km": 371.0
               },
               "plateforme": {
                 "type": "native",
@@ -9454,7 +9454,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 413.0
+                "autonomie_autoroute_km": 404.0
               },
               "plateforme": {
                 "type": "native",
@@ -9517,7 +9517,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 392.0
+                "autonomie_autoroute_km": 383.0
               },
               "plateforme": {
                 "type": "native",
@@ -9569,15 +9569,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h07",
-                "temps_minutes": 606.8,
-                "temps_heures_decimales": 10.11,
+                "temps_formate": "10h09",
+                "temps_minutes": 609.0,
+                "temps_heures_decimales": 10.15,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 1.8,
+                "temps_perdu_min": 4.0,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 1.8,
-                "autonomie_autoroute_km": 310.0
+                "pause_supplementaire_min": 4.0,
+                "autonomie_autoroute_km": 303.0
               },
               "plateforme": {
                 "type": "native",
@@ -9652,7 +9652,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 378.0
+                "autonomie_autoroute_km": 370.0
               },
               "plateforme": {
                 "type": "native",
@@ -9716,7 +9716,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 356.0
+                "autonomie_autoroute_km": 348.0
               },
               "plateforme": {
                 "type": "native",
@@ -9797,15 +9797,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h44",
-                "temps_minutes": 644.5,
-                "temps_heures_decimales": 10.74,
+                "temps_formate": "11h00",
+                "temps_minutes": 660.2,
+                "temps_heures_decimales": 11.0,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 39.5,
-                "nb_arrets": 5,
-                "nb_etapes_raccourcies": 4,
-                "pause_supplementaire_min": 39.5,
-                "autonomie_autoroute_km": 211.0
+                "temps_perdu_min": 55.2,
+                "nb_arrets": 6,
+                "nb_etapes_raccourcies": 5,
+                "pause_supplementaire_min": 40.2,
+                "autonomie_autoroute_km": 207.0
               },
               "plateforme": {
                 "type": "convertie",
@@ -9874,15 +9874,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h45",
-                "temps_minutes": 645.3,
-                "temps_heures_decimales": 10.75,
+                "temps_formate": "10h49",
+                "temps_minutes": 648.7,
+                "temps_heures_decimales": 10.81,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 40.3,
+                "temps_perdu_min": 43.7,
                 "nb_arrets": 5,
-                "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 40.3,
-                "autonomie_autoroute_km": 236.0
+                "nb_etapes_raccourcies": 4,
+                "pause_supplementaire_min": 43.7,
+                "autonomie_autoroute_km": 231.0
               },
               "plateforme": {
                 "type": "native",
@@ -9948,7 +9948,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 380.0
+                "autonomie_autoroute_km": 372.0
               },
               "plateforme": {
                 "type": "native",
@@ -10014,7 +10014,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 358.0
+                "autonomie_autoroute_km": 350.0
               },
               "plateforme": {
                 "type": "native",
@@ -10079,7 +10079,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 386.0
+                "autonomie_autoroute_km": 377.0
               },
               "plateforme": {
                 "type": "native",
@@ -10147,15 +10147,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h33",
-                "temps_minutes": 632.9,
-                "temps_heures_decimales": 10.55,
+                "temps_formate": "10h36",
+                "temps_minutes": 636.0,
+                "temps_heures_decimales": 10.6,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 27.9,
+                "temps_perdu_min": 31.0,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 27.9,
-                "autonomie_autoroute_km": 257.0
+                "pause_supplementaire_min": 31.0,
+                "autonomie_autoroute_km": 252.0
               },
               "plateforme": {
                 "type": "native",
@@ -10220,7 +10220,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 414.0
+                "autonomie_autoroute_km": 405.0
               },
               "plateforme": {
                 "type": "native",
@@ -10285,7 +10285,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 389.0
+                "autonomie_autoroute_km": 381.0
               },
               "plateforme": {
                 "type": "native",
@@ -10349,7 +10349,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 420.0
+                "autonomie_autoroute_km": 410.0
               },
               "plateforme": {
                 "type": "native",
@@ -10427,15 +10427,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h55",
-                "temps_minutes": 715.1,
-                "temps_heures_decimales": 11.92,
+                "temps_formate": "12h00",
+                "temps_minutes": 719.9,
+                "temps_heures_decimales": 12.0,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 110.1,
+                "temps_perdu_min": 114.9,
                 "nb_arrets": 7,
                 "nb_etapes_raccourcies": 7,
-                "pause_supplementaire_min": 80.1,
-                "autonomie_autoroute_km": 162.0
+                "pause_supplementaire_min": 84.9,
+                "autonomie_autoroute_km": 159.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -10491,15 +10491,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h55",
-                "temps_minutes": 655.0,
-                "temps_heures_decimales": 10.92,
+                "temps_formate": "10h59",
+                "temps_minutes": 658.6,
+                "temps_heures_decimales": 10.98,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 50.0,
+                "temps_perdu_min": 53.6,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 4,
-                "pause_supplementaire_min": 50.0,
-                "autonomie_autoroute_km": 222.0
+                "pause_supplementaire_min": 53.6,
+                "autonomie_autoroute_km": 217.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -10572,15 +10572,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h05",
-                "temps_minutes": 605.4,
-                "temps_heures_decimales": 10.09,
+                "temps_formate": "10h08",
+                "temps_minutes": 607.7,
+                "temps_heures_decimales": 10.13,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 0.4,
+                "temps_perdu_min": 2.7,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 0.4,
-                "autonomie_autoroute_km": 327.0
+                "pause_supplementaire_min": 2.7,
+                "autonomie_autoroute_km": 320.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -10644,7 +10644,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 354.0
+                "autonomie_autoroute_km": 346.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -10700,15 +10700,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h14",
-                "temps_minutes": 613.9,
-                "temps_heures_decimales": 10.23,
+                "temps_formate": "10h17",
+                "temps_minutes": 616.6,
+                "temps_heures_decimales": 10.28,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 8.9,
+                "temps_perdu_min": 11.6,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 8.9,
-                "autonomie_autoroute_km": 303.0
+                "pause_supplementaire_min": 11.6,
+                "autonomie_autoroute_km": 296.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -10764,15 +10764,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h11",
-                "temps_minutes": 611.4,
-                "temps_heures_decimales": 10.19,
+                "temps_formate": "10h14",
+                "temps_minutes": 614.1,
+                "temps_heures_decimales": 10.24,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 6.4,
+                "temps_perdu_min": 9.1,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 6.4,
-                "autonomie_autoroute_km": 309.0
+                "pause_supplementaire_min": 9.1,
+                "autonomie_autoroute_km": 302.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -10840,15 +10840,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h09",
-                "temps_minutes": 609.1,
-                "temps_heures_decimales": 10.15,
+                "temps_formate": "10h12",
+                "temps_minutes": 611.6,
+                "temps_heures_decimales": 10.19,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 4.1,
+                "temps_perdu_min": 6.6,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 4.1,
-                "autonomie_autoroute_km": 315.0
+                "pause_supplementaire_min": 6.6,
+                "autonomie_autoroute_km": 308.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -10913,7 +10913,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 360.0
+                "autonomie_autoroute_km": 352.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -10970,15 +10970,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h14",
-                "temps_minutes": 614.2,
-                "temps_heures_decimales": 10.24,
+                "temps_formate": "10h17",
+                "temps_minutes": 617.0,
+                "temps_heures_decimales": 10.28,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 9.2,
+                "temps_perdu_min": 12.0,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 9.2,
-                "autonomie_autoroute_km": 302.0
+                "pause_supplementaire_min": 12.0,
+                "autonomie_autoroute_km": 295.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -11035,15 +11035,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h09",
-                "temps_minutes": 609.1,
-                "temps_heures_decimales": 10.15,
+                "temps_formate": "10h12",
+                "temps_minutes": 611.6,
+                "temps_heures_decimales": 10.19,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 4.1,
+                "temps_perdu_min": 6.6,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 4.1,
-                "autonomie_autoroute_km": 315.0
+                "pause_supplementaire_min": 6.6,
+                "autonomie_autoroute_km": 308.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -11117,15 +11117,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h07",
-                "temps_minutes": 607.4,
-                "temps_heures_decimales": 10.12,
+                "temps_formate": "10h10",
+                "temps_minutes": 610.3,
+                "temps_heures_decimales": 10.17,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 2.4,
+                "temps_perdu_min": 5.3,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 2.4,
-                "autonomie_autoroute_km": 337.0
+                "pause_supplementaire_min": 5.3,
+                "autonomie_autoroute_km": 330.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -11190,7 +11190,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 385.0
+                "autonomie_autoroute_km": 377.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -11246,15 +11246,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h26",
-                "temps_minutes": 626.4,
-                "temps_heures_decimales": 10.44,
+                "temps_formate": "10h30",
+                "temps_minutes": 629.6,
+                "temps_heures_decimales": 10.49,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 21.4,
+                "temps_perdu_min": 24.6,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 21.4,
-                "autonomie_autoroute_km": 293.0
+                "pause_supplementaire_min": 24.6,
+                "autonomie_autoroute_km": 287.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -11310,15 +11310,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h28",
-                "temps_minutes": 628.4,
-                "temps_heures_decimales": 10.47,
+                "temps_formate": "10h32",
+                "temps_minutes": 631.7,
+                "temps_heures_decimales": 10.53,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 23.4,
+                "temps_perdu_min": 26.7,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 23.4,
-                "autonomie_autoroute_km": 289.0
+                "pause_supplementaire_min": 26.7,
+                "autonomie_autoroute_km": 283.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -11385,15 +11385,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h13",
-                "temps_minutes": 612.5,
-                "temps_heures_decimales": 10.21,
+                "temps_formate": "10h15",
+                "temps_minutes": 615.5,
+                "temps_heures_decimales": 10.26,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 7.5,
+                "temps_perdu_min": 10.5,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 7.5,
-                "autonomie_autoroute_km": 324.0
+                "pause_supplementaire_min": 10.5,
+                "autonomie_autoroute_km": 317.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -11458,7 +11458,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 367.0
+                "autonomie_autoroute_km": 359.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -11514,15 +11514,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h19",
-                "temps_minutes": 619.2,
-                "temps_heures_decimales": 10.32,
+                "temps_formate": "10h22",
+                "temps_minutes": 622.3,
+                "temps_heures_decimales": 10.37,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 14.2,
+                "temps_perdu_min": 17.3,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 14.2,
-                "autonomie_autoroute_km": 308.0
+                "pause_supplementaire_min": 17.3,
+                "autonomie_autoroute_km": 301.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -11578,15 +11578,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h19",
-                "temps_minutes": 619.2,
-                "temps_heures_decimales": 10.32,
+                "temps_formate": "10h22",
+                "temps_minutes": 622.3,
+                "temps_heures_decimales": 10.37,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 14.2,
+                "temps_perdu_min": 17.3,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 14.2,
-                "autonomie_autoroute_km": 308.0
+                "pause_supplementaire_min": 17.3,
+                "autonomie_autoroute_km": 301.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -11662,15 +11662,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h53",
-                "temps_minutes": 713.3,
-                "temps_heures_decimales": 11.89,
+                "temps_formate": "11h59",
+                "temps_minutes": 719.1,
+                "temps_heures_decimales": 11.98,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 108.3,
+                "temps_perdu_min": 114.1,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 108.3,
-                "autonomie_autoroute_km": 237.0
+                "pause_supplementaire_min": 114.1,
+                "autonomie_autoroute_km": 232.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -11727,15 +11727,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h39",
-                "temps_minutes": 639.2,
-                "temps_heures_decimales": 10.65,
+                "temps_formate": "10h43",
+                "temps_minutes": 643.0,
+                "temps_heures_decimales": 10.72,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 34.2,
+                "temps_perdu_min": 38.0,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 34.2,
-                "autonomie_autoroute_km": 289.0
+                "pause_supplementaire_min": 38.0,
+                "autonomie_autoroute_km": 283.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -11793,15 +11793,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h35",
-                "temps_minutes": 634.9,
-                "temps_heures_decimales": 10.58,
+                "temps_formate": "10h38",
+                "temps_minutes": 638.5,
+                "temps_heures_decimales": 10.64,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 29.9,
+                "temps_perdu_min": 33.5,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 29.9,
-                "autonomie_autoroute_km": 289.0
+                "pause_supplementaire_min": 33.5,
+                "autonomie_autoroute_km": 283.0
               },
               "plateforme": {
                 "type": "dediee",

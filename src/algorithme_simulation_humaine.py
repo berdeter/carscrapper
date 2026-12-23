@@ -33,9 +33,9 @@ VERSION = "2.1"
 # Ratio « conso autoroute à 130 km/h / conso WLTP » (batterie utile / autonomie), médianes des essais
 # lachaineev.fr. Utilisé quand le modèle n'a pas de ratio propre (`ratio_autoroute_130`).
 RATIO_SEGMENT_130 = {"A": 1.54, "B": 1.57, "C": 1.47}
-# Le trajet est simulé à 120 km/h. Seule la traînée aérodynamique varie avec le carré de la vitesse
-# (le roulement et les auxiliaires non), d'où un coefficient supérieur à (120/130)² ≈ 0,85.
-CORRECTION_130_VERS_120 = 0.89
+# Le trajet est simulé à 120 km/h. Médiane de 35 essais, mesurés à 80 et 130 km/h, avec
+# conso = a + b × v² (a : roulement et auxiliaires, b : traînée aérodynamique).
+CORRECTION_130_VERS_120 = 0.91
 
 
 class VehiculeSim:
