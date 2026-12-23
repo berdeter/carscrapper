@@ -356,7 +356,8 @@ def recompute(variant: Dict[str, Any], segment: str) -> None:
   tech["conso_wltp_theorique_kwh_100km"] = round(tech["batterie_utile_kwh"] / tech["autonomie_wltp_km"] * 100, 2)
   tech["puissance_charge_moyenne_10_80_kw"] = round(0.7 * tech["batterie_utile_kwh"] / (tech["temps_charge_10_80_min"] / 60), 1)
   variant["simulation_humaine_1000km"] = simuler_variante(tech["batterie_utile_kwh"], tech["conso_wltp_theorique_kwh_100km"],
-                                                           tech["temps_charge_10_80_min"], segment)
+                                                           tech["temps_charge_10_80_min"], segment,
+                                                           ratio_autoroute_130=tech.get("ratio_autoroute_130"))
 
 
 def apply_proposal(variant: Dict[str, Any], segment: str, prop: Dict[str, Any]) -> bool:
