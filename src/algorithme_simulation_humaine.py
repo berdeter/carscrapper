@@ -28,7 +28,14 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-VERSION = "2.0"
+VERSION = "2.1"
+
+# Ratio « conso autoroute à 130 km/h / conso WLTP » (batterie utile / autonomie), médianes des essais
+# lachaineev.fr. Utilisé quand le modèle n'a pas de ratio propre (`ratio_autoroute_130`).
+RATIO_SEGMENT_130 = {"A": 1.54, "B": 1.57, "C": 1.47}
+# Le trajet est simulé à 120 km/h. Médiane de 35 essais, mesurés à 80 et 130 km/h, avec
+# conso = a + b × v² (a : roulement et auxiliaires, b : traînée aérodynamique).
+CORRECTION_130_VERS_120 = 0.91
 
 
 class VehiculeSim:
@@ -42,6 +49,7 @@ class VehiculeSim:
         segment: str = "B",
         soh: float = 1.0,
         conso_autoroute_kwh_100km: Optional[float] = None,
+        ratio_autoroute_130: Optional[float] = None,
     ):
         self.capacite_nominale = float(capacite_utile_kwh)
         soh = float(soh)
@@ -52,11 +60,10 @@ class VehiculeSim:
 
         segment = str(segment).upper().strip()
         if conso_autoroute_kwh_100km:
-            self.conso_130 = float(conso_autoroute_kwh_100km)   # mesure réelle si disponible
+            self.conso_autoroute = float(conso_autoroute_kwh_100km)   # valeur à 120 km/h déjà connue
         else:
-            # Majoration de la consommation théorique WLTP pour un roulage autoroutier soutenu
-            facteur_autoroute = 1.35 if segment == "B" else 1.30
-            self.conso_130 = float(conso_wltp) * facteur_autoroute
+            ratio = ratio_autoroute_130 or RATIO_SEGMENT_130[segment]  # segment inconnu = erreur
+            self.conso_autoroute = float(conso_wltp) * float(ratio) * CORRECTION_130_VERS_120
 
         self.temps_recharge_plage = float(temps_charge_10_80_min)
         self.plage_ref = (10, 80)
@@ -128,7 +135,7 @@ class SimulateurRoadTripHumain:
 
     def _simuler(self, energie_illimitee: bool = False) -> Dict[str, Any]:
         v = self.vehic
-        cap, cons, kwh_min = v.capacite_utile, v.conso_130, v.kwh_par_minute
+        cap, cons, kwh_min = v.capacite_utile, v.conso_autoroute, v.kwh_par_minute
         vit = self.vitesse_moyenne
         etape_km = vit * self.duree_etape
         reserve = self.soc_min_borne
@@ -261,7 +268,7 @@ class SimulateurRoadTripHumain:
             "nb_arrets": res["arrets"],
             "nb_etapes_raccourcies": res["etapes_raccourcies"],
             "pause_supplementaire_min": round(res["pause_supp_min"], 1),
-            "autonomie_autoroute_km": round((1.0 - self.soc_min_borne) * v.capacite_utile / v.conso_130 * 100.0, 0),
+            "autonomie_autoroute_km": round((1.0 - self.soc_min_borne) * v.capacite_utile / v.conso_autoroute * 100.0, 0),
         }
 
 
@@ -272,11 +279,13 @@ def simuler_variante(
     segment: str = "B",
     soh: float = 1.0,
     conso_autoroute_kwh_100km: Optional[float] = None,
+    ratio_autoroute_130: Optional[float] = None,
     **params: Any,
 ) -> dict:
     """Raccourci pour simuler une variante (ex. une annonce avec son SoH réel) sans passer par le JSON."""
     vehicule = VehiculeSim(
-        capacite_utile_kwh, conso_wltp, temps_charge_10_80_min, segment, soh, conso_autoroute_kwh_100km
+        capacite_utile_kwh, conso_wltp, temps_charge_10_80_min, segment, soh, conso_autoroute_kwh_100km,
+        ratio_autoroute_130,
     )
     return SimulateurRoadTripHumain(vehicule, **params).executer_voyage()
 
@@ -316,6 +325,7 @@ def enrichir_referentiel(data: dict, imprimer: Optional[List[str]] = None) -> di
                         temps_charge_10_80_min=tech["temps_charge_10_80_min"],
                         segment=segment,
                         conso_autoroute_kwh_100km=tech.get("conso_autoroute_kwh_100km"),
+                        ratio_autoroute_130=tech.get("ratio_autoroute_130"),
                     )
                 except (KeyError, TypeError, ValueError):
                     ignorees += 1
