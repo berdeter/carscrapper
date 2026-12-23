@@ -1092,10 +1092,10 @@
               "generation": "Gén 1 (2021-2024)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 520,
+                "autonomie_wltp_km": 560,
                 "temps_charge_10_80_min": 32,
                 "puissance_dc_max_kw": 135,
-                "conso_wltp_theorique_kwh_100km": 14.81,
+                "conso_wltp_theorique_kwh_100km": 13.75,
                 "puissance_charge_moyenne_10_80_kw": 101.1,
                 "puissance_moteur_kw": 150
               },
@@ -1112,7 +1112,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 350.0
+                "autonomie_autoroute_km": 377.0
               },
               "plateforme": {
                 "type": "native",
@@ -1128,11 +1128,12 @@
                   "confiance": "haute"
                 },
                 "pompe_a_chaleur": {
-                  "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "valeur": "serie",
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -1146,9 +1147,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (23/12/2026, https://ev-database.org/car/1629/Skoda-Enyaq-Coupe-iV-80). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1629/Skoda-Enyaq-Coupe-iV-80",
+                "date": "23/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 143 kW, ignorée)"
+              }
             },
             {
               "variante_id": "skoda_enyaq_coupe_85",
@@ -1229,10 +1236,10 @@
               "generation": "Gén 1 (2022-2023)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 497,
+                "autonomie_wltp_km": 523,
                 "temps_charge_10_80_min": 36,
                 "puissance_dc_max_kw": 135,
-                "conso_wltp_theorique_kwh_100km": 15.49,
+                "conso_wltp_theorique_kwh_100km": 14.72,
                 "puissance_charge_moyenne_10_80_kw": 89.8,
                 "puissance_moteur_kw": [
                   220,
@@ -1244,15 +1251,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h13",
-                "temps_minutes": 613.1,
-                "temps_heures_decimales": 10.22,
+                "temps_formate": "10h06",
+                "temps_minutes": 606.2,
+                "temps_heures_decimales": 10.1,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 8.1,
+                "temps_perdu_min": 1.2,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 8.1,
-                "autonomie_autoroute_km": 334.0
+                "pause_supplementaire_min": 1.2,
+                "autonomie_autoroute_km": 352.0
               },
               "plateforme": {
                 "type": "native",
@@ -1269,10 +1276,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -1286,9 +1294,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (23/12/2026, https://ev-database.org/car/1631/Skoda-Enyaq-Coupe-iV-RS). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1631/Skoda-Enyaq-Coupe-iV-RS",
+                "date": "23/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 175 kW, ignorée)"
+              }
             },
             {
               "variante_id": "skoda_enyaq_coupe_rs_79",
@@ -1296,11 +1310,11 @@
               "generation": "Gén 1 (2024+)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 79.0,
-                "autonomie_wltp_km": 548,
-                "temps_charge_10_80_min": 29,
-                "puissance_dc_max_kw": 165,
-                "conso_wltp_theorique_kwh_100km": 14.42,
-                "puissance_charge_moyenne_10_80_kw": 114.4,
+                "autonomie_wltp_km": 568,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 185,
+                "conso_wltp_theorique_kwh_100km": 13.91,
+                "puissance_charge_moyenne_10_80_kw": 127.6,
                 "puissance_moteur_kw": 250
               },
               "mots_cles": [
@@ -1316,7 +1330,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 369.0
+                "autonomie_autoroute_km": 382.0
               },
               "plateforme": {
                 "type": "native",
@@ -1332,11 +1346,12 @@
                   "confiance": "haute"
                 },
                 "pompe_a_chaleur": {
-                  "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "valeur": "serie",
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -1350,9 +1365,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (23/12/2026, https://ev-database.org/car/3185/Skoda-Enyaq-Coupe-RS). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/3185/Skoda-Enyaq-Coupe-RS",
+                "date": "23/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km, puissance_dc_max_kw, temps_charge_10_80_min"
+              }
             }
           ]
         },
@@ -2685,10 +2706,10 @@
               "generation": "Phase 1 (2021-2022)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 45.0,
-                "autonomie_wltp_km": 348,
+                "autonomie_wltp_km": 349,
                 "temps_charge_10_80_min": 31,
                 "puissance_dc_max_kw": 110,
-                "conso_wltp_theorique_kwh_100km": 12.93,
+                "conso_wltp_theorique_kwh_100km": 12.89,
                 "puissance_charge_moyenne_10_80_kw": 61.0,
                 "puissance_moteur_kw": [
                   93,
@@ -2699,14 +2720,14 @@
               "simulation_humaine_1000km": {
                 "realisable": true,
                 "temps_formate": "11h03",
-                "temps_minutes": 663.3,
-                "temps_heures_decimales": 11.06,
+                "temps_minutes": 662.8,
+                "temps_heures_decimales": 11.05,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 58.3,
+                "temps_perdu_min": 57.8,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 4,
-                "pause_supplementaire_min": 58.3,
-                "autonomie_autoroute_km": 225.0
+                "pause_supplementaire_min": 57.8,
+                "autonomie_autoroute_km": 226.0
               },
               "plateforme": {
                 "type": "native",
@@ -2723,10 +2744,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -2740,7 +2762,13 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (23/12/2026, https://ev-database.org/car/1530/Volkswagen-ID3-Pure-Performance). Sièges et volant chauffants : non vérifiés."
+              },
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1530/Volkswagen-ID3-Pure-Performance",
+                "date": "23/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 101 kW, ignorée)"
               }
             },
             {
@@ -3294,7 +3322,7 @@
                 "batterie_utile_kwh": 50.0,
                 "autonomie_wltp_km": 417,
                 "temps_charge_10_80_min": 24,
-                "puissance_dc_max_kw": 105,
+                "puissance_dc_max_kw": 100,
                 "conso_wltp_theorique_kwh_100km": 11.99,
                 "puissance_charge_moyenne_10_80_kw": 87.5,
                 "puissance_moteur_kw": 125,
@@ -3327,10 +3355,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -3344,7 +3373,13 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (23/12/2026, https://ev-database.org/car/3520/Volkswagen-ID3-Neo-125-kW---50-kWh). Sièges et volant chauffants : non vérifiés."
+              },
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/3520/Volkswagen-ID3-Neo-125-kW---50-kWh",
+                "date": "23/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : puissance_dc_max_kw"
               }
             },
             {
@@ -3388,10 +3423,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -3405,7 +3441,13 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (23/12/2026, https://ev-database.org/car/3521/Volkswagen-ID3-Neo-140-kW---58-kWh). Sièges et volant chauffants : non vérifiés."
+              },
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/3521/Volkswagen-ID3-Neo-140-kW---58-kWh",
+                "date": "23/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : aucune différence avec le catalogue"
               }
             },
             {
@@ -3631,10 +3673,10 @@
               "generation": "Gén 1 (2021-2024)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 522,
+                "autonomie_wltp_km": 537,
                 "temps_charge_10_80_min": 32,
                 "puissance_dc_max_kw": 135,
-                "conso_wltp_theorique_kwh_100km": 14.75,
+                "conso_wltp_theorique_kwh_100km": 14.34,
                 "puissance_charge_moyenne_10_80_kw": 101.1,
                 "puissance_moteur_kw": 150,
                 "ratio_autoroute_130": 1.4
@@ -3652,7 +3694,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 369.0
+                "autonomie_autoroute_km": 379.0
               },
               "plateforme": {
                 "type": "native",
@@ -3669,10 +3711,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -3686,9 +3729,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (23/12/2026, https://ev-database.org/car/1314/Volkswagen-ID4-Pro-Performance). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1314/Volkswagen-ID4-Pro-Performance",
+                "date": "23/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 143 kW, ignorée)"
+              }
             },
             {
               "variante_id": "vw_id_4_pro_77_210",
