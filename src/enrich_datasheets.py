@@ -268,38 +268,106 @@ def decoder_ddg(href: str) -> str:
 
 
 def rechercher(requete: str, provider: str, pol: Politesse) -> List[str]:
-  """Adresses de résultats. DuckDuckGo (HTML) par défaut ; Brave ou Google CSE si une clé existe ; 'none' : rien."""
+  """Adresses de résultats.
+
+  Ordre par défaut ('auto' / inconnu) : Tavily -> SearXNG -> Brave -> 'none'.
+  DuckDuckGo HTML est retiré du flux principal (blocage anti-bot fréquent).
+  """
   if provider == "none":
     return []
-  pol.attendre("search")
-  try:
-    #solutions alternatives à étudier : Tavily, TinySearch, Firecrawl, Exa
 
-    if provider == "brave" and os.environ.get("BRAVE_API_KEY"):
-      #1000 requêtes gratuites par mois mais obligation d'encoder des données bancaires. Je préfère ne pas le faire pour un usage personnel.
-      r = pol.session.get("https://api.search.brave.com/res/v1/web/search", params={"q": requete, "count": 10},
-                          headers={"X-Subscription-Token": os.environ["BRAVE_API_KEY"], "Accept": "application/json"}, timeout=30)
-      urls = [x["url"] for x in r.json().get("web", {}).get("results", [])]
-    elif provider == "google" and os.environ.get("GOOGLE_API_KEY") and os.environ.get("GOOGLE_CSE_ID"):
-      #Depuis 2025, l’API Custom Search JSON API est fermée aux nouveaux clients et les utilisateurs existants doivent migrer vers une alternative (ex. Vertex AI Search) avant le 1er janvier 2027
-      #==> cette api est morte.
-      r = pol.session.get("https://www.googleapis.com/customsearch/v1", params={"key": os.environ["GOOGLE_API_KEY"],
-                          "cx": os.environ["GOOGLE_CSE_ID"], "q": requete, "num": 10}, timeout=30)
-      urls = [x["link"] for x in r.json().get("items", [])]
+  tavily_key = os.environ.get("TAVILY_API_KEY")
+  searxng_url = os.environ.get("SEARXNG_URL")  # ex. http://localhost:8080
+  brave_key = os.environ.get("BRAVE_API_KEY")
+
+  order = (
+      ["tavily", "searxng", "brave"]
+      if provider in ("auto", "ddg", "duckduckgo", "")
+      else [provider]
+  )
+
+  pol.attendre("search")
+  urls: List[str] = []
+  try:
+    for p in order:
+      if p == "tavily" and tavily_key:
+        r = pol.session.post(
+            "https://api.tavily.com/search",
+            json={"query": requete, "max_results": 10, "search_depth": "basic"},
+            headers={
+                "Authorization": f"Bearer {tavily_key}",
+                "Content-Type": "application/json",
+            },
+            timeout=30,
+        )
+        r.raise_for_status()
+        urls = [x["url"] for x in r.json().get("results", []) if x.get("url")]
+        break
+
+      if p == "searxng" and searxng_url:
+        base = searxng_url.rstrip("/")
+        r = pol.session.get(
+            f"{base}/search",
+            params={"q": requete, "format": "json"},
+            timeout=30,
+        )
+        r.raise_for_status()
+        data = r.json()
+        urls = [
+            x["url"]
+            for x in data.get("results", [])[:10]
+            if x.get("url")
+        ]
+        break
+
+      if p == "brave" and brave_key:
+        # 1000 req/mois gratuites, mais carte bancaire requise à l'activation.
+        r = pol.session.get(
+            "https://api.search.brave.com/res/v1/web/search",
+            params={"q": requete, "count": 10},
+            headers={
+                "X-Subscription-Token": brave_key,
+                "Accept": "application/json",
+            },
+            timeout=30,
+        )
+        r.raise_for_status()
+        urls = [
+            x["url"]
+            for x in r.json().get("web", {}).get("results", [])
+            if x.get("url")
+        ]
+        break
+
+      if p == "google" and os.environ.get("GOOGLE_API_KEY") and os.environ.get("GOOGLE_CSE_ID"):
+        # Custom Search JSON API : fermée aux nouveaux clients / migration avant le 1er janv. 2027.
+        r = pol.session.get(
+            "https://www.googleapis.com/customsearch/v1",
+            params={
+                "key": os.environ["GOOGLE_API_KEY"],
+                "cx": os.environ["GOOGLE_CSE_ID"],
+                "q": requete,
+                "num": 10,
+            },
+            timeout=30,
+        )
+        r.raise_for_status()
+        urls = [x["link"] for x in r.json().get("items", []) if x.get("link")]
+        break
     else:
-      r = pol.session.get("https://html.duckduckgo.com/html/", params={"q": requete}, timeout=30)
-      #problem here: the result includes "<div class="anomaly-modal__title">Unfortunately, bots use DuckDuckGo too.</div><div class="anomaly-modal__description">Please complete the following challenge to confirm this search was made by a human.</div>"
-      #==> ce que Claude a proposé n'est pas un appel API mais un simple GET HTML, donc il peut être bloqué par DuckDuckGo. Il faudrait utiliser l'API Brave ou Google si possible.
-      soup = BeautifulSoup(r.text, "html.parser")
-      urls = [decoder_ddg(a["href"]) for a in soup.select("a.result__a") if a.get("href")]
-      if not urls:
-        print("   ⚠️ DuckDuckGo n'a rien renvoyé (blocage probable) : utilisez data/datasheet_urls.json ou une clé Brave/Google")
-  except (requests.RequestException, ValueError) as e:
+      print(
+          "   ⚠️ Aucun fournisseur de recherche configuré "
+          "(définissez TAVILY_API_KEY ou SEARXNG_URL, ou utilisez data/datasheet_urls.json)"
+      )
+      return []
+
+  except (requests.RequestException, ValueError, KeyError) as e:
     print(f"   ⚠️ recherche « {requete} » : {e}")
     return []
   finally:
     pol.last["search"] = now()
   return urls
+
 
 
 def est_constructeur(url: str, marque: str) -> bool:
@@ -484,17 +552,48 @@ def a_traiter(catalog: Dict[str, Any], segments: List[str], models: Optional[Lis
         yield brand, model, todo
 
 
+import io
+from pypdf import PdfReader  # pip install pypdf
+
+
+def _extraire_texte_pdf(data: bytes) -> str:
+  reader = PdfReader(io.BytesIO(data))
+  return "\n\n".join((p.extract_text() or "") for p in reader.pages).strip()
+
+
+def _telecharger_contenu(pol: Politesse, url: str) -> tuple[Optional[str], str]:
+  """Retourne (texte_markdown_ou_pdf, statut)."""
+  est_pdf_url = url.lower().split("?", 1)[0].endswith(".pdf")
+  try:
+    r = pol.session.get(url, timeout=30, allow_redirects=True)
+    if r.status_code != 200:
+      return None, f"http_{r.status_code}"
+    ctype = (r.headers.get("Content-Type") or "").lower()
+    if est_pdf_url or "application/pdf" in ctype or r.content.startswith(b"%PDF"):
+      texte = _extraire_texte_pdf(r.content)
+      if len(texte) < 200:
+        return None, "pdf_vide_ou_scanne"
+      return texte, "ok_pdf"
+    md = html_to_markdown(r.text)
+    if len(md) < 200:
+      return None, "html_vide_ou_js"
+    return md, "ok_html"
+  except requests.RequestException as e:
+    return None, f"erreur_reseau:{type(e).__name__}"
+  except Exception as e:
+    return None, f"erreur_extraction:{type(e).__name__}"
+
+
 def lire_page(pol: Politesse, url: str, marque: str, modele: str, llm: Callable[[str], Optional[Fiche]]) -> Optional[Dict[str, Any]]:
   cache_ia = CACHE_DIR / (hashlib.sha1(f"{url}|{marque}|{modele}".encode()).hexdigest() + ".json")
   if cache_ia.exists():
     return json.loads(cache_ia.read_text(encoding="utf-8"))
-  html = pol.get(url)
-  if not html:
+
+  md, statut = _telecharger_contenu(pol, url)
+  if not md:
+    print(f"   ⚠️ {statut} sur {url}")
     return None
-  md = html_to_markdown(html)
-  if len(md) < 200:
-    print("   ⚠️ page vide après conversion (contenu chargé par JavaScript ?)")
-    return None
+
   fiche = llm(prompt_extraction(marque, modele, md))
   if not fiche:
     return None
@@ -508,15 +607,80 @@ def lire_page(pol: Politesse, url: str, marque: str, modele: str, llm: Callable[
   return out
 
 
+
+def _lire_page_sure(pol, url: str, marque: str, nom: str, llm) -> tuple[Optional[Dict[str, Any]], str]:
+  """Retourne (page_ou_None, statut) pour piloter le rebond."""
+  try:
+    page = lire_page(pol, url, marque, nom, llm)
+  except requests.HTTPError as e:
+    code = e.response.status_code if e.response is not None else 0
+    return None, f"http_{code}"
+  except requests.RequestException:
+    return None, "erreur_reseau"
+
+  if not page:
+    return None, "vide_ou_404"
+  if not page.get("versions") and not page.get("rejets"):
+    return None, "sans_donnees"
+  return page, "ok"
+
+
 def traiter_modele(brand, model, todo, args, pol, llm, urls_manuelles) -> Dict[str, Any]:
   marque, nom = brand["marque_nom"], model["nom_canonique"].split("/")[0].strip()
-  urls = list(urls_manuelles.get(model["id"], []))
-  if len(urls) < args.max_sites and args.provider != "none":
-    for q in (f"{marque} {nom} datasheet", f"{marque} {nom} fiche technique autonomie WLTP batterie"):
-      urls += rechercher(q, args.provider, pol)
-  urls = filtrer_urls(urls, marque, args.max_sites)
-  print(f"  sites retenus : {[urlparse(u).netloc for u in urls]}")
-  pages = [p for p in (lire_page(pol, u, marque, nom, llm) for u in urls) if p]
+  manuelles = list(urls_manuelles.get(model["id"], []))
+
+  brutes = list(manuelles)
+  if len(brutes) < args.max_sites and args.provider != "none":
+    requetes = (
+        f"{marque} {nom} datasheet",
+        f"{marque} {nom} fiche technique autonomie WLTP batterie",
+        f"{marque} {nom} specifications kWh WLTP",  # requête de secours si besoin
+    )
+    for q in requetes:
+      brutes += rechercher(q, args.provider, pol)
+      # Si on a déjà un bon vivier filtré, inutile de cramer du quota sur la 3e requête
+      if len(filtrer_urls(brutes, marque, args.max_sites * 3)) >= args.max_sites * 3:
+        break
+
+  # File prioritaire : manuelles d'abord, puis candidats filtrés sans troncature prématurée
+  candidats = filtrer_urls(brutes, marque, args.max_sites * 4)
+  file_urls: List[str] = []
+  vues = set()
+  for u in manuelles + candidats:
+    cle = u.rstrip("/").lower()
+    if cle not in vues:
+      vues.add(cle)
+      file_urls.append(u)
+
+  max_pages_ok = args.max_sites
+  max_tentatives = max(args.max_sites * 3, len(manuelles) + args.max_sites)
+  pages: List[Dict[str, Any]] = []
+  sites_ok: List[str] = []
+  tentatives = 0
+
+  for u in file_urls:
+    if len(pages) >= max_pages_ok or tentatives >= max_tentatives:
+      break
+    tentatives += 1
+    page, statut = _lire_page_sure(pol, u, marque, nom, llm)
+    if page:
+      pages.append(page)
+      sites_ok.append(u)
+    else:
+      print(f"  ↪ rebond après {u} ({statut})")
+
+  # Dernier filet : si aucune page exploitable n'a été trouvée, retenter les domaines
+  # restants au-delà de max_tentatives (utile quand les 10 premiers liens sont des portails JS).
+  if not pages and len(file_urls) > max_tentatives:
+    for u in file_urls[max_tentatives:max_tentatives + args.max_sites]:
+      page, _ = _lire_page_sure(pol, u, marque, nom, llm)
+      if page:
+        pages.append(page)
+        sites_ok.append(u)
+        break
+
+  print(f"  sites retenus : {[urlparse(u).netloc for u in sites_ok]}")
+
   releves_par_variante: Dict[str, List[Dict[str, Any]]] = {v["variante_id"]: [] for v in todo}
   rejets: List[str] = []
   for p in pages:
@@ -524,17 +688,34 @@ def traiter_modele(brand, model, todo, args, pol, llm, urls_manuelles) -> Dict[s
     versions = [Version(**v) for v in p["versions"]]
     for vid, cands in rapprocher(todo, versions).items():
       for s, ver in cands:
-        releves_par_variante[vid].append({"url": p["url"], "constructeur": p["constructeur"], "ambigu": len(cands) > 1, "version": ver, "score": s})
-  out = {"sites": urls, "variantes": {}, "rejets": rejets}
+        releves_par_variante[vid].append({
+            "url": p["url"],
+            "constructeur": p["constructeur"],
+            "ambigu": len(cands) > 1,
+            "version": ver,
+            "score": s,
+        })
+
+  out = {"sites": sites_ok, "variantes": {}, "rejets": rejets}
   for v in todo:
     rel = releves_par_variante[v["variante_id"]]
     out["variantes"][v["variante_id"]] = {
-      "releves": [{"url": r["url"], "ambigu": r["ambigu"], "score": r["score"], "libelle": r["version"].libelle,
-                   **{c: getattr(r["version"], c) for c in ("batterie_utile_kwh", "puissance_kw", "wltp_km", "dc_max_kw", "charge_10_80_min")}}
-                  for r in rel],
-      "decision": consolider(rel, v["donnees_techniques"]) if rel else {}}
+        "releves": [
+            {
+                "url": r["url"],
+                "ambigu": r["ambigu"],
+                "score": r["score"],
+                "libelle": r["version"].libelle,
+                **{
+                    c: getattr(r["version"], c)
+                    for c in ("batterie_utile_kwh", "puissance_kw", "wltp_km", "dc_max_kw", "charge_10_80_min")
+                },
+            }
+            for r in rel
+        ],
+        "decision": consolider(rel, v["donnees_techniques"]) if rel else {},
+    }
   return out
-
 
 def rendre_md(rapport: Dict[str, Any]) -> str:
   L = [f"# Fiches techniques web : propositions ({rapport['date']})", ""]
