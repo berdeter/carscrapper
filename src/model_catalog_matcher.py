@@ -107,7 +107,7 @@ class ModelCatalogMatcher:
         search_target = f" {_normalize_text(listing.model)} {_normalize_text(listing.title)} "
 
         # Les alias nus (« corsa », « mokka ») désignent aussi des thermiques : on écarte les moteurs thermiques et hybrides explicites.
-        if re.search(r"puretech|bluehdi|diesel|\b1[.,][025]\s*turbo|\bhybrid(e)?\b|\b[pm]hev\b|plug-?in", f"{listing.model} {listing.title}", re.IGNORECASE):
+        if re.search(r"puretech|bluehdi|diesel|\b1[.,][025]\s*turbo|\bhybrid(e)?\b|\b[pm]hev\b|\b4xe\b|plug-?in", f"{listing.model} {listing.title}", re.IGNORECASE):
             return None
         # L'adresse d'AutoScout24 contient le carburant : « …-electrique-essence-… » est un hybride rechargeable.
         if re.search(r"[-/](essence|diesel|benzine|hybride|hybrid)[-/]", listing.url or "", re.IGNORECASE):

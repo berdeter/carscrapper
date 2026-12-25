@@ -2450,6 +2450,369 @@
               }
             }
           ]
+        },
+        {
+          "id": "renault_megane_etech",
+          "nom_canonique": "Mégane E-Tech",
+          "segment": "C",
+          "type_ev": "Variante 100% EV",
+          "alias_scraping": [
+            "megane e-tech",
+            "e-tech megane",
+            "e megane",
+            "megane electrique",
+            "megane"
+          ],
+          "variantes": [
+            {
+              "variante_id": "renault_megane_ev40_130",
+              "nom_variante": "Mégane E-Tech EV40 130 ch (40 kWh utile)",
+              "generation": "Phase 1 (2022-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 40.0,
+                "autonomie_wltp_km": 300,
+                "temps_charge_10_80_min": 30,
+                "puissance_dc_max_kw": 85,
+                "conso_wltp_theorique_kwh_100km": 13.33,
+                "puissance_charge_moyenne_10_80_kw": 56.0,
+                "puissance_moteur_kw": 96,
+                "ratio_autoroute_130": 1.42
+              },
+              "mots_cles": [
+                "ev40"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "11h27",
+                "temps_minutes": 686.6,
+                "temps_heures_decimales": 11.44,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 81.6,
+                "nb_arrets": 6,
+                "nb_etapes_raccourcies": 5,
+                "pause_supplementaire_min": 66.6,
+                "autonomie_autoroute_km": 209.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "CMF-EV (Renault-Nissan)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.42 d'après l'essai « Renault Megane e-Tech 22kW EV60 Techno Optimum Charge » (lachaineev.fr)"
+            },
+            {
+              "variante_id": "renault_megane_ev60_130",
+              "nom_variante": "Mégane E-Tech EV60 130 ch (60 kWh utile)",
+              "generation": "Phase 1 (2022-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 60.0,
+                "autonomie_wltp_km": 450,
+                "temps_charge_10_80_min": 37,
+                "puissance_dc_max_kw": 130,
+                "conso_wltp_theorique_kwh_100km": 13.33,
+                "puissance_charge_moyenne_10_80_kw": 68.1,
+                "puissance_moteur_kw": 96,
+                "ratio_autoroute_130": 1.42
+              },
+              "mots_cles": [
+                "ev60",
+                "130"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h24",
+                "temps_minutes": 624.2,
+                "temps_heures_decimales": 10.4,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 19.2,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 19.2,
+                "autonomie_autoroute_km": 313.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "CMF-EV (Renault-Nissan)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.42 d'après l'essai « Renault Megane e-Tech 22kW EV60 Techno Optimum Charge » (lachaineev.fr)"
+            },
+            {
+              "variante_id": "renault_megane_ev60_220",
+              "nom_variante": "Mégane E-Tech EV60 220 ch (60 kWh utile)",
+              "generation": "Phase 1 (2022-2026)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 60.0,
+                "autonomie_wltp_km": 450,
+                "temps_charge_10_80_min": 37,
+                "puissance_dc_max_kw": 130,
+                "conso_wltp_theorique_kwh_100km": 13.33,
+                "puissance_charge_moyenne_10_80_kw": 68.1,
+                "puissance_moteur_kw": 160,
+                "ratio_autoroute_130": 1.42
+              },
+              "mots_cles": [
+                "ev60",
+                "220"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h24",
+                "temps_minutes": 624.2,
+                "temps_heures_decimales": 10.4,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 19.2,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 19.2,
+                "autonomie_autoroute_km": 313.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "CMF-EV (Renault-Nissan)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.42 d'après l'essai « Renault Megane e-Tech 22kW EV60 Techno Optimum Charge » (lachaineev.fr)"
+            }
+          ],
+          "exiger_indice_ev": true
+        },
+        {
+          "id": "renault_scenic_etech",
+          "nom_canonique": "Scénic E-Tech",
+          "segment": "C",
+          "type_ev": "Variante 100% EV",
+          "alias_scraping": [
+            "scenic e-tech",
+            "e-tech scenic",
+            "scenic electric",
+            "scenic"
+          ],
+          "variantes": [
+            {
+              "variante_id": "renault_scenic_ev60_170",
+              "nom_variante": "Scénic E-Tech EV60 170 ch (60 kWh utile)",
+              "generation": "2024+",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 60.0,
+                "autonomie_wltp_km": 420,
+                "temps_charge_10_80_min": 37,
+                "puissance_dc_max_kw": 130,
+                "conso_wltp_theorique_kwh_100km": 14.29,
+                "puissance_charge_moyenne_10_80_kw": 68.1,
+                "puissance_moteur_kw": 125,
+                "ratio_autoroute_130": 1.56
+              },
+              "mots_cles": [
+                "ev60"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h51",
+                "temps_minutes": 651.1,
+                "temps_heures_decimales": 10.85,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 46.1,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 46.1,
+                "autonomie_autoroute_km": 266.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "CMF-EV (Renault-Nissan)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.56 d'après l'essai « Renault Scenic EV87 Iconic 7kW » (lachaineev.fr)"
+            },
+            {
+              "variante_id": "renault_scenic_ev87_220",
+              "nom_variante": "Scénic E-Tech EV87 220 ch (87 kWh utile)",
+              "generation": "2024+",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 87.0,
+                "autonomie_wltp_km": 610,
+                "temps_charge_10_80_min": 38,
+                "puissance_dc_max_kw": 150,
+                "conso_wltp_theorique_kwh_100km": 14.26,
+                "puissance_charge_moyenne_10_80_kw": 96.2,
+                "puissance_moteur_kw": 160,
+                "ratio_autoroute_130": 1.56
+              },
+              "mots_cles": [
+                "ev87"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 387.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "CMF-EV (Renault-Nissan)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.56 d'après l'essai « Renault Scenic EV87 Iconic 7kW » (lachaineev.fr)"
+            }
+          ],
+          "exiger_indice_ev": true
         }
       ]
     },
@@ -4852,6 +5215,152 @@
             }
           ],
           "exiger_indice_ev": true
+        },
+        {
+          "id": "kia_ev4",
+          "nom_canonique": "EV4 Hatchback",
+          "segment": "C",
+          "type_ev": "100% EV exclusif",
+          "alias_scraping": [
+            "ev4",
+            "ev 4"
+          ],
+          "variantes": [
+            {
+              "variante_id": "kia_ev4_58",
+              "nom_variante": "EV4 Standard (58.3 kWh utile)",
+              "generation": "2025+",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 58.3,
+                "autonomie_wltp_km": 430,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 128,
+                "conso_wltp_theorique_kwh_100km": 13.56,
+                "puissance_charge_moyenne_10_80_kw": 84.4,
+                "puissance_moteur_kw": 150,
+                "ratio_autoroute_130": 1.46
+              },
+              "mots_cles": [
+                "standard",
+                "58"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h19",
+                "temps_minutes": 618.7,
+                "temps_heures_decimales": 10.31,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 13.7,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 13.7,
+                "autonomie_autoroute_km": 291.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "E-GMP dérivée (Kia)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.46 d'après l'essai « Kia EV4 Hatchback LR GT line » (lachaineev.fr)"
+            },
+            {
+              "variante_id": "kia_ev4_81",
+              "nom_variante": "EV4 Long Range (81.4 kWh utile)",
+              "generation": "2025+",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 81.4,
+                "autonomie_wltp_km": 590,
+                "temps_charge_10_80_min": 31,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 13.8,
+                "puissance_charge_moyenne_10_80_kw": 110.3,
+                "puissance_moteur_kw": 150,
+                "ratio_autoroute_130": 1.46
+              },
+              "mots_cles": [
+                "long range",
+                "81"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 400.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "E-GMP dérivée (Kia)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.46 d'après l'essai « Kia EV4 Hatchback LR GT line » (lachaineev.fr)"
+            }
+          ]
         }
       ]
     },
@@ -6572,6 +7081,148 @@
             }
           ],
           "exiger_indice_ev": true
+        },
+        {
+          "id": "citroen_e_c4",
+          "nom_canonique": "ë-C4",
+          "segment": "C",
+          "type_ev": "Variante 100% EV",
+          "alias_scraping": [
+            "e-c4",
+            "ë-c4",
+            "c4"
+          ],
+          "variantes": [
+            {
+              "variante_id": "citroen_ec4_50",
+              "nom_variante": "ë-C4 50 kWh (45 kWh utile)",
+              "generation": "2021-2023",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 45.0,
+                "autonomie_wltp_km": 350,
+                "temps_charge_10_80_min": 30,
+                "puissance_dc_max_kw": 100,
+                "conso_wltp_theorique_kwh_100km": 12.86,
+                "puissance_charge_moyenne_10_80_kw": 63.0,
+                "puissance_moteur_kw": 100
+              },
+              "mots_cles": [
+                "136",
+                "50"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h52",
+                "temps_minutes": 652.3,
+                "temps_heures_decimales": 10.87,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 47.3,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 47.3,
+                "autonomie_autoroute_km": 235.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "CMP / eCMP (Stellantis)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
+            },
+            {
+              "variante_id": "citroen_ec4_54",
+              "nom_variante": "ë-C4 54 kWh (51 kWh utile)",
+              "generation": "2024+",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 51.0,
+                "autonomie_wltp_km": 420,
+                "temps_charge_10_80_min": 30,
+                "puissance_dc_max_kw": 100,
+                "conso_wltp_theorique_kwh_100km": 12.14,
+                "puissance_charge_moyenne_10_80_kw": 71.4,
+                "puissance_moteur_kw": 115
+              },
+              "mots_cles": [
+                "156",
+                "54"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h25",
+                "temps_minutes": 624.9,
+                "temps_heures_decimales": 10.41,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 19.9,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 19.9,
+                "autonomie_autoroute_km": 283.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "CMP / eCMP (Stellantis)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
+            }
+          ],
+          "exiger_indice_ev": true
         }
       ]
     },
@@ -6961,6 +7612,155 @@
               }
             }
           ]
+        },
+        {
+          "id": "peugeot_e_3008",
+          "nom_canonique": "e-3008",
+          "segment": "C",
+          "type_ev": "Variante 100% EV",
+          "alias_scraping": [
+            "e-3008",
+            "e 3008",
+            "3008"
+          ],
+          "variantes": [
+            {
+              "variante_id": "peugeot_e3008_73",
+              "nom_variante": "e-3008 Electric 210 (73 kWh utile)",
+              "generation": "2024+",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 73.0,
+                "autonomie_wltp_km": 525,
+                "temps_charge_10_80_min": 27,
+                "puissance_dc_max_kw": 160,
+                "conso_wltp_theorique_kwh_100km": 13.9,
+                "puissance_charge_moyenne_10_80_kw": 113.6,
+                "puissance_moteur_kw": 157,
+                "ratio_autoroute_130": 1.52
+              },
+              "mots_cles": [
+                "210",
+                "73"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 342.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "STLA Medium (Stellantis)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.52 d'après l'essai « Peugeot e3008 Allure » (lachaineev.fr)"
+            },
+            {
+              "variante_id": "peugeot_e3008_98",
+              "nom_variante": "e-3008 Long Range 230 (96.9 kWh utile / 98 kWh)",
+              "generation": "2025+",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 96.9,
+                "autonomie_wltp_km": 700,
+                "temps_charge_10_80_min": 30,
+                "puissance_dc_max_kw": 160,
+                "conso_wltp_theorique_kwh_100km": 13.84,
+                "puissance_charge_moyenne_10_80_kw": 135.7,
+                "puissance_moteur_kw": 170,
+                "ratio_autoroute_130": 1.52
+              },
+              "mots_cles": [
+                "long range",
+                "230",
+                "98"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 456.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "STLA Medium (Stellantis)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "absent",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.52 d'après l'essai « Peugeot e3008 Allure » (lachaineev.fr)"
+            }
+          ],
+          "exiger_indice_ev": true
         }
       ]
     },
@@ -8460,6 +9260,396 @@
                 "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Cohérent avec l’existant : pompe à chaleur présente, pack froid (sièges et volant chauffants) en option selon marché/finition, et préconditionnement batterie lié à Google Maps dès Advance (à garder en selon_finition sur 40 kWh Engage/Advance).",
                 "remarque": "PAC de série dès Engage, sièges et volant chauffants seulement sur Evolve : automobile-propre.com, nissan.co.uk, topgear.com (vérifié par Claude le 05/12/2026) | préconditionnement de série selon automobile-propre.com, mais autoexpress.co.uk écrit l'inverse : confiance faible (vérifié par Claude le 05/12/2026)"
               }
+            }
+          ]
+        },
+        {
+          "id": "nissan_leaf",
+          "nom_canonique": "Leaf",
+          "segment": "C",
+          "type_ev": "100% EV exclusif",
+          "alias_scraping": [
+            "leaf"
+          ],
+          "variantes": [
+            {
+              "variante_id": "nissan_leaf_24",
+              "nom_variante": "Leaf 24 kWh (21 kWh utile / 24 kWh)",
+              "generation": "Leaf I (2011-2016)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 21.0,
+                "autonomie_wltp_km": 160,
+                "temps_charge_10_80_min": 45,
+                "puissance_dc_max_kw": 50,
+                "conso_wltp_theorique_kwh_100km": 13.12,
+                "puissance_charge_moyenne_10_80_kw": 19.6,
+                "puissance_moteur_kw": 80
+              },
+              "mots_cles": [
+                "24"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "16h52",
+                "temps_minutes": 1012.4,
+                "temps_heures_decimales": 16.87,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 407.4,
+                "nb_arrets": 11,
+                "nb_etapes_raccourcies": 11,
+                "pause_supplementaire_min": 317.4,
+                "autonomie_autoroute_km": 108.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "CMF-EV (Renault-Nissan)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
+            },
+            {
+              "variante_id": "nissan_leaf_30",
+              "nom_variante": "Leaf 30 kWh (27 kWh utile / 30 kWh)",
+              "generation": "Leaf I (2016-2018)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 27.0,
+                "autonomie_wltp_km": 199,
+                "temps_charge_10_80_min": 40,
+                "puissance_dc_max_kw": 50,
+                "conso_wltp_theorique_kwh_100km": 13.57,
+                "puissance_charge_moyenne_10_80_kw": 28.3,
+                "puissance_moteur_kw": 80
+              },
+              "mots_cles": [
+                "30"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "14h22",
+                "temps_minutes": 861.8,
+                "temps_heures_decimales": 14.36,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 256.8,
+                "nb_arrets": 9,
+                "nb_etapes_raccourcies": 9,
+                "pause_supplementaire_min": 196.8,
+                "autonomie_autoroute_km": 134.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "CMF-EV (Renault-Nissan)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
+            },
+            {
+              "variante_id": "nissan_leaf_40",
+              "nom_variante": "Leaf 40 kWh (39 kWh utile)",
+              "generation": "Leaf II (2018-2025)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 39.0,
+                "autonomie_wltp_km": 270,
+                "temps_charge_10_80_min": 40,
+                "puissance_dc_max_kw": 50,
+                "conso_wltp_theorique_kwh_100km": 14.44,
+                "puissance_charge_moyenne_10_80_kw": 40.9,
+                "puissance_moteur_kw": 110
+              },
+              "mots_cles": [
+                "40"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "12h32",
+                "temps_minutes": 751.6,
+                "temps_heures_decimales": 12.53,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 146.6,
+                "nb_arrets": 6,
+                "nb_etapes_raccourcies": 5,
+                "pause_supplementaire_min": 131.6,
+                "autonomie_autoroute_km": 182.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "CMF-EV (Renault-Nissan)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
+            },
+            {
+              "variante_id": "nissan_leaf_62",
+              "nom_variante": "Leaf e+ 62 kWh (59 kWh utile)",
+              "generation": "Leaf II (2019-2025)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 59.0,
+                "autonomie_wltp_km": 385,
+                "temps_charge_10_80_min": 45,
+                "puissance_dc_max_kw": 100,
+                "conso_wltp_theorique_kwh_100km": 15.32,
+                "puissance_charge_moyenne_10_80_kw": 55.1,
+                "puissance_moteur_kw": 160
+              },
+              "mots_cles": [
+                "62",
+                "e+"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "11h20",
+                "temps_minutes": 680.4,
+                "temps_heures_decimales": 11.34,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 75.4,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 75.4,
+                "autonomie_autoroute_km": 259.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "CMF-EV (Renault-Nissan)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
+            },
+            {
+              "variante_id": "nissan_leaf3_52",
+              "nom_variante": "Leaf 52 kWh",
+              "generation": "Leaf III (2026+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 52.0,
+                "autonomie_wltp_km": 456,
+                "temps_charge_10_80_min": 30,
+                "puissance_dc_max_kw": 105,
+                "conso_wltp_theorique_kwh_100km": 11.4,
+                "puissance_charge_moyenne_10_80_kw": 72.8,
+                "puissance_moteur_kw": 130
+              },
+              "mots_cles": [
+                "52"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h14",
+                "temps_minutes": 614.1,
+                "temps_heures_decimales": 10.24,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 9.1,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 9.1,
+                "autonomie_autoroute_km": 307.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "CMF-EV (Renault-Nissan)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
+            },
+            {
+              "variante_id": "nissan_leaf3_75",
+              "nom_variante": "Leaf 75 kWh",
+              "generation": "Leaf III (2026+)",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 75.0,
+                "autonomie_wltp_km": 622,
+                "temps_charge_10_80_min": 35,
+                "puissance_dc_max_kw": 150,
+                "conso_wltp_theorique_kwh_100km": 12.06,
+                "puissance_charge_moyenne_10_80_kw": 90.0,
+                "puissance_moteur_kw": 160
+              },
+              "mots_cles": [
+                "75"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 418.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "CMF-EV (Renault-Nissan)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
             }
           ]
         }
@@ -11893,6 +13083,613 @@
                 "date": "21/12/2026",
                 "champs_verifies": "batterie utile 60.5 kWh, WLTP 420 km, DC 110 kW, 10-80 % en 36 min, PAC de série, préconditionnement impossible"
               }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "marque_id": "mg",
+      "marque_nom": "MG",
+      "feeling_marque": 44.7,
+      "modeles": [
+        {
+          "id": "mg_mg4",
+          "nom_canonique": "MG4",
+          "segment": "C",
+          "type_ev": "100% EV exclusif",
+          "alias_scraping": [
+            "mg4",
+            "mg 4"
+          ],
+          "variantes": [
+            {
+              "variante_id": "mg_mg4_standard_51",
+              "nom_variante": "MG4 Standard Range (49.9 kWh utile / 51 kWh)",
+              "generation": "2022-2025",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 49.9,
+                "autonomie_wltp_km": 350,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 117,
+                "conso_wltp_theorique_kwh_100km": 14.26,
+                "puissance_charge_moyenne_10_80_kw": 80.6,
+                "puissance_moteur_kw": 125,
+                "ratio_autoroute_130": 1.63
+              },
+              "mots_cles": [
+                "standard",
+                "comfort"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h55",
+                "temps_minutes": 655.0,
+                "temps_heures_decimales": 10.92,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 50.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 4,
+                "pause_supplementaire_min": 50.0,
+                "autonomie_autoroute_km": 212.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "MSP (SAIC)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.63 d'après l'essai « MG 4 Luxury » (lachaineev.fr)"
+            },
+            {
+              "variante_id": "mg_mg4_lr_64",
+              "nom_variante": "MG4 Long Range (61.7 kWh utile / 64 kWh)",
+              "generation": "2022-2026",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 61.7,
+                "autonomie_wltp_km": 435,
+                "temps_charge_10_80_min": 35,
+                "puissance_dc_max_kw": 135,
+                "conso_wltp_theorique_kwh_100km": 14.18,
+                "puissance_charge_moyenne_10_80_kw": 74.0,
+                "puissance_moteur_kw": 150,
+                "ratio_autoroute_130": 1.63
+              },
+              "mots_cles": [
+                "long range",
+                "luxury"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h47",
+                "temps_minutes": 647.4,
+                "temps_heures_decimales": 10.79,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 42.4,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 42.4,
+                "autonomie_autoroute_km": 264.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "MSP (SAIC)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.63 d'après l'essai « MG 4 Luxury » (lachaineev.fr)"
+            },
+            {
+              "variante_id": "mg_mg4_er_77",
+              "nom_variante": "MG4 Extended Range (74.4 kWh utile / 77 kWh)",
+              "generation": "2023-2026",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 74.4,
+                "autonomie_wltp_km": 520,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 144,
+                "conso_wltp_theorique_kwh_100km": 14.31,
+                "puissance_charge_moyenne_10_80_kw": 120.2,
+                "puissance_moteur_kw": 180,
+                "ratio_autoroute_130": 1.63
+              },
+              "mots_cles": [
+                "extended",
+                "77"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.3,
+                "temps_heures_decimales": 10.09,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.3,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.3,
+                "autonomie_autoroute_km": 315.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "MSP (SAIC)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.63 d'après l'essai « MG 4 Luxury » (lachaineev.fr)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "marque_id": "volvo",
+      "marque_nom": "Volvo",
+      "feeling_marque": 75.5,
+      "modeles": [
+        {
+          "id": "volvo_xc40_ex40",
+          "nom_canonique": "XC40 Recharge / EX40",
+          "segment": "C",
+          "type_ev": "Variante 100% EV",
+          "alias_scraping": [
+            "xc40 recharge",
+            "xc40",
+            "ex40"
+          ],
+          "variantes": [
+            {
+              "variante_id": "volvo_xc40_single_67",
+              "nom_variante": "XC40 Recharge Single Motor (67 kWh utile)",
+              "generation": "2022-2024",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 67.0,
+                "autonomie_wltp_km": 400,
+                "temps_charge_10_80_min": 31,
+                "puissance_dc_max_kw": 150,
+                "conso_wltp_theorique_kwh_100km": 16.75,
+                "puissance_charge_moyenne_10_80_kw": 90.8,
+                "puissance_moteur_kw": 175,
+                "ratio_autoroute_130": 1.47
+              },
+              "mots_cles": [
+                "single",
+                "fwd"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h34",
+                "temps_minutes": 634.2,
+                "temps_heures_decimales": 10.57,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 29.2,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 29.2,
+                "autonomie_autoroute_km": 269.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "CMA (Volvo/Geely)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.47 d'après l'essai « Volvo XC40 Recharge FWD Pro » (lachaineev.fr)"
+            },
+            {
+              "variante_id": "volvo_xc40_twin_75",
+              "nom_variante": "XC40 Recharge Twin (75 kWh utile / 78 kWh)",
+              "generation": "2020-2024",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 75.0,
+                "autonomie_wltp_km": 418,
+                "temps_charge_10_80_min": 33,
+                "puissance_dc_max_kw": 150,
+                "conso_wltp_theorique_kwh_100km": 17.94,
+                "puissance_charge_moyenne_10_80_kw": 95.5,
+                "puissance_moteur_kw": 300,
+                "ratio_autoroute_130": 1.47
+              },
+              "mots_cles": [
+                "twin",
+                "p8",
+                "awd"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h32",
+                "temps_minutes": 632.4,
+                "temps_heures_decimales": 10.54,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 27.4,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 27.4,
+                "autonomie_autoroute_km": 281.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "CMA (Volvo/Geely)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.47 d'après l'essai « Volvo XC40 Recharge FWD Pro » (lachaineev.fr)"
+            },
+            {
+              "variante_id": "volvo_ex40_single_79",
+              "nom_variante": "EX40 Single Motor Extended Range (79 kWh utile / 82 kWh)",
+              "generation": "2024+",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 79.0,
+                "autonomie_wltp_km": 580,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 175,
+                "conso_wltp_theorique_kwh_100km": 13.62,
+                "puissance_charge_moyenne_10_80_kw": 118.5,
+                "puissance_moteur_kw": 185,
+                "ratio_autoroute_130": 1.47
+              },
+              "mots_cles": [
+                "single",
+                "extended"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 390.0
+              },
+              "plateforme": {
+                "type": "multi_energie",
+                "nom": "CMA (Volvo/Geely)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.47 d'après l'essai « Volvo XC40 Recharge FWD Pro » (lachaineev.fr)"
+            }
+          ],
+          "exiger_indice_ev": true
+        }
+      ]
+    },
+    {
+      "marque_id": "jeep",
+      "marque_nom": "Jeep",
+      "feeling_marque": 51.2,
+      "modeles": [
+        {
+          "id": "jeep_compass_ev",
+          "nom_canonique": "Compass Electric",
+          "segment": "C",
+          "type_ev": "Variante 100% EV",
+          "alias_scraping": [
+            "compass"
+          ],
+          "variantes": [
+            {
+              "variante_id": "jeep_compass_ev_73",
+              "nom_variante": "Compass Electric 213 ch (73 kWh utile)",
+              "generation": "2026+",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 73.0,
+                "autonomie_wltp_km": 500,
+                "temps_charge_10_80_min": 27,
+                "puissance_dc_max_kw": 160,
+                "conso_wltp_theorique_kwh_100km": 14.6,
+                "puissance_charge_moyenne_10_80_kw": 113.6,
+                "puissance_moteur_kw": 157
+              },
+              "mots_cles": [
+                "electric",
+                "213"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 336.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "STLA Medium (Stellantis)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
+            }
+          ],
+          "exiger_indice_ev": true
+        }
+      ]
+    },
+    {
+      "marque_id": "leapmotor",
+      "marque_nom": "Leapmotor",
+      "feeling_marque": 51.3,
+      "modeles": [
+        {
+          "id": "leapmotor_b10",
+          "nom_canonique": "B10",
+          "segment": "C",
+          "type_ev": "100% EV exclusif",
+          "alias_scraping": [
+            "b10"
+          ],
+          "variantes": [
+            {
+              "variante_id": "leapmotor_b10_67",
+              "nom_variante": "B10 (67.1 kWh utile)",
+              "generation": "2025+",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 67.1,
+                "autonomie_wltp_km": 435,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 168,
+                "conso_wltp_theorique_kwh_100km": 15.43,
+                "puissance_charge_moyenne_10_80_kw": 108.4,
+                "puissance_moteur_kw": 160,
+                "ratio_autoroute_130": 1.47
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h12",
+                "temps_minutes": 612.4,
+                "temps_heures_decimales": 10.21,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 7.4,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 7.4,
+                "autonomie_autoroute_km": 293.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "LEAP 3.5 (Leapmotor)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "LFP",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "serie",
+                  "confiance": "moyenne"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "selon_finition",
+                  "confiance": "moyenne"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+              },
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.47 d'après l'essai « Leap Motor B10 67kWh » (lachaineev.fr)"
             }
           ]
         }
