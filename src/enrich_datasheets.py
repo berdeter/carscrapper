@@ -273,16 +273,23 @@ def rechercher(requete: str, provider: str, pol: Politesse) -> List[str]:
     return []
   pol.attendre("search")
   try:
+    #solutions alternatives à étudier : Tavily, TinySearch, Firecrawl, Exa
+
     if provider == "brave" and os.environ.get("BRAVE_API_KEY"):
+      #1000 requêtes gratuites par mois mais obligation d'encoder des données bancaires. Je préfère ne pas le faire pour un usage personnel.
       r = pol.session.get("https://api.search.brave.com/res/v1/web/search", params={"q": requete, "count": 10},
                           headers={"X-Subscription-Token": os.environ["BRAVE_API_KEY"], "Accept": "application/json"}, timeout=30)
       urls = [x["url"] for x in r.json().get("web", {}).get("results", [])]
     elif provider == "google" and os.environ.get("GOOGLE_API_KEY") and os.environ.get("GOOGLE_CSE_ID"):
+      #Depuis 2025, l’API Custom Search JSON API est fermée aux nouveaux clients et les utilisateurs existants doivent migrer vers une alternative (ex. Vertex AI Search) avant le 1er janvier 2027
+      #==> cette api est morte.
       r = pol.session.get("https://www.googleapis.com/customsearch/v1", params={"key": os.environ["GOOGLE_API_KEY"],
                           "cx": os.environ["GOOGLE_CSE_ID"], "q": requete, "num": 10}, timeout=30)
       urls = [x["link"] for x in r.json().get("items", [])]
     else:
       r = pol.session.get("https://html.duckduckgo.com/html/", params={"q": requete}, timeout=30)
+      #problem here: the result includes "<div class="anomaly-modal__title">Unfortunately, bots use DuckDuckGo too.</div><div class="anomaly-modal__description">Please complete the following challenge to confirm this search was made by a human.</div>"
+      #==> ce que Claude a proposé n'est pas un appel API mais un simple GET HTML, donc il peut être bloqué par DuckDuckGo. Il faudrait utiliser l'API Brave ou Google si possible.
       soup = BeautifulSoup(r.text, "html.parser")
       urls = [decoder_ddg(a["href"]) for a in soup.select("a.result__a") if a.get("href")]
       if not urls:
