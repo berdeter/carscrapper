@@ -129,7 +129,7 @@ class ModelCatalogMatcher:
 
         # Modèles vendus aussi en thermique ou hybride (Niro, C5 Aircross) : il faut un indice d'électrique.
         if matched_model.get("exiger_indice_ev") and not listing.battery_kwh and not re.search(
-                r"[eë]-?(niro|c5)|[eé]lectri|\bev\b|\bbev\b", f"{listing.model} {listing.title} {listing.url or ''}", re.IGNORECASE):
+                r"[eë][- ]?(niro|c5|c4|megane|scenic|3008)|e[- ]?tech|[eé]lectri|\bev\d{0,3}\b|\bbev\b", f"{listing.model} {listing.title} {listing.url or ''}", re.IGNORECASE):
             return None
 
         # Le matcher identifie la marque et le modèle, rien de plus : la variante est résolue par le

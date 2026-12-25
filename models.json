@@ -131,6 +131,12 @@
                 },
                 "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Siège et volant chauffants selon finition (fiches équipements officielles Dacia Belgique (fr.dacia.be))",
                 "remarque": "préclimatisation via My Dacia selon finition (connectivité absente sur certaines Spring, forum automobile-propre ; Journey seulement sur la Spring 2026), contrairement à Gemini (vérifié par Claude le 05/12/2026)"
+              },
+              "verification_donnees": {
+                "source": "https://www.lachaineev.fr/voiture/dacia-spring",
+                "date": "24/12/2026",
+                "source_type": "La Chaîne EV (essai)",
+                "champs_verifies": "batterie utile 27.4 kWh et WLTP 230 km recoupés avec l'essai « Dacia Spring Business » ; consommation autoroute mesurée 22.8 kWh/100 km"
               }
             }
           ]
@@ -2126,6 +2132,12 @@
                   "confiance": "moyenne"
                 },
                 "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+              },
+              "verification_donnees": {
+                "source": "https://www.lachaineev.fr/voiture/renault-zoe-r110",
+                "date": "24/12/2026",
+                "source_type": "La Chaîne EV (essai)",
+                "champs_verifies": "batterie utile 52.0 kWh et WLTP 390 km recoupés avec l'essai « Renault Zoe R110 Business » ; consommation autoroute mesurée 18.8 kWh/100 km"
               }
             }
           ]
@@ -2809,7 +2821,13 @@
                 },
                 "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.56 d'après l'essai « Renault Scenic EV87 Iconic 7kW » (lachaineev.fr)"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.56 d'après l'essai « Renault Scenic EV87 Iconic 7kW » (lachaineev.fr)",
+              "verification_donnees": {
+                "source": "https://www.lachaineev.fr/voiture/renault-scenic-ev87",
+                "date": "24/12/2026",
+                "source_type": "La Chaîne EV (essai)",
+                "champs_verifies": "batterie utile 87.0 kWh et WLTP 606 km recoupés avec l'essai « Renault Scenic EV87 Iconic » ; consommation autoroute mesurée 22.3 kWh/100 km"
+              }
             }
           ],
           "exiger_indice_ev": true
@@ -2899,6 +2917,12 @@
                   "valeur": "inconnu"
                 },
                 "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard"
+              },
+              "verification_donnees": {
+                "source": "https://www.lachaineev.fr/voiture/volkswagen-eup",
+                "date": "24/12/2026",
+                "source_type": "La Chaîne EV (essai)",
+                "champs_verifies": "batterie utile 32.3 kWh et WLTP 258 km recoupés avec l'essai « Volkswagen e-up! 2.0 » ; consommation autoroute mesurée 17.1 kWh/100 km"
               }
             }
           ]
@@ -5146,7 +5170,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://www.lachaineev.fr/voiture/kia-eniro",
+                "date": "24/12/2026",
+                "source_type": "La Chaîne EV (essai)",
+                "champs_verifies": "batterie utile 64.0 kWh et WLTP 455 km recoupés avec l'essai « Kia e-Niro 2022 64 kWh Active » ; consommation autoroute mesurée 20.2 kWh/100 km"
+              }
             },
             {
               "variante_id": "kia_niro_ev_648",
@@ -5358,7 +5388,13 @@
                 },
                 "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.46 d'après l'essai « Kia EV4 Hatchback LR GT line » (lachaineev.fr)"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.46 d'après l'essai « Kia EV4 Hatchback LR GT line » (lachaineev.fr)",
+              "verification_donnees": {
+                "source": "https://www.lachaineev.fr/voiture/kia-ev4-hatchback-lr",
+                "date": "24/12/2026",
+                "source_type": "La Chaîne EV (essai)",
+                "champs_verifies": "batterie utile 81.4 kWh et WLTP 584 km recoupés avec l'essai « Kia EV4 Hatchback LR GT line » ; consommation autoroute mesurée 20.2 kWh/100 km"
+              }
             }
           ]
         }
@@ -5594,6 +5630,12 @@
                   "valeur": "inconnu"
                 },
                 "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Pompe à chaleur & chauffage batterie : communiqué officiel Hyundai Europe (hyundai.news) confirmant la présence d’une pompe à chaleur et d’un mode Hiver / réchauffeur de batterie sur Kona Electric (à affiner par génération/finition pour serie vs selon_finition)"
+              },
+              "verification_donnees": {
+                "source": "https://www.lachaineev.fr/voiture/hyundai-kona-64",
+                "date": "24/12/2026",
+                "source_type": "La Chaîne EV (essai)",
+                "champs_verifies": "batterie utile 64.0 kWh et WLTP 484 km recoupés avec l'essai « Hyundai Kona 64 Intuitive 2021 » ; consommation autoroute mesurée 19.1 kWh/100 km"
               }
             },
             {
@@ -5929,6 +5971,12 @@
                 },
                 "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : à vérifier par Bernard",
                 "remarque": "PAC seulement à partir de la finition Vision (absente sur Select / Trend / N Line) : automobile-propre.com, caroom.fr ; absente du rapport Gemini (vérifié par Claude le 05/12/2026)"
+              },
+              "verification_donnees": {
+                "source": "https://www.lachaineev.fr/voiture/hyundai-ioniq-3-61kwh",
+                "date": "24/12/2026",
+                "source_type": "La Chaîne EV (essai)",
+                "champs_verifies": "batterie utile 61.0 kWh et WLTP 497 km recoupés avec l'essai « Hyundai Ioniq 3 61 kWh Vision » ; consommation autoroute mesurée 19.3 kWh/100 km"
               }
             }
           ]
@@ -7689,7 +7737,13 @@
                 },
                 "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.52 d'après l'essai « Peugeot e3008 Allure » (lachaineev.fr)"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.52 d'après l'essai « Peugeot e3008 Allure » (lachaineev.fr)",
+              "verification_donnees": {
+                "source": "https://www.lachaineev.fr/voiture/peugeot-e3008",
+                "date": "24/12/2026",
+                "source_type": "La Chaîne EV (essai)",
+                "champs_verifies": "batterie utile 73.0 kWh et WLTP 529 km recoupés avec l'essai « Peugeot e-3008 Allure » ; consommation autoroute mesurée 21.1 kWh/100 km"
+              }
             },
             {
               "variante_id": "peugeot_e3008_98",
@@ -10345,6 +10399,12 @@
                   "valeur": "inconnu"
                 },
                 "source": "ajouté par Claude (05/12/2026) de mémoire, sans vérification : Chimies LFP (37 kWh) et NMC (52 kWh) cohérentes ; pompe_a_chaleur à passer de inconnu à selon_finition (option) et preconditionnement_batterie lié à la navigation (à vérifier selon millésime/marché)."
+              },
+              "verification_donnees": {
+                "source": "https://www.lachaineev.fr/voiture/cupra-raval-25kwh",
+                "date": "24/12/2026",
+                "source_type": "La Chaîne EV (essai)",
+                "champs_verifies": "batterie utile 51.7 kWh et WLTP 438 km recoupés avec l'essai « Cupra Raval Endurance 19p » ; consommation autoroute mesurée 18.8 kWh/100 km"
               }
             }
           ]
@@ -13235,7 +13295,13 @@
                 },
                 "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.63 d'après l'essai « MG 4 Luxury » (lachaineev.fr)"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.63 d'après l'essai « MG 4 Luxury » (lachaineev.fr)",
+              "verification_donnees": {
+                "source": "https://www.lachaineev.fr/voiture/mg-4",
+                "date": "24/12/2026",
+                "source_type": "La Chaîne EV (essai)",
+                "champs_verifies": "batterie utile 61.7 kWh et WLTP 435 km recoupés avec l'essai « MG MG4 Luxury » ; consommation autoroute mesurée 23.1 kWh/100 km"
+              }
             },
             {
               "variante_id": "mg_mg4_er_77",
@@ -13389,7 +13455,13 @@
                 },
                 "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.47 d'après l'essai « Volvo XC40 Recharge FWD Pro » (lachaineev.fr)"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.47 d'après l'essai « Volvo XC40 Recharge FWD Pro » (lachaineev.fr)",
+              "verification_donnees": {
+                "source": "https://www.lachaineev.fr/voiture/volvo-xc40-recharge-fwd",
+                "date": "24/12/2026",
+                "source_type": "La Chaîne EV (essai)",
+                "champs_verifies": "batterie utile 67.0 kWh et WLTP 400 km recoupés avec l'essai « Volvo XC40 Recharge FWD Pro » ; consommation autoroute mesurée 24.6 kWh/100 km"
+              }
             },
             {
               "variante_id": "volvo_xc40_twin_75",
@@ -13689,7 +13761,13 @@
                 },
                 "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.47 d'après l'essai « Leap Motor B10 67kWh » (lachaineev.fr)"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.47 d'après l'essai « Leap Motor B10 67kWh » (lachaineev.fr)",
+              "verification_donnees": {
+                "source": "https://www.lachaineev.fr/voiture/leap-motor-b10-67kwh",
+                "date": "24/12/2026",
+                "source_type": "La Chaîne EV (essai)",
+                "champs_verifies": "batterie utile 67.1 kWh et WLTP 435 km recoupés avec l'essai « Leapmotor B10 67 kWh » ; consommation autoroute mesurée 22.6 kWh/100 km"
+              }
             }
           ]
         }

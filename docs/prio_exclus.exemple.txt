@@ -1,0 +1,31 @@
+# A copier dans data/prio_exclus.txt : familles hors périmètre (segment D ou plus), une par ligne, minuscules sans accents
+audi q6 e
+audi q6 sportback
+audi sq6 e
+audi a6 avant
+audi a6 sportback
+audi e tron
+audi q8 e
+audi rs e
+tesla model 3
+tesla model y
+tesla model s
+tesla model x
+volkswagen id 7
+volkswagen id buzz
+bmw ix
+bmw i4
+bmw ix3
+bmw i5
+bmw i7
+mercedes benz eqe
+mercedes benz eqs
+mercedes benz eqc
+mercedes benz cla
+porsche taycan
+ford mustang
+polestar polestar
+hyundai ioniq 5
+hyundai ioniq 6
+kia ev6
+kia ev9
