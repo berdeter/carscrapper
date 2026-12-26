@@ -5,7 +5,7 @@ from typing import Any, Dict, List, Optional
 
 @dataclass
 class CarListing:
-  """Mod��le de donnǸes unifiǸ enrichi pour l'aide �� la dǸcision."""
+  """Modèle de données unifié enrichi pour l'aide à la décision."""
 
   source: str
   title: str

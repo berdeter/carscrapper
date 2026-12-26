@@ -173,6 +173,7 @@ class AutoscoutScraper(CarScraperBase):
         prices = item.get("prices") or {}
         tracking = item.get("tracking") or {}
         price_obj = item.get("price")
+        seller_type = str((item.get("seller") or {}).get("type") or "").strip() or None
 
         price_val = (
             (prices.get("tracking") or {}).get("price")
@@ -209,6 +210,7 @@ class AutoscoutScraper(CarScraperBase):
             year=year,
             battery_kwh=url_batt,
             power_hp=_to_int(hp),
+            seller_type=seller_type,
             url=car_url,
         )
 
@@ -223,6 +225,16 @@ class AutoscoutScraper(CarScraperBase):
             raise DetailsFetchError(f"HTTP {resp.status_code}")
         soup = BeautifulSoup(resp.text, "html.parser")
         page_text = soup.get_text(" ", strip=True)
+        if not car.seller_type:
+            next_data = soup.find("script", id="__NEXT_DATA__")
+            if next_data and next_data.string:
+                try:
+                    details = json.loads(next_data.string).get("props", {}).get("pageProps", {}).get("listingDetails") or {}
+                    seller_type = (details.get("seller") or {}).get("type")
+                    if seller_type:
+                        car.seller_type = str(seller_type).strip()
+                except (ValueError, AttributeError):
+                    pass
         if not car.price:
             og_price = soup.find("meta", property=re.compile(r"price:amount|product:price:amount"))
             if og_price and og_price.get("content"):
