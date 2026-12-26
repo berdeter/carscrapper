@@ -2,7 +2,7 @@
 
 Chaîne de traitement, pensée pour tourner la nuit avec de fortes temporisations :
   1. Pour chaque modèle ayant des variantes non sourcées : on cherche « <marque> <modèle> datasheet » (et « fiche technique »)
-     via un moteur de recherche (DuckDuckGo en HTML, ou l'API Brave / Google CSE si une clé est fournie), et/ou on lit les
+     via l'API Tavily (TAVILY_API_KEY), et/ou on lit les
      adresses que vous avez notées dans data/datasheet_urls.json  {"id_modele": ["https://…", …]}.
   2. Chaque page est téléchargée poliment (robots.txt, délai aléatoire par domaine, plafond journalier, mise en cache,
      arrêt du domaine au premier refus), convertie en Markdown (tableaux conservés).
@@ -19,8 +19,8 @@ Usage
   python src/enrich_datasheets.py --models audi_q4_etron --limit 1            # essai sur un modèle
   python src/enrich_datasheets.py --segment C --delay-min 30 --delay-max 90    # nuit complète
   python src/enrich_datasheets.py --apply                                      # écrit les valeurs confirmées
-  python src/enrich_datasheets.py --provider brave|google|ddg|none ; --selftest
-Variables d'environnement : BRAVE_API_KEY, GOOGLE_API_KEY + GOOGLE_CSE_ID, OLLAMA_BASE_URL, CARSCRAPPER_DATASHEET_MODEL.
+  python src/enrich_datasheets.py --selftest
+Variables d'environnement : TAVILY_API_KEY, OLLAMA_BASE_URL, CARSCRAPPER_DATASHEET_MODEL.
 """
 import argparse
 import copy
@@ -39,7 +39,7 @@ import urllib.robotparser
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Literal, Optional, Tuple
-from urllib.parse import parse_qs, quote_plus, unquote, urlparse
+from urllib.parse import urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -261,112 +261,31 @@ class QuotaAtteint(Exception):
   pass
 
 
-def decoder_ddg(href: str) -> str:
-  if "uddg=" in href:
-    return unquote(parse_qs(urlparse(href if href.startswith("http") else "https:" + href).query).get("uddg", [""])[0])
-  return href
-
-
-def rechercher(requete: str, provider: str, pol: Politesse) -> List[str]:
-  """Adresses de résultats.
-
-  Ordre par défaut ('auto' / inconnu) : Tavily -> SearXNG -> Brave -> 'none'.
-  DuckDuckGo HTML est retiré du flux principal (blocage anti-bot fréquent).
-  """
-  if provider == "none":
+def rechercher(requete: str, pol: Politesse) -> List[str]:
+  """Adresses de résultats via l'API Tavily (TAVILY_API_KEY)."""
+  tavily_key = os.environ.get("TAVILY_API_KEY")
+  if not tavily_key:
+    print("   ⚠️ TAVILY_API_KEY absente : utilisez data/datasheet_urls.json")
     return []
 
-  tavily_key = os.environ.get("TAVILY_API_KEY")
-  searxng_url = os.environ.get("SEARXNG_URL")  # ex. http://localhost:8080
-  brave_key = os.environ.get("BRAVE_API_KEY")
-
-  order = (
-      ["tavily", "searxng", "brave"]
-      if provider in ("auto", "ddg", "duckduckgo", "")
-      else [provider]
-  )
-
   pol.attendre("search")
-  urls: List[str] = []
   try:
-    for p in order:
-      if p == "tavily" and tavily_key:
-        r = pol.session.post(
-            "https://api.tavily.com/search",
-            json={"query": requete, "max_results": 10, "search_depth": "basic"},
-            headers={
-                "Authorization": f"Bearer {tavily_key}",
-                "Content-Type": "application/json",
-            },
-            timeout=30,
-        )
-        r.raise_for_status()
-        urls = [x["url"] for x in r.json().get("results", []) if x.get("url")]
-        break
-
-      if p == "searxng" and searxng_url:
-        base = searxng_url.rstrip("/")
-        r = pol.session.get(
-            f"{base}/search",
-            params={"q": requete, "format": "json"},
-            timeout=30,
-        )
-        r.raise_for_status()
-        data = r.json()
-        urls = [
-            x["url"]
-            for x in data.get("results", [])[:10]
-            if x.get("url")
-        ]
-        break
-
-      if p == "brave" and brave_key:
-        # 1000 req/mois gratuites, mais carte bancaire requise à l'activation.
-        r = pol.session.get(
-            "https://api.search.brave.com/res/v1/web/search",
-            params={"q": requete, "count": 10},
-            headers={
-                "X-Subscription-Token": brave_key,
-                "Accept": "application/json",
-            },
-            timeout=30,
-        )
-        r.raise_for_status()
-        urls = [
-            x["url"]
-            for x in r.json().get("web", {}).get("results", [])
-            if x.get("url")
-        ]
-        break
-
-      if p == "google" and os.environ.get("GOOGLE_API_KEY") and os.environ.get("GOOGLE_CSE_ID"):
-        # Custom Search JSON API : fermée aux nouveaux clients / migration avant le 1er janv. 2027.
-        r = pol.session.get(
-            "https://www.googleapis.com/customsearch/v1",
-            params={
-                "key": os.environ["GOOGLE_API_KEY"],
-                "cx": os.environ["GOOGLE_CSE_ID"],
-                "q": requete,
-                "num": 10,
-            },
-            timeout=30,
-        )
-        r.raise_for_status()
-        urls = [x["link"] for x in r.json().get("items", []) if x.get("link")]
-        break
-    else:
-      print(
-          "   ⚠️ Aucun fournisseur de recherche configuré "
-          "(définissez TAVILY_API_KEY ou SEARXNG_URL, ou utilisez data/datasheet_urls.json)"
-      )
-      return []
-
+    r = pol.session.post(
+        "https://api.tavily.com/search",
+        json={"query": requete, "max_results": 10, "search_depth": "basic"},
+        headers={
+            "Authorization": f"Bearer {tavily_key}",
+            "Content-Type": "application/json",
+        },
+        timeout=30,
+    )
+    r.raise_for_status()
+    return [x["url"] for x in r.json().get("results", []) if x.get("url")]
   except (requests.RequestException, ValueError, KeyError) as e:
     print(f"   ⚠️ recherche « {requete} » : {e}")
     return []
   finally:
     pol.last["search"] = now()
-  return urls
 
 
 
@@ -630,14 +549,14 @@ def traiter_modele(brand, model, todo, args, pol, llm, urls_manuelles) -> Dict[s
   manuelles = list(urls_manuelles.get(model["id"], []))
 
   brutes = list(manuelles)
-  if len(brutes) < args.max_sites and args.provider != "none":
+  if len(brutes) < args.max_sites:
     requetes = (
         f"{marque} {nom} datasheet",
         f"{marque} {nom} fiche technique autonomie WLTP batterie",
         f"{marque} {nom} specifications kWh WLTP",  # requête de secours si besoin
     )
     for q in requetes:
-      brutes += rechercher(q, args.provider, pol)
+      brutes += rechercher(q, pol)
       # Si on a déjà un bon vivier filtré, inutile de cramer du quota sur la 3e requête
       if len(filtrer_urls(brutes, marque, args.max_sites * 3)) >= args.max_sites * 3:
         break
@@ -856,7 +775,6 @@ def main(argv: Optional[List[str]] = None) -> int:
   ap.add_argument("--segment", default="C")
   ap.add_argument("--models", help="id_modele séparés par des virgules")
   ap.add_argument("--limit", type=int)
-  ap.add_argument("--provider", default="ddg", choices=("ddg", "brave", "google", "none"))
   ap.add_argument("--max-sites", type=int, default=4, help="sites lus par modèle")
   ap.add_argument("--delay-min", type=float, default=30.0)
   ap.add_argument("--delay-max", type=float, default=90.0)

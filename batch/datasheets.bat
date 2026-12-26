@@ -5,7 +5,7 @@ rem    Nuit complete       :  datasheets.bat --segment C --delay-min 30 --delay-
 rem    Ecrire le resultat  :  datasheets.bat --apply   (reprend le cache, ne re-telecharge rien)
 rem    Adresses manuelles  :  data\datasheet_urls.json  {"id_modele": ["https://...", ...]}
 rem    Rapport             :  output\datasheets_propositions.md
-rem    Autres options      :  --provider ddg^|brave^|google^|none  --max-sites 4  --model qwen2.5:14b
+rem    Autres options      :  --max-sites 4  --model qwen2.5:14b
 setlocal
 call "%~dp0_env.bat"
 if errorlevel 1 exit /b 1
