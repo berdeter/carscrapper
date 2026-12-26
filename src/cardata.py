@@ -5,7 +5,7 @@ from typing import Any, Dict, List, Optional
 
 @dataclass
 class CarListing:
-  """Modèle de données unifié enrichi pour l'aide à la décision."""
+  """Mod��le de donnǸes unifiǸ enrichi pour l'aide �� la dǸcision."""
 
   source: str
   title: str
@@ -22,6 +22,7 @@ class CarListing:
   previous_owners: Optional[int] = None
   has_service_history: Optional[bool] = None
   dealer_city: Optional[str] = None
+  seller_type: Optional[str] = None
   url: Optional[str] = None
 
   def to_dict(self) -> Dict[str, Any]:

@@ -4,6 +4,7 @@ rem  refresh-source.bat : re-scrape UNE source ET relit ses fiches de detail
 rem  (km, SoH, WLTP...), puis estimation. A utiliser apres la correction d'un scraper.
 rem    refresh-source.bat renew
 rem    refresh-source.bat myway --max-pages 50
+rem    refresh-source.bat Deuxieme --max-pages 5   (2ememain.be)
 rem  Equivaut a : pipeline --scraper <source> --refresh-details. Les etapes suivant le
 rem  scraping ne portent que sur les annonces vues dans CE scraping : seules les fiches
 rem  de la source sont relues (pas les autres sites). Pas de --mark-missing : un
@@ -15,7 +16,7 @@ setlocal
 call "%~dp0_env.bat"
 if errorlevel 1 exit /b 1
 if "%~1"=="" (
-  echo Usage : refresh-source.bat ^<renew^|myway^|cardoen^|spoticar^|autoscout^> [options du pipeline]
+  echo Usage : refresh-source.bat ^<renew^|myway^|cardoen^|spoticar^|autoscout^|Deuxieme^> [options du pipeline]
   exit /b 1
 )
 set "SRC=%~1"

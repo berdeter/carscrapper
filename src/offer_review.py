@@ -302,6 +302,13 @@ def context_for_prompt(ctx: Dict[str, Any]) -> str:
                      f"l'annonce prouve sa présence : {'; '.join(ctx['hiver_non_credite'])}")
     lines.append("Tout le reste (historique, accidents, état, options, garantie, conditions de vente...) est ignoré "
                  "par le calcul : c'est ce qu'il faut relever.")
+    source = str(lst.get("source") or "").lower()
+    seller_type = str(lst.get("seller_type") or "").lower()
+    is_private = "particul" in seller_type or seller_type == "consumer"
+    if source == "2ememain" or is_private:
+        lines.append("AVERTISSEMENT (source/vendeur) : annonce 2ememain, souvent particulier ? particulier (qualit? d'info "
+                     "variable). Prudence renforc?e : v?rifier identit? du vendeur, historique/Car-Pass, conformit? et "
+                     "preuves d'entretien, ?tat r?el, paiement/s?curit?, et ne pas se fier aux seules affirmations.")
     return "\n".join(lines)
 
 
