@@ -10,10 +10,18 @@
       },
       "models": {
         "qwen3:14b": {
-          "name": "qwen3:14b (Build)"
+          "name": "qwen3:14b (Build)",
+          "limit": {
+            "context": 16384,
+            "output": 4096
+          }
         },
         "deepseek-r1:8b": {
-          "name": "DeepSeek R1 8B (Plan)"
+          "name": "DeepSeek R1 8B (Plan)",
+          "limit": {
+            "context": 16384,
+            "output": 4096
+          }
         }
       }
     }

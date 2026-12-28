@@ -17,3 +17,5 @@ output.zip
 *.patch
 batch/setup_abc.bat
 *.patch
+*.patch
+*.patch

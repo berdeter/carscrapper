@@ -85,6 +85,10 @@ debug-renew.bat    Diagnostic de la lecture des annonces Renew (kilométrage, So
 
 _env.bat, _estimate.bat, _review.bat : utilitaires internes (ne pas lancer directement).
 
+_env.bat : affiche les variables d'environnement utilisées par le projet (EV_INGEST_TOKEN, EV_INGEST_URL...).
+_estimate.bat : exécute l'estimateur MarketEstimator indépendamment du pipeline.
+_review.bat : relance la revue IA d'une offre spécifique (utilisé par review.bat)
+
 Remarques
 - Python : .venv\Scripts\python.exe s'il existe, sinon « python » du PATH.
 - Fermer output\best_ev_opportunities.xlsx dans Excel avant une estimation (sinon échec d'écriture).
