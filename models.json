@@ -5978,6 +5978,40 @@
                 "source_type": "La Chaîne EV (essai)",
                 "champs_verifies": "batterie utile 61.0 kWh et WLTP 497 km recoupés avec l'essai « Hyundai Ioniq 3 61 kWh Vision » ; consommation autoroute mesurée 19.3 kWh/100 km"
               }
+            },
+            {
+              "variante_id": "hyundai_ioniq_3_p99",
+              "nom_variante": "N Line 61 kWh (61 kWh utile)",
+              "generation": "Gén 1 (2026+)",
+              "mots_cles": [],
+              "donnees_techniques": {
+                "batterie_utile_kwh": 61.0,
+                "autonomie_wltp_km": 428,
+                "puissance_moteur_kw": 99.5,
+                "puissance_dc_max_kw": 120,
+                "temps_charge_10_80_min": 30,
+                "ratio_autoroute_130": 1.57,
+                "conso_wltp_theorique_kwh_100km": 14.25,
+                "puissance_charge_moyenne_10_80_kw": 85.4
+              },
+              "verification_donnees": {
+                "source": "https://dmassets.hyundai.com/is/content/hyundaiautoever/IONIQ+3+Tech+and+Spec+Guidepdf ; https://www.hyundai.com/eu/en/models/ioniq-3/technical-data-downloads.html ; https://www.hyundai.com/de/de/modelle/ioniq-3/technische-daten-und-downloads.html ; https://www.lachaineev.fr/voiture/hyundai-ioniq-3-61kwh",
+                "date": "27/12/2026",
+                "source_type": "fiches techniques web",
+                "champs_verifies": "ajout approuvé via Décisions à annoter ; champs manquants repris de hyundai_ioniq_3_61kwh (batterie/puissance proche)"
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h31",
+                "temps_minutes": 631.5,
+                "temps_heures_decimales": 10.52,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 26.5,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 26.5,
+                "autonomie_autoroute_km": 270.0
+              }
             }
           ]
         }
@@ -8749,6 +8783,39 @@
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+            },
+            {
+              "variante_id": "audi_q4_etron_p210",
+              "nom_variante": "Q4 Sportback e-tron 45 (77 kWh utile / 82 kWh)",
+              "generation": "Gén 1 (2023-2024)",
+              "mots_cles": [],
+              "donnees_techniques": {
+                "batterie_utile_kwh": 77.0,
+                "autonomie_wltp_km": 560,
+                "puissance_moteur_kw": 210,
+                "puissance_dc_max_kw": 175,
+                "temps_charge_10_80_min": 28,
+                "conso_wltp_theorique_kwh_100km": 13.75,
+                "puissance_charge_moyenne_10_80_kw": 115.5
+              },
+              "verification_donnees": {
+                "source": "https://media.audi.com/is/content/audi/country/lv/assets/Pricelists/2025/september/Audi_Q4_e-tron_CL_LT_2025.09.15.pdf",
+                "date": "27/12/2026",
+                "source_type": "fiches techniques web",
+                "champs_verifies": "ajout approuvé via Décisions à annoter ; champs manquants repris de audi_q4_45 (même motorisation)"
+              },
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 0.0,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 377.0
+              }
             }
           ]
         },
