@@ -959,10 +959,10 @@
               "donnees_techniques": {
                 "batterie_utile_kwh": 79.0,
                 "autonomie_wltp_km": 542,
-                "temps_charge_10_80_min": 29,
-                "puissance_dc_max_kw": 165,
+                "temps_charge_10_80_min": 26,
+                "puissance_dc_max_kw": 185,
                 "conso_wltp_theorique_kwh_100km": 14.58,
-                "puissance_charge_moyenne_10_80_kw": 114.4,
+                "puissance_charge_moyenne_10_80_kw": 127.6,
                 "puissance_moteur_kw": 250
               },
               "mots_cles": [
@@ -1014,7 +1014,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://cdn.skoda-storyboard.com/2025/06/Enyaq_rs_technical_data_EN_d0e03b1f.pdf",
+                "date": "28/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "puissance_dc_max_kw 165 → 185 ; temps_charge_10_80_min 29 → 26"
+              }
             }
           ]
         },
@@ -1034,10 +1040,10 @@
               "generation": "Gén 1 (2026+)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 58.0,
-                "autonomie_wltp_km": 426,
+                "autonomie_wltp_km": 452,
                 "temps_charge_10_80_min": 26,
                 "puissance_dc_max_kw": 105,
-                "conso_wltp_theorique_kwh_100km": 13.62,
+                "conso_wltp_theorique_kwh_100km": 12.83,
                 "puissance_charge_moyenne_10_80_kw": 93.7,
                 "puissance_moteur_kw": 140
               },
@@ -1046,15 +1052,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h15",
-                "temps_minutes": 614.6,
-                "temps_heures_decimales": 10.24,
+                "temps_formate": "10h08",
+                "temps_minutes": 608.5,
+                "temps_heures_decimales": 10.14,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 9.6,
+                "temps_perdu_min": 3.5,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 9.6,
-                "autonomie_autoroute_km": 287.0
+                "pause_supplementaire_min": 3.5,
+                "autonomie_autoroute_km": 304.0
               },
               "plateforme": {
                 "type": "native",
@@ -1090,7 +1096,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ru-lv.skoda-auto.com/_doc/6ebfb3ac-e42d-4a7d-b471-70e92e6d2bc7",
+                "date": "28/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 426 → 452"
+              }
             },
             {
               "variante_id": "skoda_enyaq_coupe_80",
@@ -2616,10 +2628,10 @@
               "donnees_techniques": {
                 "batterie_utile_kwh": 60.0,
                 "autonomie_wltp_km": 450,
-                "temps_charge_10_80_min": 37,
-                "puissance_dc_max_kw": 130,
+                "temps_charge_10_80_min": 24,
+                "puissance_dc_max_kw": 165,
                 "conso_wltp_theorique_kwh_100km": 13.33,
-                "puissance_charge_moyenne_10_80_kw": 68.1,
+                "puissance_charge_moyenne_10_80_kw": 105.0,
                 "puissance_moteur_kw": 160,
                 "ratio_autoroute_130": 1.42
               },
@@ -2629,14 +2641,14 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h24",
-                "temps_minutes": 624.2,
-                "temps_heures_decimales": 10.4,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 19.2,
+                "temps_perdu_min": 0.0,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 19.2,
+                "pause_supplementaire_min": 0.0,
                 "autonomie_autoroute_km": 313.0
               },
               "plateforme": {
@@ -2674,7 +2686,13 @@
                 },
                 "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.42 d'après l'essai « Renault Megane e-Tech 22kW EV60 Techno Optimum Charge » (lachaineev.fr)"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.42 d'après l'essai « Renault Megane e-Tech 22kW EV60 Techno Optimum Charge » (lachaineev.fr)",
+              "verification_donnees": {
+                "source": "https://cdn.group.renault.com/ren/ar/catalogos/megane-e-tech/MEGANE-E-TECH.pdf.asset.pdf/f66b641984.pdf?_gl=1%2A1ptx3ft%2A_gcl_au%2AOTI2OTA1NjI1LjE3NDM1MjEyNjU.%2AFPAU%2AOTI2OTA1NjI1LjE3NDM1MjEyNjU.%2A_ga%2AOTY5NjM1NDg5LjE3NDM1MjEyNjQ.%2A_ga_7C0H53S62Y%2AczE3NDk0OTk0MDQkbz ; https://www.renault.pl/samochody-elektryczne/megane-e-tech-electric.html",
+                "date": "28/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 450 (confirmé) ; puissance_dc_max_kw 130 → 165 ; temps_charge_10_80_min 37 → 24"
+              }
             }
           ],
           "exiger_indice_ev": true
