@@ -706,7 +706,8 @@ def versions_orphelines(pages: List[Dict[str, Any]], variants: List[Dict[str, An
       for cpw, cu, cw in connues:
         wl = abs(cw - ver.wltp_km) <= 15
         ba = any(abs(cu - b) <= 3 for b in (ver.batterie_utile_kwh, ver.batterie_brute_kwh) if b is not None)
-        pwo = (cpw is None) or abs(float(cpw) - pw) <= 6 or ver.puissance_kw is None
+        cpws = [float(x) for x in (cpw if isinstance(cpw, list) else [cpw]) if x]
+        pwo = not cpws or ver.puissance_kw is None or any(abs(x - pw) <= 6 for x in cpws)
         if pwo and (wl or ba):
           deja = True
           break
@@ -1296,6 +1297,10 @@ def selftest() -> int:
   check("simulation recalculée", "simulation_humaine_1000km" in cat_v)
   cat = {"catalogue_filtrage": [{"marque_id": "h", "marque_nom": "Hyundai", "modeles": [{"id": "m", "segment": "C", "nom_canonique": "Ioniq 3",
          "variantes": [dict(vars_[0], verification_donnees={"source": "x"}), vars_[1]]}]}]}
+  multi = _variant("multi", 58.0, 420, [132, 150])
+  page = {"url": "https://auto-data.net/x", "constructeur": False,
+          "versions": [Version(libelle="Enyaq 210 kW", puissance_kw=210, batterie_utile_kwh=77, wltp_km=550).model_dump()]}
+  check("puissance en liste acceptée", len(versions_orphelines([page], [multi])) == 1)
   check("variantes déjà sourcées ignorées", [v["variante_id"] for _, _, tv in a_traiter(cat, ["C"], None, False) for v in tv] == ["lr"])
   print("Tous les tests passent." if ok else "ÉCHEC")
   return 0 if ok else 1
