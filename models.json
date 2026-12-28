@@ -3182,25 +3182,25 @@
               "generation": "Phase 1 (2021-2023)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 58.0,
-                "autonomie_wltp_km": 425,
+                "autonomie_wltp_km": 434,
                 "temps_charge_10_80_min": 35,
                 "puissance_dc_max_kw": 120,
-                "conso_wltp_theorique_kwh_100km": 13.65,
+                "conso_wltp_theorique_kwh_100km": 13.36,
                 "puissance_charge_moyenne_10_80_kw": 69.6,
                 "puissance_moteur_kw": 107,
                 "ratio_autoroute_130": 1.53
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h41",
-                "temps_minutes": 640.8,
-                "temps_heures_decimales": 10.68,
+                "temps_formate": "10h37",
+                "temps_minutes": 637.4,
+                "temps_heures_decimales": 10.62,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 35.8,
+                "temps_perdu_min": 32.4,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 35.8,
-                "autonomie_autoroute_km": 275.0
+                "pause_supplementaire_min": 32.4,
+                "autonomie_autoroute_km": 281.0
               },
               "plateforme": {
                 "type": "native",
@@ -3235,6 +3235,12 @@
                   "valeur": "inconnu"
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+              },
+              "verification_donnees": {
+                "source": "https://www.volkswagen.fr/idhub/content/dam/onehub_pkw/importers/fr/pdf/tarifs/id_3_2.pdf",
+                "date": "28/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 425 → 434"
               }
             },
             {
@@ -3243,25 +3249,25 @@
               "generation": "Phase 1 (2020-2023)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 58.0,
-                "autonomie_wltp_km": 425,
+                "autonomie_wltp_km": 434,
                 "temps_charge_10_80_min": 35,
                 "puissance_dc_max_kw": 120,
-                "conso_wltp_theorique_kwh_100km": 13.65,
+                "conso_wltp_theorique_kwh_100km": 13.36,
                 "puissance_charge_moyenne_10_80_kw": 69.6,
                 "puissance_moteur_kw": 150,
                 "ratio_autoroute_130": 1.53
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h41",
-                "temps_minutes": 640.8,
-                "temps_heures_decimales": 10.68,
+                "temps_formate": "10h37",
+                "temps_minutes": 637.4,
+                "temps_heures_decimales": 10.62,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 35.8,
+                "temps_perdu_min": 32.4,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 35.8,
-                "autonomie_autoroute_km": 275.0
+                "pause_supplementaire_min": 32.4,
+                "autonomie_autoroute_km": 281.0
               },
               "plateforme": {
                 "type": "native",
@@ -3296,6 +3302,12 @@
                   "valeur": "inconnu"
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+              },
+              "verification_donnees": {
+                "source": "https://www.volkswagen.fr/idhub/content/dam/onehub_pkw/importers/fr/pdf/tarifs/id_3_2.pdf",
+                "date": "28/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 425 → 434"
               }
             },
             {
@@ -3647,10 +3659,10 @@
               "generation": "Phase 2 (2024-2026)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 79.0,
-                "autonomie_wltp_km": 586,
+                "autonomie_wltp_km": 588,
                 "temps_charge_10_80_min": 26,
                 "puissance_dc_max_kw": 185,
-                "conso_wltp_theorique_kwh_100km": 13.48,
+                "conso_wltp_theorique_kwh_100km": 13.44,
                 "puissance_charge_moyenne_10_80_kw": 127.6,
                 "puissance_moteur_kw": 240,
                 "ratio_autoroute_130": 1.53
@@ -3668,7 +3680,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 379.0
+                "autonomie_autoroute_km": 380.0
               },
               "plateforme": {
                 "type": "native",
@@ -3703,6 +3715,12 @@
                   "valeur": "inconnu"
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+              },
+              "verification_donnees": {
+                "source": "https://www.volkswagen.fr/idhub/content/dam/onehub_pkw/importers/fr/pdf/tarifs/id_3_2.pdf",
+                "date": "28/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 586 → 588"
               }
             }
           ]
@@ -4290,11 +4308,11 @@
               "generation": "Gén 1 (2021-2024)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 512,
-                "temps_charge_10_80_min": 32,
-                "puissance_dc_max_kw": 135,
-                "conso_wltp_theorique_kwh_100km": 15.04,
-                "puissance_charge_moyenne_10_80_kw": 101.1,
+                "autonomie_wltp_km": 538,
+                "temps_charge_10_80_min": 29,
+                "puissance_dc_max_kw": 165,
+                "conso_wltp_theorique_kwh_100km": 14.31,
+                "puissance_charge_moyenne_10_80_kw": 111.5,
                 "puissance_moteur_kw": 220,
                 "ratio_autoroute_130": 1.4
               },
@@ -4311,7 +4329,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 362.0
+                "autonomie_autoroute_km": 380.0
               },
               "plateforme": {
                 "type": "native",
@@ -4347,7 +4365,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://www.volkswagen.no/no/alle-bilmodeller/id4.html/__ui/tekniske-data/dimensionImagesTrim/Pro%20Highline.app",
+                "date": "28/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 512 → 538 ; puissance_dc_max_kw 135 → 165 ; temps_charge_10_80_min 32 → 29"
+              }
             },
             {
               "variante_id": "vw_id_4_gtx_79",
@@ -4355,10 +4379,10 @@
               "generation": "Gén 1 (2025+)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 79.0,
-                "autonomie_wltp_km": 529,
+                "autonomie_wltp_km": 511,
                 "temps_charge_10_80_min": 27,
                 "puissance_dc_max_kw": 185,
-                "conso_wltp_theorique_kwh_100km": 14.93,
+                "conso_wltp_theorique_kwh_100km": 15.46,
                 "puissance_charge_moyenne_10_80_kw": 122.9,
                 "puissance_moteur_kw": 250,
                 "ratio_autoroute_130": 1.4
@@ -4376,7 +4400,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 374.0
+                "autonomie_autoroute_km": 361.0
               },
               "plateforme": {
                 "type": "native",
@@ -4412,7 +4436,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://www.volkswagen.no/no/alle-bilmodeller/id4.html/__ui/tekniske-data/dimensionImagesTrim/Pro%20Highline.app ; https://www.volkswagen.ro/id.4-gtx/id.4-gtx",
+                "date": "28/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 529 → 511 ; puissance_dc_max_kw 185 (confirmé) ; temps_charge_10_80_min 27 (confirmé)"
+              }
             }
           ]
         },
@@ -4434,10 +4464,10 @@
               "generation": "Gén 1 (2022-2025)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 520,
+                "autonomie_wltp_km": 534,
                 "temps_charge_10_80_min": 30,
                 "puissance_dc_max_kw": 135,
-                "conso_wltp_theorique_kwh_100km": 14.81,
+                "conso_wltp_theorique_kwh_100km": 14.42,
                 "puissance_charge_moyenne_10_80_kw": 107.8,
                 "puissance_moteur_kw": 128
               },
@@ -4454,7 +4484,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 350.0
+                "autonomie_autoroute_km": 359.0
               },
               "plateforme": {
                 "type": "native",
@@ -4490,7 +4520,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://volkswagen.safamotor.com/nuevo/volkswagen-id5",
+                "date": "28/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 520 → 534"
+              }
             },
             {
               "variante_id": "vw_id_5_pro_perf",
@@ -4702,10 +4738,10 @@
               "generation": "Gén 1 (2025+)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 79.0,
-                "autonomie_wltp_km": 526,
+                "autonomie_wltp_km": 534,
                 "temps_charge_10_80_min": 27,
                 "puissance_dc_max_kw": 185,
-                "conso_wltp_theorique_kwh_100km": 15.02,
+                "conso_wltp_theorique_kwh_100km": 14.79,
                 "puissance_charge_moyenne_10_80_kw": 122.9,
                 "puissance_moteur_kw": 250
               },
@@ -4722,7 +4758,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 354.0
+                "autonomie_autoroute_km": 359.0
               },
               "plateforme": {
                 "type": "native",
@@ -4758,7 +4794,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier. EV Database : 79 kWh utiles pour le millésime 2026, 77 kWh et WLTP 541 km pour le 2027 : valeurs non revérifiées."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier. EV Database : 79 kWh utiles pour le millésime 2026, 77 kWh et WLTP 541 km pour le 2027 : valeurs non revérifiées.",
+              "verification_donnees": {
+                "source": "https://www.volkswagen.fr/idhub/content/dam/onehub_pkw/importers/fr/pdf/tarifs/id_5.pdf",
+                "date": "28/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 526 → 534 ; puissance_dc_max_kw 185 (confirmé)"
+              }
             }
           ]
         }
@@ -5202,10 +5244,10 @@
               "generation": "2ème génération (2023+)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 64.8,
-                "autonomie_wltp_km": 460,
+                "autonomie_wltp_km": 455,
                 "temps_charge_10_80_min": 43,
                 "puissance_dc_max_kw": 85,
-                "conso_wltp_theorique_kwh_100km": 14.09,
+                "conso_wltp_theorique_kwh_100km": 14.24,
                 "puissance_charge_moyenne_10_80_kw": 63.3,
                 "puissance_moteur_kw": 150,
                 "ratio_autoroute_130": 1.43
@@ -5215,15 +5257,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h34",
-                "temps_minutes": 633.5,
-                "temps_heures_decimales": 10.56,
+                "temps_formate": "10h35",
+                "temps_minutes": 635.4,
+                "temps_heures_decimales": 10.59,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 28.5,
+                "temps_perdu_min": 30.4,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 28.5,
-                "autonomie_autoroute_km": 318.0
+                "pause_supplementaire_min": 30.4,
+                "autonomie_autoroute_km": 315.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -5259,7 +5301,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://www.kia.com/content/dam/kwcms/sg/en/pdf/Brochure/New_Kia_CI_NiroEV_SpecSheet_Sep21.pdf",
+                "date": "28/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 460 → 455"
+              }
             }
           ],
           "exiger_indice_ev": true
@@ -7112,7 +7160,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://evautos25.de/citroen-e-c5-aircross ; https://www.link2fleet.com/fr/fleet-test-citroen-e-c5-aircross-toujours-interessant-pour-les-familles",
+                "date": "28/12/2026",
+                "source_type": "fiches techniques web (recoupement de sites)",
+                "champs_verifies": "autonomie_wltp_km 520 (confirmé)"
+              }
             },
             {
               "variante_id": "citroen_ec5_97",
@@ -7199,10 +7253,10 @@
               "generation": "2021-2023",
               "donnees_techniques": {
                 "batterie_utile_kwh": 45.0,
-                "autonomie_wltp_km": 350,
+                "autonomie_wltp_km": 357,
                 "temps_charge_10_80_min": 30,
                 "puissance_dc_max_kw": 100,
-                "conso_wltp_theorique_kwh_100km": 12.86,
+                "conso_wltp_theorique_kwh_100km": 12.61,
                 "puissance_charge_moyenne_10_80_kw": 63.0,
                 "puissance_moteur_kw": 100
               },
@@ -7212,15 +7266,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h52",
-                "temps_minutes": 652.3,
-                "temps_heures_decimales": 10.87,
+                "temps_formate": "10h49",
+                "temps_minutes": 649.1,
+                "temps_heures_decimales": 10.82,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 47.3,
+                "temps_perdu_min": 44.1,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 47.3,
-                "autonomie_autoroute_km": 235.0
+                "pause_supplementaire_min": 44.1,
+                "autonomie_autoroute_km": 240.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -7255,7 +7309,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+              "verification_donnees": {
+                "source": "https://citroen-valence.fr/vehicule/e-c4",
+                "date": "28/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 350 → 357"
+              }
             },
             {
               "variante_id": "citroen_ec4_54",
@@ -7319,7 +7379,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+              "verification_donnees": {
+                "source": "https://citroen-valence.fr/vehicule/e-c4",
+                "date": "28/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 420 (confirmé)"
+              }
             }
           ],
           "exiger_indice_ev": true
