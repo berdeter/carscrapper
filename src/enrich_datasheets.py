@@ -51,6 +51,7 @@ import requests
 from bs4 import BeautifulSoup
 from pydantic import BaseModel, Field
 
+import browser_fetch
 import paths
 
 CACHE_DIR = paths.DATA_DIR / "datasheet_cache"
@@ -61,7 +62,12 @@ REPORT_MD = paths.OUTPUT_DIR / "datasheets_propositions.md"
 CHOICES_JSON = paths.OUTPUT_DIR / "datasheets_choices.json"
 OLLAMA_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
 OLLAMA_MODEL = os.environ.get("CARSCRAPPER_DATASHEET_MODEL", "qwen2.5:14b")
-USER_AGENT = os.environ.get("CARSCRAPPER_UA", "Mozilla/5.0 (compatible; carscrapper-catalogue/1.0; usage personnel)")
+USER_AGENT = os.environ.get("CARSCRAPPER_UA", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                            "(KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36")
+ENTETES = {"User-Agent": USER_AGENT, "Accept-Language": "fr-BE,fr;q=0.9,en;q=0.7",
+           "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/pdf,*/*;q=0.8"}
+REFUS_PAGE = re.compile(r"captcha|are you a robot|access denied", re.I)
+MODES_NAVIGATEUR = {"off": (), "headless": (True,), "visible": (False,), "auto": (True, False)}  # valeurs = headless
 MI_TO_KM = 1.609344
 MIN_INTERVAL = 5.0
 GLOBAL_INTERVAL = 2.0
@@ -211,7 +217,9 @@ def now() -> float:
 class Politesse:
   """Délai minimal entre requêtes (l'IA locale couvre l'attente), plafond journalier, robots.txt, cache binaire."""
 
-  def __init__(self, min_interval: float, max_requests: int, sleep: Callable[[float], None] = time.sleep):
+  def __init__(self, min_interval: float, max_requests: int, sleep: Callable[[float], None] = time.sleep,
+               navigateur: str = "off"):
+    self.navigateur = navigateur
     self.min_interval, self.cap, self.sleep = min_interval, max_requests, sleep
     self.last: Dict[str, float] = {}
     self.last_global = 0.0
@@ -220,7 +228,7 @@ class Politesse:
     self.robots: Dict[str, urllib.robotparser.RobotFileParser] = {}
     self.state = json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists() else {"bloques": {}, "requetes": {}}
     self.session = requests.Session()
-    self.session.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "fr,en;q=0.8"})
+    self.session.headers.update(ENTETES)
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
   def save(self) -> None:
@@ -283,23 +291,48 @@ class Politesse:
       print(f"   ⛔ robots.txt interdit {url}")
       return None, "robots_interdit"
     self.attendre(dom)
+    contenu, code, refus = None, 0, False
     try:
       r = self.session.get(url, timeout=40, allow_redirects=True)
+      contenu, code = r.content, r.status_code
+      refus = code in (403, 429, 503) or (code == 200 and bool(REFUS_PAGE.search(r.text[:3000])))
     except requests.RequestException as e:
       print(f"   ⚠️ {url} : {e}")
-      return None, "erreur_reseau"
     finally:
       self.marquer(dom)
-    if r.status_code in (403, 429, 503) or (r.status_code == 200 and re.search(r"captcha|are you a robot|access denied", r.text[:3000], re.I)):
+    # 429 = trop de requêtes : on n'insiste pas avec un navigateur
+    if code != 429 and (refus or code == 0):
+      data = self.via_navigateur(url)
+      if data is not None:
+        cache.write_bytes(data)
+        return data, "ok_navigateur"
+    if refus:
       self.state["bloques"][dom] = (datetime.now() + timedelta(hours=12)).isoformat()
       self.save()
-      print(f"   🛑 {dom} refuse (HTTP {r.status_code}) : domaine mis de côté 12 h")
-      return None, f"http_{r.status_code}"
-    if r.status_code != 200:
-      print(f"   ⚠️ HTTP {r.status_code} sur {url}")
-      return None, f"http_{r.status_code}"
-    cache.write_bytes(r.content)
-    return r.content, "ok"
+      print(f"   🛑 {dom} refuse (HTTP {code}) : domaine mis de côté 12 h")
+      return None, f"http_{code}"
+    if code == 0:
+      return None, "erreur_reseau"
+    if code != 200:
+      print(f"   ⚠️ HTTP {code} sur {url}")
+      return None, f"http_{code}"
+    cache.write_bytes(contenu)
+    return contenu, "ok"
+
+  def via_navigateur(self, url: str) -> Optional[bytes]:
+    """Essaie Playwright selon le mode choisi ; None si rien d'exploitable."""
+    dom = urlparse(url).netloc.lower()
+    for headless in MODES_NAVIGATEUR[self.navigateur]:
+      self.attendre(dom)
+      data, code = browser_fetch.telecharger(url, headless)
+      self.marquer(dom)
+      if data is not None and code == 200 and (data.startswith(b"%PDF") or not REFUS_PAGE.search(
+          html_to_markdown(data.decode("utf-8", errors="replace"), 3000))):
+        print(f"   🌐 lu avec le navigateur {'invisible' if headless else 'visible'}")
+        return data
+      if code in (404, 410, 429):
+        break
+    return None
 
   def get(self, url: str, cache_days: int = 30) -> Optional[str]:
     data, _ = self.get_bytes(url, cache_days)
@@ -590,6 +623,12 @@ def _telecharger_contenu(pol: Politesse, url: str) -> tuple[Optional[str], str]:
         return None, "pdf_vide_ou_scanne"
       return texte, "ok_pdf"
     md = html_to_markdown(data.decode("utf-8", errors="replace"))
+    if len(md) < 200 and statut != "ok_navigateur":
+      rendu = pol.via_navigateur(url)  # page construite en JavaScript
+      if rendu is not None:
+        md = html_to_markdown(rendu.decode("utf-8", errors="replace"))
+        h = hashlib.sha1(url.encode()).hexdigest()
+        (CACHE_DIR / (h + ".bin")).write_bytes(rendu)
     if len(md) < 200:
       return None, "html_vide_ou_js"
     return md, "ok_html"
@@ -1184,7 +1223,10 @@ def run(args: argparse.Namespace, llm: Optional[Callable[[str], Optional[Fiche]]
     n = appliquer_choix(catalog, args)
     print(f"{n} modification(s) appliquée(s) dans {paths.CATALOG.name}")
     return 0
-  pol = Politesse(args.min_interval, args.max_requests, sleep)
+  pol = Politesse(args.min_interval, args.max_requests, sleep, getattr(args, "browser", "off"))
+  if getattr(args, "unblock", False):
+    pol.state["bloques"] = {}
+    pol.save()
   llm = llm or (lambda p: appeler_ollama(p, args.model))
   urls_manuelles = json.loads(URLS_FILE.read_text(encoding="utf-8")) if URLS_FILE.exists() else {}
   rapport: Dict[str, Any] = {"date": str(date.today()), "modeles": {}}
@@ -1310,6 +1352,29 @@ def selftest() -> int:
   return 0 if ok else 1
 
 
+def tester_url(url: str) -> int:
+  """Compare requests et Playwright sur une adresse, sans cache, quota ni IA."""
+  def bilan(nom: str, data: Optional[bytes], code: int) -> None:
+    if data is None:
+      print(f"{nom:<22} échec")
+      return
+    if data.startswith(b"%PDF"):
+      detail = f"PDF, {len(data)} octets"
+    else:
+      md = html_to_markdown(data.decode("utf-8", errors="replace"))
+      detail = f"{len(md)} caractères de texte" + (" (page de refus ?)" if REFUS_PAGE.search(md[:3000]) else "")
+    print(f"{nom:<22} HTTP {code}, {detail}")
+
+  try:
+    r = requests.get(url, headers=ENTETES, timeout=40)
+    bilan("requests", r.content, r.status_code)
+  except requests.RequestException as e:
+    print(f"{'requests':<22} échec : {e}")
+  for nom, headless in (("playwright invisible", True), ("playwright visible", False)):
+    bilan(nom, *browser_fetch.telecharger(url, headless))
+  return 0
+
+
 def main(argv: Optional[List[str]] = None) -> int:
   ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
   ap.add_argument("--url", help="URL of the datasheet to process")
@@ -1325,8 +1390,14 @@ def main(argv: Optional[List[str]] = None) -> int:
   ap.add_argument("--apply", action="store_true")
   ap.add_argument("--apply-choices", action="store_true", help="applique les Décisions annotées dans le rapport md")
   ap.add_argument("--no-choices-llm", action="store_true", help="désactive le fallback LLM pour les Décisions")
+  ap.add_argument("--browser", choices=list(MODES_NAVIGATEUR), default="auto",
+                  help="repli Playwright si le site refuse (auto : invisible puis visible)")
+  ap.add_argument("--unblock", action="store_true", help="oublie les domaines mis de côté après un refus")
+  ap.add_argument("--test-url", help="compare requests / invisible / visible sur une adresse, puis s'arrête")
   ap.add_argument("--selftest", action="store_true")
   args = ap.parse_args(argv)
+  if args.test_url:
+    return tester_url(args.test_url)
   return selftest() if args.selftest else run(args)
 
 
