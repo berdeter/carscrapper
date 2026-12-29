@@ -13830,7 +13830,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+              "verification_donnees": {
+                "source": "https://www.jeep.cz/modely/compass/electric",
+                "date": "29/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 500 (confirmé)"
+              }
             }
           ],
           "exiger_indice_ev": true
