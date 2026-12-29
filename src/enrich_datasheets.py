@@ -72,7 +72,7 @@ MI_TO_KM = 1.609344
 MIN_INTERVAL = 5.0
 GLOBAL_INTERVAL = 2.0
 MAX_PAGE_CHARS = 28000
-PROMPT_VERSION = "v4"
+PROMPT_VERSION = "v5"
 BLOCKED_DOMAINS = ("ev-database.org", "youtube.", "facebook.", "reddit.", "ebay.", "leboncoin.", "autoscout24.", "2ememain.",
                    "marktplaats.", "pinterest.", "tiktok.", "instagram.", "twitter.", "x.com", "amazon.", "wikipedia.org")
 PREFERRED = ("auto-data.net", "arenaev.com", "evkx.net", "ultimatespecs.com", "cars-data.com", "carwow.", "autoevolution.com",
@@ -182,6 +182,17 @@ def nombre_dans_texte(valeur: float, texte: str) -> bool:
   return any(re.search(rf"(?<![\d.,]){m}(?![\d])", t) for m in {str(round(miles)), f"{miles:.1f}"})
 
 
+def corriger_puissance(valeur: float, texte: str) -> float:
+  """Convertit en kW un nombre que la page ne donne qu'en chevaux (« 213HP » -> 157)."""
+  nombre = rf"(?<![\d.,]){re.escape(f'{valeur:g}')}(?:[.,]0)?\s*"
+  if re.search(nombre + r"(?i:kw)(?![a-zA-Z])", texte):
+    return valeur
+  # KM (slovène), KS (croate) et CP (roumain) en majuscules seulement : « km » est une distance
+  if re.search(nombre + r"(?:(?i:hp|bhp|ps|ch|cv|pk)|KM|KS|CP)(?![a-zA-Z])", texte):
+    return float(round(valeur * 0.7355))  # les « HP » des fiches européennes sont des chevaux métriques
+  return valeur
+
+
 def verifier_preuves(v: Version, texte: str) -> Tuple[Version, List[str]]:
   """Supprime les chiffres que la page ne contient pas ; efface les « preuves » qui ne sont pas des citations exactes."""
   rejets: List[str] = []
@@ -192,6 +203,8 @@ def verifier_preuves(v: Version, texte: str) -> Tuple[Version, List[str]]:
     if val is not None and not nombre_dans_texte(val, plat):
       rejets.append(f"{f}={val} absent de la page")
       setattr(d, f, None)
+  if d.puissance_kw is not None:
+    d.puissance_kw = corriger_puissance(d.puissance_kw, plat)
   for f in ("preuve_wltp", "preuve_charge"):
     p = getattr(d, f)
     if not p:
@@ -814,12 +827,15 @@ def traiter_modele(brand, model, todo, args, pol, llm, urls_manuelles, compteur)
 
   for u in file_urls:
     cle = u.rstrip("/").lower()
-    if cache_ia_path(u, marque, nom).exists() and cle not in lues:
+    # les adresses manuelles sont toujours lues, même si le cache remplit déjà le quota de pages
+    if (u in manuelles or cache_ia_path(u, marque, nom).exists()) and cle not in lues:
       lues.add(cle)
-      page = lire_page(pol, u, marque, nom, llm)
-      if page and page.get("versions"):
+      page, statut = _lire_page_sure(pol, u, marque, nom, llm)
+      if page:
         pages.append(page)
         sites_ok.append(u)
+      elif u in manuelles:
+        print(f"  ⚠️ adresse manuelle non exploitée : {u} ({statut})")
 
   def lire_suivant(limite_pages: int, limite_tentatives: int) -> bool:
     nonlocal index, tentatives, t_ia
@@ -1234,8 +1250,13 @@ def run(args: argparse.Namespace, llm: Optional[Callable[[str], Optional[Fiche]]
   arret = {"oui": False}
   signal.signal(signal.SIGINT, lambda *a: arret.update(oui=True) or print("\n⏹️  arrêt demandé : fin du modèle en cours…"))
   models_to_process = args.models.split(",") if args.models else None
-  if args.url and args.url in urls_manuelles:
-    models_to_process = [urls_manuelles[args.url]["model_id"]]
+  if getattr(args, "url", None):
+    cibles = models_to_process or [m for m, urls in urls_manuelles.items() if args.url in urls]
+    if len(cibles) != 1:
+      print("⚠️ --url : précisez un seul modèle avec --models id_modele")
+      return 2
+    urls_manuelles[cibles[0]] = [args.url] + [u for u in urls_manuelles.get(cibles[0], []) if u != args.url]
+    models_to_process = cibles
    
   liste = list(a_traiter(catalog, [s.strip() for s in args.segment.split(",")], models_to_process, args.force))
   if args.limit:
@@ -1348,6 +1369,8 @@ def selftest() -> int:
           "versions": [Version(libelle="Enyaq 210 kW", puissance_kw=210, batterie_utile_kwh=77, wltp_km=550).model_dump()]}
   check("puissance en liste acceptée", len(versions_orphelines([page], [multi])) == 1)
   check("variantes déjà sourcées ignorées", [v["variante_id"] for _, _, tv in a_traiter(cat, ["C"], None, False) for v in tv] == ["lr"])
+  check("chevaux convertis en kW", corriger_puissance(213, "BEV 74kWh 500km 213HP") == 157 and corriger_puissance(213, "213 PS") == 157)
+  check("kW conservés", corriger_puissance(157, "157 kW (213 PS)") == 157 and corriger_puissance(170, "170 km") == 170)
   print("Tous les tests passent." if ok else "ÉCHEC")
   return 0 if ok else 1
 
@@ -1377,7 +1400,7 @@ def tester_url(url: str) -> int:
 
 def main(argv: Optional[List[str]] = None) -> int:
   ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-  ap.add_argument("--url", help="URL of the datasheet to process")
+  ap.add_argument("--url", help="fiche à lire en priorité, pour le modèle donné par --models")
   ap.add_argument("--segment", default="C")
   ap.add_argument("--models", help="id_modele séparés par des virgules")
   ap.add_argument("--limit", type=int)
