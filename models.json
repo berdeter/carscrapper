@@ -7174,10 +7174,10 @@
               "generation": "2025-2026",
               "donnees_techniques": {
                 "batterie_utile_kwh": 96.9,
-                "autonomie_wltp_km": 681,
+                "autonomie_wltp_km": 680,
                 "temps_charge_10_80_min": 35,
                 "puissance_dc_max_kw": 160,
-                "conso_wltp_theorique_kwh_100km": 14.23,
+                "conso_wltp_theorique_kwh_100km": 14.25,
                 "puissance_charge_moyenne_10_80_kw": 116.3,
                 "puissance_moteur_kw": 170
               },
@@ -7231,7 +7231,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier. Temps de charge 10-80 % : 32 à 54 min selon les mesures."
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier. Temps de charge 10-80 % : 32 à 54 min selon les mesures.",
+              "verification_donnees": {
+                "source": "https://www.citroen.se/modeller/e-c5-aircross.html",
+                "date": "29/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 681 → 680"
+              }
             }
           ],
           "exiger_indice_ev": true
@@ -7869,10 +7875,10 @@
               "generation": "2025+",
               "donnees_techniques": {
                 "batterie_utile_kwh": 96.9,
-                "autonomie_wltp_km": 700,
+                "autonomie_wltp_km": 701,
                 "temps_charge_10_80_min": 30,
                 "puissance_dc_max_kw": 160,
-                "conso_wltp_theorique_kwh_100km": 13.84,
+                "conso_wltp_theorique_kwh_100km": 13.82,
                 "puissance_charge_moyenne_10_80_kw": 135.7,
                 "puissance_moteur_kw": 170,
                 "ratio_autoroute_130": 1.52
@@ -9250,10 +9256,10 @@
               "generation": "Gén 1 (2024-2026)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 539,
+                "autonomie_wltp_km": 538,
                 "temps_charge_10_80_min": 28,
                 "puissance_dc_max_kw": 175,
-                "conso_wltp_theorique_kwh_100km": 14.29,
+                "conso_wltp_theorique_kwh_100km": 14.31,
                 "puissance_charge_moyenne_10_80_kw": 115.5,
                 "puissance_moteur_kw": 250
               },
@@ -9270,7 +9276,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 363.0
+                "autonomie_autoroute_km": 362.0
               },
               "plateforme": {
                 "type": "native",
@@ -9306,7 +9312,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:c317bc8d-d3d9-44b2-9392-ec1087f374b4/original/as/preisliste_q4-e-tron_q4-sportback-e-tron.pdf",
+                "date": "29/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 539 → 538"
+              }
             }
           ]
         }
@@ -9736,10 +9748,10 @@
               "generation": "Leaf III (2026+)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 52.0,
-                "autonomie_wltp_km": 456,
+                "autonomie_wltp_km": 453,
                 "temps_charge_10_80_min": 30,
                 "puissance_dc_max_kw": 105,
-                "conso_wltp_theorique_kwh_100km": 11.4,
+                "conso_wltp_theorique_kwh_100km": 11.48,
                 "puissance_charge_moyenne_10_80_kw": 72.8,
                 "puissance_moteur_kw": 130
               },
@@ -9748,15 +9760,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h14",
-                "temps_minutes": 614.1,
-                "temps_heures_decimales": 10.24,
+                "temps_formate": "10h15",
+                "temps_minutes": 615.0,
+                "temps_heures_decimales": 10.25,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 9.1,
+                "temps_perdu_min": 10.0,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 9.1,
-                "autonomie_autoroute_km": 307.0
+                "pause_supplementaire_min": 10.0,
+                "autonomie_autoroute_km": 305.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -9791,7 +9803,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+              "verification_donnees": {
+                "source": "https://europe.nissannews.com/en-GB/releases/what-makes-an-award-winning-electric-car ; https://www.nissan.dk/biler/personbiler/nissan-elbiler.html",
+                "date": "29/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 456 → 453 ; puissance_dc_max_kw 105 (confirmé) ; temps_charge_10_80_min 30 (confirmé)"
+              }
             },
             {
               "variante_id": "nissan_leaf3_75",
@@ -9799,10 +9817,10 @@
               "generation": "Leaf III (2026+)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 75.0,
-                "autonomie_wltp_km": 622,
+                "autonomie_wltp_km": 623,
                 "temps_charge_10_80_min": 35,
                 "puissance_dc_max_kw": 150,
-                "conso_wltp_theorique_kwh_100km": 12.06,
+                "conso_wltp_theorique_kwh_100km": 12.04,
                 "puissance_charge_moyenne_10_80_kw": 90.0,
                 "puissance_moteur_kw": 160
               },
@@ -9819,7 +9837,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 418.0
+                "autonomie_autoroute_km": 419.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -10628,6 +10646,12 @@
                   "valeur": "inconnu"
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+              },
+              "verification_donnees": {
+                "source": "https://www.cupraofficial.it/newsroom/mimo-born",
+                "date": "29/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 340 (confirmé)"
               }
             },
             {
@@ -10696,10 +10720,10 @@
               "generation": "Phase 1 (2022-2024)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 58.0,
-                "autonomie_wltp_km": 422,
+                "autonomie_wltp_km": 420,
                 "temps_charge_10_80_min": 35,
                 "puissance_dc_max_kw": 120,
-                "conso_wltp_theorique_kwh_100km": 13.74,
+                "conso_wltp_theorique_kwh_100km": 13.81,
                 "puissance_charge_moyenne_10_80_kw": 69.6,
                 "puissance_moteur_kw": 170
               },
@@ -10709,15 +10733,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h35",
-                "temps_minutes": 635.4,
-                "temps_heures_decimales": 10.59,
+                "temps_formate": "10h36",
+                "temps_minutes": 636.3,
+                "temps_heures_decimales": 10.6,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 30.4,
+                "temps_perdu_min": 31.3,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 30.4,
-                "autonomie_autoroute_km": 284.0
+                "pause_supplementaire_min": 31.3,
+                "autonomie_autoroute_km": 283.0
               },
               "plateforme": {
                 "type": "native",
@@ -10752,6 +10776,12 @@
                   "valeur": "inconnu"
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+              },
+              "verification_donnees": {
+                "source": "https://www.cupraofficial.it/newsroom/mimo-born",
+                "date": "29/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 422 → 420"
               }
             },
             {
@@ -11706,7 +11736,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/capri/Technische_Daten_des_Ford_Capri.pdf",
+                "date": "29/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "puissance_dc_max_kw 135 (confirmé) ; temps_charge_10_80_min 28 (confirmé)"
+              }
             },
             {
               "variante_id": "ford_capri_er_awd_77",
@@ -11771,7 +11807,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/capri/Technische_Daten_des_Ford_Capri.pdf",
+                "date": "29/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "puissance_dc_max_kw 185 (confirmé) ; temps_charge_10_80_min 26 (confirmé)"
+              }
             },
             {
               "variante_id": "ford_capri_er_79",
@@ -11835,7 +11877,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/capri/Technische_Daten_des_Ford_Capri.pdf",
+                "date": "29/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "puissance_dc_max_kw 135 (confirmé) ; temps_charge_10_80_min 28 (confirmé)"
+              }
             }
           ]
         }
@@ -12074,10 +12122,10 @@
               "generation": "LCI (2026+)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 65.2,
-                "autonomie_wltp_km": 514,
+                "autonomie_wltp_km": 516,
                 "temps_charge_10_80_min": 29,
                 "puissance_dc_max_kw": 130,
-                "conso_wltp_theorique_kwh_100km": 12.68,
+                "conso_wltp_theorique_kwh_100km": 12.64,
                 "puissance_charge_moyenne_10_80_kw": 94.4,
                 "puissance_moteur_kw": 150
               },
@@ -12094,7 +12142,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 346.0
+                "autonomie_autoroute_km": 347.0
               },
               "plateforme": {
                 "type": "multi_energie",
@@ -12130,7 +12178,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://www.bmw.pl/pl/all-models/bmw-i/ix1/bmw-ix1-dane-techniczne.html",
+                "date": "29/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 514 → 516 ; puissance_dc_max_kw 130 (confirmé) ; temps_charge_10_80_min 29 (confirmé)"
+              }
             },
             {
               "variante_id": "bmw_ix1_xdrive30_647",
@@ -12740,7 +12794,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://media.mercedes-benz.com/en/article/4b508171-c63d-4767-afbc-bd243cfe662c",
+                "date": "29/12/2026",
+                "source_type": "fiches techniques web (constructeur)",
+                "champs_verifies": "autonomie_wltp_km 426 (confirmé)"
+              }
             },
             {
               "variante_id": "mb_eqa_350",
