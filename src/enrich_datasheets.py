@@ -385,9 +385,14 @@ def rechercher(requete: str, pol: Politesse, max_results: int = 10) -> List[str]
 
 
 def est_constructeur(url: str, marque: str) -> bool:
-  dom = urlparse(url).netloc.lower()
+  """ford.com, nissannews.com, audi-mediacenter.com : oui ; ford-troyes.amplitude-auto.com : non."""
+  labels = urlparse(url).netloc.lower().split(":")[0].split(".")
+  i = -3 if len(labels) > 2 and labels[-2] in ("com", "co", "org", "net") else -2
+  nom = norm(labels[i]) if len(labels) >= -i else ""
   b = norm(marque)
-  return b in norm(dom) or (any(h in dom for h in MAKER_HINTS) and b in norm(url))
+  suffixes = ("", "official", "mediacenter", "mediadrive", "media", "newsroom", "news", "group", "automotive",
+              "motor", "cdn", "press", "auto")
+  return bool(b) and nom.startswith(b) and nom[len(b):] in suffixes
 
 
 def filtrer_urls(urls: List[str], marque: str, max_sites: int, par_domaine: int = 3) -> List[str]:
@@ -607,6 +612,16 @@ def consolider(releves: List[Dict[str, Any]], tech: Dict[str, Any]) -> Dict[str,
   return res
 
 
+def comparer_catalogue(decision: Dict[str, Any], tech: Dict[str, Any]) -> Dict[str, Any]:
+  """Une valeur lue qui contredit le catalogue n'est pas écrite : elle devient un « écart » à vérifier.
+  Les pages actuelles décrivent souvent le véhicule neuf, pas le millésime vendu d'occasion."""
+  for champ, d in decision.items():
+    ancienne = tech.get(CHAMP_CATALOGUE[champ])
+    if d["statut"] == "confirme" and ancienne is not None and abs(float(d["valeur"]) - float(ancienne)) > TOLERANCE[champ]:
+      d.update(statut="ecart", ancienne=ancienne)
+  return decision
+
+
 def recompute(variant: Dict[str, Any], segment: str) -> None:
   from algorithme_simulation_humaine import simuler_variante
   t = variant["donnees_techniques"]
@@ -633,6 +648,8 @@ def appliquer(variant: Dict[str, Any], segment: str, decision: Dict[str, Any]) -
     else:
       notes.append(f"{cat} {tech[cat]} (confirmé)")
   recompute(variant, segment)
+  if any(d["statut"] in ("ecart", "conflit") for d in decision.values()):
+    return notes  # pas « vérifiée » tant qu'un désaccord subsiste
   urls = sorted({u for d in ok.values() for u in d["sources"]})
   variant["verification_donnees"] = {
     "source": " ; ".join(urls), "date": f"{date.today():%d/%m/%Y}",
@@ -700,7 +717,9 @@ def cache_ia_path(url: str, marque: str, modele: str) -> Path:
 def lire_page(pol: Politesse, url: str, marque: str, modele: str, llm: Callable[[str], Optional[Fiche]]) -> Optional[Dict[str, Any]]:
   cache_ia = cache_ia_path(url, marque, modele)
   if cache_ia.exists():
-    return json.loads(cache_ia.read_text(encoding="utf-8"))
+    page = json.loads(cache_ia.read_text(encoding="utf-8"))
+    page["constructeur"] = est_constructeur(url, marque)  # recalculé : la règle peut avoir changé
+    return page
 
   md, statut = _telecharger_contenu(pol, url)
   if not md:
@@ -761,8 +780,26 @@ def sans_donnees_substantielles(releves: List[Dict[str, Any]]) -> bool:
                  for r in releves)
 
 
+def harmoniser_puissances(pages: List[Dict[str, Any]], variants: List[Dict[str, Any]]) -> None:
+  """« ÉLECTRIQUE 213 » : un nombre sans unité qui, lu en chevaux, tombe sur une puissance du catalogue."""
+  connues = []
+  for v in variants:
+    pw = v["donnees_techniques"].get("puissance_moteur_kw")
+    connues += [float(x) for x in (pw if isinstance(pw, list) else [pw]) if x]
+  for p in pages:
+    for ver in p["versions"]:
+      n = ver.get("puissance_kw")
+      if not n or any(abs(n - k) <= 6 for k in connues):
+        continue
+      en_kw = round(n * 0.7355)
+      if (any(abs(en_kw - k) <= 1.5 for k in connues)
+          and re.search(rf"(?<![\d.,]){n:g}(?![\d.,])(?!\s*kw)", ver.get("libelle", ""), re.I)):
+        ver["puissance_kw"] = float(en_kw)
+
+
 def releves_pour(pages: List[Dict[str, Any]], variants: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
   out: Dict[str, List[Dict[str, Any]]] = {v["variante_id"]: [] for v in variants}
+  harmoniser_puissances(pages, variants)
   for p in pages:
     versions = [Version(**v) for v in p["versions"]]
     for vid, cands in rapprocher(variants, versions).items():
@@ -776,6 +813,7 @@ def versions_orphelines(pages: List[Dict[str, Any]], variants: List[Dict[str, An
                         stats: Optional[Dict[str, int]] = None) -> List[Dict[str, Any]]:
   """Versions sans équivalent technique : une proposition par motorisation/batterie, jamais une par finition."""
   apparies: set = set()
+  harmoniser_puissances(pages, variants)
   for p in pages:
     versions = [Version(**v) for v in p["versions"]]
     for cands in rapprocher(variants, versions).values():
@@ -955,7 +993,7 @@ def traiter_modele(brand, model, todo, args, pol, llm, urls_manuelles, compteur)
 
   stats_prop: Dict[str, int] = {}
   adds = versions_orphelines(pages, model["variantes"], stats_prop)
-  rems = [v for v in todo if sans_donnees_substantielles(releves[v["variante_id"]]) and not v.get("verification_donnees")]
+  rems: List[Dict[str, Any]] = []  # pas de fiche trouvée ne prouve pas que la variante n'existe pas
   propositions = {
       "ajouter": [{"id": f"A{compteur['A'] + 1 + i}", "modele": model["id"], **ver}
                   for i, ver in enumerate(adds)],
@@ -990,7 +1028,7 @@ def traiter_modele(brand, model, todo, args, pol, llm, urls_manuelles, compteur)
             }
             for r in rel
         ],
-        "decision": consolider(rel, v["donnees_techniques"]) if rel else {},
+        "decision": comparer_catalogue(consolider(rel, v["donnees_techniques"]), v["donnees_techniques"]) if rel else {},
     }
   return out
 
@@ -1020,6 +1058,8 @@ def rendre_md(rapport: Dict[str, Any]) -> str:
       for champ, d in v["decision"].items():
         if d["statut"] == "conflit":
           L.append(f"  - ⚠️ {champ} : CONFLIT " + " | ".join(f"{x['valeur']} ({', '.join(urlparse(s).netloc for s in x['sources'])})" for x in d["valeurs"]))
+        elif d["statut"] == "ecart":
+          L.append(f"  - ⚠️ {champ} : À VÉRIFIER, catalogue {d['ancienne']}, lu {d['valeur']} ({d['motif']}) {', '.join(urlparse(s).netloc for s in d['sources'])}")
         else:
           val = d.get("valeur", d.get("valeurs_ambigues"))
           L.append(f"  - {'✅' if d['statut'] == 'confirme' else '❔'} {champ} : {val} ({d['motif']}) {', '.join(urlparse(s).netloc for s in d['sources'])}")
@@ -1416,6 +1456,15 @@ def selftest() -> int:
   check("kW conservés", corriger_puissance(157, "157 kW (213 PS)") == 157 and corriger_puissance(170, "170 km") == 170)
   coupee = recuperer_fiche('{"versions": [{"libelle": "A", "wltp_km": 400}, {"libelle": "B", "wltp_km": 500, "preuve_wltp": "xxx')
   check("JSON coupé récupéré", coupee is not None and [v.wltp_km for v in coupee.versions] == [400, 500])
+  ec = comparer_catalogue(consolider([rel("https://hyundai.com/x", 620, maker=True)], t), t)
+  inchangee = copy.deepcopy(vars_[1])
+  check("écart avec le catalogue : rien d'écrit", ec["wltp_km"]["statut"] == "ecart" and not appliquer(inchangee, "C", ec))
+  check("concessionnaire non constructeur", not est_constructeur("https://ford-troyes.amplitude-auto.com/x", "Ford")
+        and all(est_constructeur(u, m) for u, m in (("https://europe.nissannews.com", "Nissan"), ("https://www.audi-mediacenter.com", "Audi"),
+                                                    ("https://media.mercedes-benz.com", "Mercedes-Benz"), ("https://mgmotor.com.kh", "MG"))))
+  sans_unite = [{"versions": [{"libelle": "ÉLECTRIQUE 213 (73 kWh)", "puissance_kw": 213.0}]}]
+  harmoniser_puissances(sans_unite, [_variant("e", 73.0, 525, 157)])
+  check("chevaux sans unité convertis", sans_unite[0]["versions"][0]["puissance_kw"] == 157)
   print("Tous les tests passent." if ok else "ÉCHEC")
   return 0 if ok else 1
 
