@@ -437,15 +437,58 @@ def prompt_extraction(marque: str, modele: str, markdown: str) -> str:
     f"=== TEXTE DE LA PAGE ===\n{markdown}\n=== FIN ===")
 
 
+def schema_ollama() -> Dict[str, Any]:
+  """Schéma imposé au modèle : les textes libres sont bornés pour qu'il ne recopie pas la page sans fin."""
+  schema = Fiche.model_json_schema()
+  for nom, champ in schema["$defs"]["Version"]["properties"].items():
+    if nom == "libelle" or nom.startswith("preuve_"):
+      for t in champ.get("anyOf", [champ]):
+        if t.get("type") == "string":
+          t["maxLength"] = 200
+  return schema
+
+
+def recuperer_fiche(reponse: str) -> Optional[Fiche]:
+  """Sauve les versions d'un JSON coupé : objets complets, puis champs complets du dernier."""
+  debut = re.search(r'"versions"\s*:\s*\[', reponse)
+  if not debut:
+    return None
+  versions, pos, decodeur = [], debut.end(), json.JSONDecoder()
+  while (pos := reponse.find("{", pos)) >= 0:
+    try:
+      obj, pos = decodeur.raw_decode(reponse, pos)
+    except ValueError:
+      reste = reponse[pos:]
+      for virgule in reversed([m.start() for m in re.finditer(",", reste)]):
+        try:
+          versions.append(json.loads(reste[:virgule] + "}"))
+          break
+        except ValueError:
+          pass
+      break
+    versions.append(obj)
+  try:
+    fiche = Fiche.model_validate({"versions": versions})
+  except ValueError:
+    return None
+  return fiche if fiche.versions else None
+
+
 def appeler_ollama(prompt: str, model: str) -> Optional[Fiche]:
-  for essai, fmt in enumerate((Fiche.model_json_schema(), "json")):
+  for essai, fmt in enumerate((schema_ollama(), "json")):
+    reponse = ""
     try:
       r = requests.post(f"{OLLAMA_URL}/api/generate", timeout=600, json={
         "model": model, "prompt": prompt, "stream": False, "format": fmt,
-        "options": {"temperature": 0, "seed": 7, "num_ctx": 16384, "num_predict": 2048}})
+        "options": {"temperature": 0, "seed": 7, "num_ctx": 16384, "num_predict": 4096}})
       r.raise_for_status()
-      return Fiche.model_validate_json(r.json().get("response", "{}"))
+      reponse = r.json().get("response", "{}")
+      return Fiche.model_validate_json(reponse)
     except (requests.RequestException, ValueError) as e:
+      fiche = recuperer_fiche(reponse)
+      if fiche:
+        print(f"   🩹 réponse Ollama coupée : {len(fiche.versions)} version(s) récupérée(s)")
+        return fiche
       print(f"   ⚠️ Ollama (essai {essai + 1}) : {str(e)[:120]}")
   return None
 
@@ -1371,6 +1414,8 @@ def selftest() -> int:
   check("variantes déjà sourcées ignorées", [v["variante_id"] for _, _, tv in a_traiter(cat, ["C"], None, False) for v in tv] == ["lr"])
   check("chevaux convertis en kW", corriger_puissance(213, "BEV 74kWh 500km 213HP") == 157 and corriger_puissance(213, "213 PS") == 157)
   check("kW conservés", corriger_puissance(157, "157 kW (213 PS)") == 157 and corriger_puissance(170, "170 km") == 170)
+  coupee = recuperer_fiche('{"versions": [{"libelle": "A", "wltp_km": 400}, {"libelle": "B", "wltp_km": 500, "preuve_wltp": "xxx')
+  check("JSON coupé récupéré", coupee is not None and [v.wltp_km for v in coupee.versions] == [400, 500])
   print("Tous les tests passent." if ok else "ÉCHEC")
   return 0 if ok else 1
 
