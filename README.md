@@ -62,7 +62,7 @@ Les cas courants sont dans `batch\` (détails dans [`batch/LISEZMOI.txt`](batch/
 
 | Batch | Usage |
 |---|---|
-| `full.bat` | scraping complet → estimation → revue IA des meilleures offres (`--no-review` pour s'en passer) |
+| `full.bat` | scraping complet $\rightarrow$ estimation $\rightarrow$ revue IA des meilleures offres (`--no-review` pour s'en passer) |
 | `update.bat` | mise à jour rapide (premières pages) |
 | `replay.bat` | rejeu hors ligne après modification de `models.json` ou des règles |
 | `estimate.bat` | estimation seule |
@@ -84,7 +84,7 @@ Des mots signal (accident, Car-Pass, ex-leasing...) sont aussi repérés sans IA
 mémorisée dans `data/offer_reviews.json` et n'est pas refaite (`--force` pour la refaire) ; l'estimation qui suit
 ajoute à l'Excel les colonnes « Revue IA » (nombre de points, en rouge si un point négatif est fort),
 « Revue IA : points clés », un lien vers le rapport et la « Confiance revue IA » : note de -1 (très mauvaise annonce)
-à +1 (très bonne), calculée sans IA à partir des points à citation vérifiée, qui ajuste le prix estimé de ±5 % au plus
+à +1 (très bonne), calculée sans IA à partir des points à citation vérifiée, qui ajuste le prix estimé de $\pm$5 % au plus
 (« Coef. Revue IA »).
 
 `batch\full.bat` enchaîne automatiquement cette revue pour les 5 meilleures offres de chaque segment
@@ -95,18 +95,72 @@ ou la variable `CARSCRAPPER_REVIEW=0` la désactivent.
   par défaut `gemma4:12b`, qui tient dans 12 Go de VRAM : `ollama pull gemma4:12b` sur la machine Ollama.
 - Site qui bloque la lecture : copier le texte de l'annonce dans un fichier et ajouter `--text-file page.txt`.
 
-## Organisation
+## Batches (Détails)
 
-- `src/paths.py` : emplacements des fichiers (`data/` pour l'état du pipeline, `output/` pour les résultats).
-- `src/pipeline.py` : étapes rejouables `scrape → match → details → resolve`.
-- `src/*scraper.py` : un scraper par site.
-- `src/variant_resolver.py`, `src/spec_hints.py` : identification de la variante.
-- `src/market_estimator.py` : valorisation et export Excel.
-- `src/references.py` : voitures de référence par segment (`data/references.json`).
-- `src/offer_review.py` : revue d'une offre par IA locale (`batch/review.bat`).
-- `models.json` : référentiel des modèles et variantes (données techniques, plateforme, simulations 1 000 km).
-- `classification_marques_belgique-v3.json` : scores de marque.
-- `CLAUDE.md` : conventions et pièges, pour les assistants de code comme pour les humains.
+Les batchs permettent d'exécuter les différentes étapes du pipeline de manière isolée ou complète.
+
+| Batch | Description |
+|---|---|
+| `full.bat` | Traitement complet : scraping $\rightarrow$ match $\rightarrow$ details $\rightarrow$ résolution $\rightarrow$ estimation. Les annonces non revues deviennent inactives. Puis revue IA (Ollama) des 5 meilleures offres de chaque segment. |
+| `full-publish.bat` | Chaîne complète jusqu'à la publication : `full.bat` suivi de `upload_report.bat`. Aucun envoi si le traitement échoue. |
+| `upload_report.bat` | Publie `output/public/` sur le site. Zip des fichiers et POST vers la route d'import. Vérifie la conformité (pas de prix estimé/indice/coefficients). |
+| `reset-all.bat` | Archive les dossiers `data/` et `output/` dans `archives/` puis relance `full.bat`. |
+| `update.bat` | Mise à jour rapide (3 premières pages par source) : nouvelles annonces, prix, retentatives de fiches. |
+| `replay.bat` | Rejeu hors ligne après modification de `models.json` ou des règles. Refait le matching, la résolution et l'estimation. |
+| `estimate.bat` | Estimation seule. Calcule l'indice et exporte les résultats (y compris `output/public/`). |
+| `set_reference_variant.bat` | Choix des voitures de référence (obligatoire avant estimation). Enregistre dans `data/references.json`. |
+| `simulate.bat` | Recalcule la simulation 1000 km de toutes les variantes de `models.json`, puis `resolve` + `estimate`. |
+| `review.bat` | Revue d'offres par IA locale (Ollama, `gemma4:12b`). Analyse les points ignorés par l'indice (accidents, options, etc.). |
+| `details-retry.bat` | Retente les fiches de détail en échec (même abandonnées après 3 essais). |
+| `refresh-source.bat` | Après correction d'un scraper : re-scrape UNE source et relit ses fiches de détail, puis estimation. |
+| `debug-renew.bat` | Diagnostic de la lecture des annonces Renew (km, SoH) : enregistre le HTML reçu. |
+| `_env.bat`, `_estimate.bat`, `_review.bat` | Utilitaires internes (ne pas lancer directement). |
+
+## Fichiers Python et fonctionnalités
+
+| Fichier | Fonctionnalité |
+|---|---|
+| `pipeline.py` | Orchestration principale du flux de données (scrape $\rightarrow$ match $\rightarrow$ details $\rightarrow$ resolve). |
+| `market_estimator.py` | Moteur de calcul du prix estimé, de l'indice d'opportunité et des étoiles. |
+| `variant_resolver.py` | Sélection déterministe de la variante de modèle la plus probable. |
+| `spec_hints.py` | Heuristiques pour extraire les informations de batterie et WLTP. |
+| `offer_review.py` | Interface avec Ollama pour générer des revues d'offres par IA. |
+| `public_export.py` | Génération des fichiers destinés à la publication (sans données privées). |
+| `upload_report.py` | Envoi du package de publication vers le site Base44. |
+| `excel_doc.py` | Génération de la documentation et des onglets explicatifs dans le fichier Excel. |
+| `paths.py` | Centralisation des chemins de fichiers et des constantes du projet. |
+| `model_catalog_matcher.py` | Correspondance entre les annonces scrapées et le catalogue de modèles. |
+| `review_store.py` | Gestion et mise en cache des revues IA. |
+| `stagestore.py` | Gestion de la persistance des données étape par étape du pipeline. |
+| `brandfilter.py` | Filtrage des marques basé sur les scores de maturité EV. |
+| `enrich_datasheets.py` | Enrichissement des données techniques des fiches. |
+| `enrich_evdb.py` | Enrichissement de la base de données EV. |
+| `algorithme_simulation_humaine.py` | Calcul des simulations de consommation réelle. |
+| `scrapers (*scraper.py)` | Extraction des données sources (AutoScout24, MyWay, Spoticar, Renew, Cardoen). |
+
+## Fichiers de données (JSON)
+
+| Fichier | Description | Format / Contenu |
+|---|---|---|
+| `data/raw_listings.json` | Faits bruts et historique | Données brutes de chaque annonce, historique des prix, statut `active`, `details_at` / `details_failures`. |
+| `data/catalog_matches.json` | Résultat du matching | Correspondance `(marque_id, modele_id)` ou raison du rejet pour chaque annonce. |
+| `data/resolution_log.json` | Log de résolution | Détails sur la variante choisie, la méthode utilisée, les `pool_ids` et l'empreinte d'entrée. |
+| `data/resolved_cars.json` | Cache final (TinyDB) | Données finalisées utilisées par l'estimateur. |
+| `data/offer_reviews.json` | Magasin de revues IA | Revues générées par Ollama, indexées par URL normalisée. |
+| `data/references.json` | Références de segment | Liste des voitures de référence choisies par segment (via `set_reference_variant.bat`). |
+| `models.json` | Référentiel modèles | Liste exhaustive des variantes, données techniques et simulations de 1000 km. |
+| `classification_marques_belgique-v3.json` | Scores de marques | Scores de maturité et de confiance par marque pour le filtrage et les coefficients. |
+
+## Sorties et résultats
+
+| Fichier / Dossier | Description | Format |
+|---|---|---|
+| `output/best_ev_opportunities.xlsx` | Résultat complet pour analyse locale | Classeur Excel avec indices, coefficients et revue IA. |
+| `output/best_ev_opportunities.csv` | Résultat complet pour analyse locale | Version CSV du classeur Excel. |
+| `output/public/` | Contenu destiné au site web | Classeur Excel sans données privées, rapports nettoyés. |
+| `output/reviews/` | Rapports de revue IA détaillés | Fichiers Markdown (`.md`) pour chaque annonce revue. |
+| `data/` | État du pipeline | Contient les fichiers de transition et les caches (`raw_listings`, `catalog_matches`, `resolution_log`, `resolved_cars`). |
+| `archives/` | Historique | Archives des dossiers `data/` et `output/` lors de l'exécution de `reset-all.bat`. |
 
 ## Avertissements
 
