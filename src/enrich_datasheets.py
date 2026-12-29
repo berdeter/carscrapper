@@ -1191,7 +1191,11 @@ def run(args: argparse.Namespace, llm: Optional[Callable[[str], Optional[Fiche]]
   compteur = {"A": 0, "R": 0}
   arret = {"oui": False}
   signal.signal(signal.SIGINT, lambda *a: arret.update(oui=True) or print("\n⏹️  arrêt demandé : fin du modèle en cours…"))
-  liste = list(a_traiter(catalog, [s.strip() for s in args.segment.split(",")], args.models.split(",") if args.models else None, args.force))
+  models_to_process = args.models.split(",") if args.models else None
+  if args.url and args.url in urls_manuelles:
+    models_to_process = [urls_manuelles[args.url]["model_id"]]
+   
+  liste = list(a_traiter(catalog, [s.strip() for s in args.segment.split(",")], models_to_process, args.force))
   if args.limit:
     liste = liste[:args.limit]
   print(f"{len(liste)} modèle(s) à traiter")
@@ -1308,6 +1312,7 @@ def selftest() -> int:
 
 def main(argv: Optional[List[str]] = None) -> int:
   ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+  ap.add_argument("--url", help="URL of the datasheet to process")
   ap.add_argument("--segment", default="C")
   ap.add_argument("--models", help="id_modele séparés par des virgules")
   ap.add_argument("--limit", type=int)
