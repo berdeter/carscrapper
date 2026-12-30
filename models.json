@@ -2494,10 +2494,10 @@
               "generation": "Phase 1 (2022-2026)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 40.0,
-                "autonomie_wltp_km": 300,
+                "autonomie_wltp_km": 313,
                 "temps_charge_10_80_min": 30,
                 "puissance_dc_max_kw": 85,
-                "conso_wltp_theorique_kwh_100km": 13.33,
+                "conso_wltp_theorique_kwh_100km": 12.78,
                 "puissance_charge_moyenne_10_80_kw": 56.0,
                 "puissance_moteur_kw": 96,
                 "ratio_autoroute_130": 1.42
@@ -2507,15 +2507,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "11h27",
-                "temps_minutes": 686.6,
-                "temps_heures_decimales": 11.44,
+                "temps_formate": "11h05",
+                "temps_minutes": 665.4,
+                "temps_heures_decimales": 11.09,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 81.6,
-                "nb_arrets": 6,
-                "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 66.6,
-                "autonomie_autoroute_km": 209.0
+                "temps_perdu_min": 60.4,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 4,
+                "pause_supplementaire_min": 60.4,
+                "autonomie_autoroute_km": 218.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -2531,11 +2531,11 @@
                   "confiance": "moyenne"
                 },
                 "pompe_a_chaleur": {
-                  "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "valeur": "serie",
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "selon_finition",
+                  "valeur": "serie",
                   "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
@@ -2550,9 +2550,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+                "source": "EV Database (29/12/2026, https://ev-database.org/car/1536/Renault-Megane-E-Tech-EV40-130hp). Sièges et volant chauffants : non vérifiés."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.42 d'après l'essai « Renault Megane e-Tech 22kW EV60 Techno Optimum Charge » (lachaineev.fr)"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.42 d'après l'essai « Renault Megane e-Tech 22kW EV60 Techno Optimum Charge » (lachaineev.fr)",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1536/Renault-Megane-E-Tech-EV40-130hp",
+                "date": "29/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 85 kW, ignorée)"
+              }
             },
             {
               "variante_id": "renault_megane_ev60_130",
@@ -2560,10 +2566,10 @@
               "generation": "Phase 1 (2022-2026)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 60.0,
-                "autonomie_wltp_km": 450,
+                "autonomie_wltp_km": 470,
                 "temps_charge_10_80_min": 37,
                 "puissance_dc_max_kw": 130,
-                "conso_wltp_theorique_kwh_100km": 13.33,
+                "conso_wltp_theorique_kwh_100km": 12.77,
                 "puissance_charge_moyenne_10_80_kw": 68.1,
                 "puissance_moteur_kw": 96,
                 "ratio_autoroute_130": 1.42
@@ -2574,15 +2580,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h24",
-                "temps_minutes": 624.2,
-                "temps_heures_decimales": 10.4,
+                "temps_formate": "10h18",
+                "temps_minutes": 617.8,
+                "temps_heures_decimales": 10.3,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 19.2,
+                "temps_perdu_min": 12.8,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 19.2,
-                "autonomie_autoroute_km": 313.0
+                "pause_supplementaire_min": 12.8,
+                "autonomie_autoroute_km": 327.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -2598,11 +2604,11 @@
                   "confiance": "moyenne"
                 },
                 "pompe_a_chaleur": {
-                  "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "valeur": "serie",
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "selon_finition",
+                  "valeur": "serie",
                   "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
@@ -2617,9 +2623,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+                "source": "EV Database (30/12/2026, https://ev-database.org/car/1588/Renault-Megane-E-Tech-EV60-130hp). Sièges et volant chauffants : non vérifiés."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.42 d'après l'essai « Renault Megane e-Tech 22kW EV60 Techno Optimum Charge » (lachaineev.fr)"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.42 d'après l'essai « Renault Megane e-Tech 22kW EV60 Techno Optimum Charge » (lachaineev.fr)",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1588/Renault-Megane-E-Tech-EV60-130hp",
+                "date": "30/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 129 kW, ignorée)"
+              }
             },
             {
               "variante_id": "renault_megane_ev60_220",
@@ -2715,10 +2727,10 @@
               "generation": "2024+",
               "donnees_techniques": {
                 "batterie_utile_kwh": 60.0,
-                "autonomie_wltp_km": 420,
+                "autonomie_wltp_km": 430,
                 "temps_charge_10_80_min": 37,
                 "puissance_dc_max_kw": 130,
-                "conso_wltp_theorique_kwh_100km": 14.29,
+                "conso_wltp_theorique_kwh_100km": 13.95,
                 "puissance_charge_moyenne_10_80_kw": 68.1,
                 "puissance_moteur_kw": 125,
                 "ratio_autoroute_130": 1.56
@@ -2728,15 +2740,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h51",
-                "temps_minutes": 651.1,
-                "temps_heures_decimales": 10.85,
+                "temps_formate": "10h47",
+                "temps_minutes": 646.9,
+                "temps_heures_decimales": 10.78,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 46.1,
+                "temps_perdu_min": 41.9,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 46.1,
-                "autonomie_autoroute_km": 266.0
+                "pause_supplementaire_min": 41.9,
+                "autonomie_autoroute_km": 273.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -2756,7 +2768,7 @@
                   "confiance": "moyenne"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "selon_finition",
+                  "valeur": "serie",
                   "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
@@ -2771,9 +2783,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+                "source": "EV Database (30/12/2026, https://ev-database.org/car/3218/Renault-Scenic-E-Tech-EV60-170hp). Sièges et volant chauffants : non vérifiés."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.56 d'après l'essai « Renault Scenic EV87 Iconic 7kW » (lachaineev.fr)"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.56 d'après l'essai « Renault Scenic EV87 Iconic 7kW » (lachaineev.fr)",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/3218/Renault-Scenic-E-Tech-EV60-170hp",
+                "date": "30/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 129 kW, ignorée)"
+              }
             },
             {
               "variante_id": "renault_scenic_ev87_220",
@@ -3959,10 +3977,10 @@
               "generation": "Gén 1 (2021-2024)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 52.0,
-                "autonomie_wltp_km": 363,
+                "autonomie_wltp_km": 361,
                 "temps_charge_10_80_min": 29,
                 "puissance_dc_max_kw": 110,
-                "conso_wltp_theorique_kwh_100km": 14.33,
+                "conso_wltp_theorique_kwh_100km": 14.4,
                 "puissance_charge_moyenne_10_80_kw": 75.3,
                 "puissance_moteur_kw": [
                   109,
@@ -3975,15 +3993,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h36",
-                "temps_minutes": 636.2,
-                "temps_heures_decimales": 10.6,
+                "temps_formate": "10h37",
+                "temps_minutes": 636.9,
+                "temps_heures_decimales": 10.61,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 31.2,
+                "temps_perdu_min": 31.9,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 31.2,
-                "autonomie_autoroute_km": 256.0
+                "pause_supplementaire_min": 31.9,
+                "autonomie_autoroute_km": 255.0
               },
               "plateforme": {
                 "type": "native",
@@ -4000,10 +4018,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -4017,7 +4036,13 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (30/12/2026, https://ev-database.org/car/1411/Volkswagen-ID4-Pure-Performance). Sièges et volant chauffants : non vérifiés."
+              },
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1411/Volkswagen-ID4-Pure-Performance",
+                "date": "30/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 50 kW, ignorée)"
               }
             },
             {
@@ -4674,10 +4699,10 @@
               "generation": "Gén 1 (2022-2024)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 490,
+                "autonomie_wltp_km": 495,
                 "temps_charge_10_80_min": 32,
                 "puissance_dc_max_kw": 135,
-                "conso_wltp_theorique_kwh_100km": 15.71,
+                "conso_wltp_theorique_kwh_100km": 15.56,
                 "puissance_charge_moyenne_10_80_kw": 101.1,
                 "puissance_moteur_kw": 220
               },
@@ -4686,15 +4711,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h09",
-                "temps_minutes": 608.6,
-                "temps_heures_decimales": 10.14,
+                "temps_formate": "10h07",
+                "temps_minutes": 607.4,
+                "temps_heures_decimales": 10.12,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 3.6,
+                "temps_perdu_min": 2.4,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 3.6,
-                "autonomie_autoroute_km": 330.0
+                "pause_supplementaire_min": 2.4,
+                "autonomie_autoroute_km": 333.0
               },
               "plateforme": {
                 "type": "native",
@@ -4711,10 +4736,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -4728,9 +4754,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (30/12/2026, https://ev-database.org/car/1558/Volkswagen-ID5-GTX). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1558/Volkswagen-ID5-GTX",
+                "date": "30/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 175 kW, ignorée)"
+              }
             },
             {
               "variante_id": "vw_id_5_gtx_79",
@@ -5149,7 +5181,8 @@
                   "confiance": "moyenne"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "absent",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -5163,9 +5196,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (30/12/2026, https://ev-database.org/car/1339/Kia-e-Niro-39-kWh). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1339/Kia-e-Niro-39-kWh",
+                "date": "30/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : aucune différence avec le catalogue ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 44 kW, ignorée)"
+              }
             },
             {
               "variante_id": "kia_eniro_64",
@@ -7875,10 +7914,10 @@
               "generation": "2025+",
               "donnees_techniques": {
                 "batterie_utile_kwh": 96.9,
-                "autonomie_wltp_km": 701,
+                "autonomie_wltp_km": 708,
                 "temps_charge_10_80_min": 30,
                 "puissance_dc_max_kw": 160,
-                "conso_wltp_theorique_kwh_100km": 13.82,
+                "conso_wltp_theorique_kwh_100km": 13.69,
                 "puissance_charge_moyenne_10_80_kw": 135.7,
                 "puissance_moteur_kw": 170,
                 "ratio_autoroute_130": 1.52
@@ -7898,7 +7937,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 456.0
+                "autonomie_autoroute_km": 461.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -7914,11 +7953,11 @@
                   "confiance": "moyenne"
                 },
                 "pompe_a_chaleur": {
-                  "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "valeur": "serie",
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "absent",
+                  "valeur": "serie",
                   "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
@@ -7933,9 +7972,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
+                "source": "EV Database (29/12/2026, https://ev-database.org/car/2005/Peugeot-e-3008-97-kWh-Long-Range). Sièges et volant chauffants : non vérifiés."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.52 d'après l'essai « Peugeot e3008 Allure » (lachaineev.fr)"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.52 d'après l'essai « Peugeot e3008 Allure » (lachaineev.fr)",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/2005/Peugeot-e-3008-97-kWh-Long-Range",
+                "date": "29/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 160 kW, ignorée)"
+              }
             }
           ],
           "exiger_indice_ev": true
@@ -8555,10 +8600,10 @@
               "generation": "Gén 1 (2021-2024)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 520,
+                "autonomie_wltp_km": 524,
                 "temps_charge_10_80_min": 29,
                 "puissance_dc_max_kw": 135,
-                "conso_wltp_theorique_kwh_100km": 14.81,
+                "conso_wltp_theorique_kwh_100km": 14.69,
                 "puissance_charge_moyenne_10_80_kw": 111.5,
                 "puissance_moteur_kw": 150
               },
@@ -8575,7 +8620,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 350.0
+                "autonomie_autoroute_km": 353.0
               },
               "plateforme": {
                 "type": "native",
@@ -8592,10 +8637,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "absent",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -8609,9 +8655,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (29/12/2026, https://ev-database.org/car/1490/Audi-Q4-e-tron-40). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1490/Audi-Q4-e-tron-40",
+                "date": "29/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 143 kW, ignorée)"
+              }
             },
             {
               "variante_id": "audi_q4_40_63",
@@ -8688,10 +8740,10 @@
               "generation": "Gén 1 (2024-2026)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 560,
+                "autonomie_wltp_km": 563,
                 "temps_charge_10_80_min": 28,
                 "puissance_dc_max_kw": 175,
-                "conso_wltp_theorique_kwh_100km": 13.75,
+                "conso_wltp_theorique_kwh_100km": 13.68,
                 "puissance_charge_moyenne_10_80_kw": 115.5,
                 "puissance_moteur_kw": 210
               },
@@ -8708,7 +8760,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 377.0
+                "autonomie_autoroute_km": 379.0
               },
               "plateforme": {
                 "type": "native",
@@ -8725,10 +8777,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -8742,9 +8795,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (30/12/2026, https://ev-database.org/car/2013/Audi-Q4-e-tron-45). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/2013/Audi-Q4-e-tron-45",
+                "date": "30/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km"
+              }
             },
             {
               "variante_id": "audi_q4_50",
@@ -8752,10 +8811,10 @@
               "generation": "Gén 1 (2021-2024)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 488,
+                "autonomie_wltp_km": 511,
                 "temps_charge_10_80_min": 29,
                 "puissance_dc_max_kw": 135,
-                "conso_wltp_theorique_kwh_100km": 15.78,
+                "conso_wltp_theorique_kwh_100km": 15.07,
                 "puissance_charge_moyenne_10_80_kw": 111.5,
                 "puissance_moteur_kw": 220
               },
@@ -8772,7 +8831,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 328.0
+                "autonomie_autoroute_km": 344.0
               },
               "plateforme": {
                 "type": "native",
@@ -8789,10 +8848,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "absent",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -8806,9 +8866,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (29/12/2026, https://ev-database.org/car/1491/Audi-Q4-e-tron-50-quattro). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1491/Audi-Q4-e-tron-50-quattro",
+                "date": "29/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 175 kW, ignorée)"
+              }
             },
             {
               "variante_id": "audi_q4_55",
@@ -8816,10 +8882,10 @@
               "generation": "Gén 1 (2024-2026)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 520,
+                "autonomie_wltp_km": 525,
                 "temps_charge_10_80_min": 28,
                 "puissance_dc_max_kw": 175,
-                "conso_wltp_theorique_kwh_100km": 14.81,
+                "conso_wltp_theorique_kwh_100km": 14.67,
                 "puissance_charge_moyenne_10_80_kw": 115.5,
                 "puissance_moteur_kw": 250
               },
@@ -8836,7 +8902,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 350.0
+                "autonomie_autoroute_km": 353.0
               },
               "plateforme": {
                 "type": "native",
@@ -8853,10 +8919,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -8870,9 +8937,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (30/12/2026, https://ev-database.org/car/2015/Audi-Q4-e-tron-55-quattro). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/2015/Audi-Q4-e-tron-55-quattro",
+                "date": "30/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km"
+              }
             },
             {
               "variante_id": "audi_q4_etron_p210",
@@ -8995,10 +9068,10 @@
               "generation": "Gén 1 (2021-2024)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 534,
+                "autonomie_wltp_km": 537,
                 "temps_charge_10_80_min": 29,
                 "puissance_dc_max_kw": 135,
-                "conso_wltp_theorique_kwh_100km": 14.42,
+                "conso_wltp_theorique_kwh_100km": 14.34,
                 "puissance_charge_moyenne_10_80_kw": 111.5,
                 "puissance_moteur_kw": 150
               },
@@ -9015,7 +9088,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 359.0
+                "autonomie_autoroute_km": 361.0
               },
               "plateforme": {
                 "type": "native",
@@ -9032,10 +9105,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "absent",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -9049,9 +9123,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (29/12/2026, https://ev-database.org/car/1528/Audi-Q4-Sportback-e-tron-40). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1528/Audi-Q4-Sportback-e-tron-40",
+                "date": "29/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 143 kW, ignorée)"
+              }
             },
             {
               "variante_id": "audi_q4_sb_40_63",
@@ -9128,10 +9208,10 @@
               "generation": "Gén 1 (2024-2026)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 570,
+                "autonomie_wltp_km": 579,
                 "temps_charge_10_80_min": 28,
                 "puissance_dc_max_kw": 175,
-                "conso_wltp_theorique_kwh_100km": 13.51,
+                "conso_wltp_theorique_kwh_100km": 13.3,
                 "puissance_charge_moyenne_10_80_kw": 115.5,
                 "puissance_moteur_kw": 210
               },
@@ -9148,7 +9228,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 383.0
+                "autonomie_autoroute_km": 390.0
               },
               "plateforme": {
                 "type": "native",
@@ -9165,10 +9245,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -9182,9 +9263,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (30/12/2026, https://ev-database.org/car/2016/Audi-Q4-Sportback-e-tron-45). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/2016/Audi-Q4-Sportback-e-tron-45",
+                "date": "30/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km"
+              }
             },
             {
               "variante_id": "audi_q4_sb_50",
@@ -9192,10 +9279,10 @@
               "generation": "Gén 1 (2021-2024)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 497,
+                "autonomie_wltp_km": 522,
                 "temps_charge_10_80_min": 29,
                 "puissance_dc_max_kw": 135,
-                "conso_wltp_theorique_kwh_100km": 15.49,
+                "conso_wltp_theorique_kwh_100km": 14.75,
                 "puissance_charge_moyenne_10_80_kw": 111.5,
                 "puissance_moteur_kw": 220
               },
@@ -9212,7 +9299,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 334.0
+                "autonomie_autoroute_km": 351.0
               },
               "plateforme": {
                 "type": "native",
@@ -9229,10 +9316,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "absent",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -9246,9 +9334,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (29/12/2026, https://ev-database.org/car/1492/Audi-Q4-Sportback-e-tron-50-quattro). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier."
+              "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1492/Audi-Q4-Sportback-e-tron-50-quattro",
+                "date": "29/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 175 kW, ignorée)"
+              }
             },
             {
               "variante_id": "audi_q4_sb_55",
@@ -9534,7 +9628,8 @@
                   "valeur": "inconnu"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "absent",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -9548,9 +9643,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
+                "source": "EV Database (30/12/2026, https://ev-database.org/car/1019/Nissan-LEAF-24-kWh). Sièges et volant chauffants : non vérifiés."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1019/Nissan-LEAF-24-kWh",
+                "date": "30/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : aucune différence avec le catalogue ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 46 kW, ignorée)"
+              }
             },
             {
               "variante_id": "nissan_leaf_30",
@@ -9597,7 +9698,8 @@
                   "valeur": "inconnu"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "absent",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -9611,9 +9713,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
+                "source": "EV Database (29/12/2026, https://ev-database.org/car/1020/Nissan-LEAF-30-kWh). Sièges et volant chauffants : non vérifiés."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1020/Nissan-LEAF-30-kWh",
+                "date": "29/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : aucune différence avec le catalogue ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 47 kW, ignorée)"
+              }
             },
             {
               "variante_id": "nissan_leaf_40",
@@ -9621,10 +9729,10 @@
               "generation": "Leaf II (2018-2025)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 39.0,
-                "autonomie_wltp_km": 270,
+                "autonomie_wltp_km": 285,
                 "temps_charge_10_80_min": 40,
                 "puissance_dc_max_kw": 50,
-                "conso_wltp_theorique_kwh_100km": 14.44,
+                "conso_wltp_theorique_kwh_100km": 13.68,
                 "puissance_charge_moyenne_10_80_kw": 40.9,
                 "puissance_moteur_kw": 110
               },
@@ -9633,15 +9741,15 @@
               ],
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "12h32",
-                "temps_minutes": 751.6,
-                "temps_heures_decimales": 12.53,
+                "temps_formate": "12h17",
+                "temps_minutes": 736.7,
+                "temps_heures_decimales": 12.28,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 146.6,
+                "temps_perdu_min": 131.7,
                 "nb_arrets": 6,
                 "nb_etapes_raccourcies": 5,
-                "pause_supplementaire_min": 131.6,
-                "autonomie_autoroute_km": 182.0
+                "pause_supplementaire_min": 116.7,
+                "autonomie_autoroute_km": 192.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -9657,10 +9765,12 @@
                   "confiance": "moyenne"
                 },
                 "pompe_a_chaleur": {
-                  "valeur": "inconnu"
+                  "valeur": "selon_finition",
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "absent",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -9674,9 +9784,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
+                "source": "EV Database (30/12/2026, https://ev-database.org/car/1106/Nissan-LEAF-40-kWh). Sièges et volant chauffants : non vérifiés."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1106/Nissan-LEAF-40-kWh",
+                "date": "30/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 46 kW, ignorée)"
+              }
             },
             {
               "variante_id": "nissan_leaf_62",
@@ -9721,10 +9837,12 @@
                   "confiance": "moyenne"
                 },
                 "pompe_a_chaleur": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "absent",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -9738,9 +9856,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
+                "source": "EV Database (30/12/2026, https://ev-database.org/car/1144/Nissan-LEAF-eplus-62-kWh). Sièges et volant chauffants : non vérifiés."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1144/Nissan-LEAF-eplus-62-kWh",
+                "date": "30/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : aucune différence avec le catalogue ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 46 kW, ignorée)"
+              }
             },
             {
               "variante_id": "nissan_leaf3_52",
@@ -9817,10 +9941,10 @@
               "generation": "Leaf III (2026+)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 75.0,
-                "autonomie_wltp_km": 623,
+                "autonomie_wltp_km": 624,
                 "temps_charge_10_80_min": 35,
                 "puissance_dc_max_kw": 150,
-                "conso_wltp_theorique_kwh_100km": 12.04,
+                "conso_wltp_theorique_kwh_100km": 12.02,
                 "puissance_charge_moyenne_10_80_kw": 90.0,
                 "puissance_moteur_kw": 160
               },
@@ -9837,7 +9961,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 419.0
+                "autonomie_autoroute_km": 420.0
               },
               "plateforme": {
                 "type": "dediee",
@@ -9853,10 +9977,12 @@
                   "confiance": "moyenne"
                 },
                 "pompe_a_chaleur": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -9870,9 +9996,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
+                "source": "EV Database (29/12/2026, https://ev-database.org/car/3366/Nissan-LEAF-Extended-Range-75-kWh). Sièges et volant chauffants : non vérifiés."
               },
-              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat"
+              "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/3366/Nissan-LEAF-Extended-Range-75-kWh",
+                "date": "29/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 150 kW, ignorée)"
+              }
             }
           ]
         }
@@ -10660,23 +10792,23 @@
               "generation": "Phase 1 (2021-2024)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 58.0,
-                "autonomie_wltp_km": 426,
+                "autonomie_wltp_km": 427,
                 "temps_charge_10_80_min": 35,
                 "puissance_dc_max_kw": 120,
-                "conso_wltp_theorique_kwh_100km": 13.62,
+                "conso_wltp_theorique_kwh_100km": 13.58,
                 "puissance_charge_moyenne_10_80_kw": 69.6,
                 "puissance_moteur_kw": 150
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
                 "temps_formate": "10h34",
-                "temps_minutes": 634.1,
-                "temps_heures_decimales": 10.57,
+                "temps_minutes": 633.6,
+                "temps_heures_decimales": 10.56,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 29.1,
+                "temps_perdu_min": 28.6,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 29.1,
+                "pause_supplementaire_min": 28.6,
                 "autonomie_autoroute_km": 287.0
               },
               "plateforme": {
@@ -10697,7 +10829,8 @@
                   "confiance": "moyenne"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "absent",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -10711,7 +10844,13 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (29/12/2026, https://ev-database.org/car/1516/CUPRA-Born-150-kW---58-kWh). Sièges et volant chauffants : non vérifiés."
+              },
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1516/CUPRA-Born-150-kW---58-kWh",
+                "date": "29/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 124 kW, ignorée)"
               }
             },
             {
@@ -10790,11 +10929,11 @@
               "generation": "Phase 1 (2024-2026)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 59.0,
-                "autonomie_wltp_km": 428,
-                "temps_charge_10_80_min": 25,
+                "autonomie_wltp_km": 427,
+                "temps_charge_10_80_min": 24,
                 "puissance_dc_max_kw": 165,
-                "conso_wltp_theorique_kwh_100km": 13.79,
-                "puissance_charge_moyenne_10_80_kw": 99.1,
+                "conso_wltp_theorique_kwh_100km": 13.82,
+                "puissance_charge_moyenne_10_80_kw": 103.2,
                 "puissance_moteur_kw": [
                   150,
                   170
@@ -10802,15 +10941,15 @@
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h12",
-                "temps_minutes": 612.4,
-                "temps_heures_decimales": 10.21,
+                "temps_formate": "10h11",
+                "temps_minutes": 610.8,
+                "temps_heures_decimales": 10.18,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 7.4,
+                "temps_perdu_min": 5.8,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 7.4,
-                "autonomie_autoroute_km": 288.0
+                "pause_supplementaire_min": 5.8,
+                "autonomie_autoroute_km": 287.0
               },
               "plateforme": {
                 "type": "native",
@@ -10827,10 +10966,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -10844,7 +10984,13 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (30/12/2026, https://ev-database.org/car/2233/CUPRA-Born-170-kW---59-kWh). Sièges et volant chauffants : non vérifiés."
+              },
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/2233/CUPRA-Born-170-kW---59-kWh",
+                "date": "30/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km, temps_charge_10_80_min"
               }
             },
             {
@@ -10853,10 +10999,10 @@
               "generation": "Phase 1 (2022-2025)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 77.0,
-                "autonomie_wltp_km": 551,
+                "autonomie_wltp_km": 552,
                 "temps_charge_10_80_min": 30,
                 "puissance_dc_max_kw": 170,
-                "conso_wltp_theorique_kwh_100km": 13.97,
+                "conso_wltp_theorique_kwh_100km": 13.95,
                 "puissance_charge_moyenne_10_80_kw": 107.8,
                 "puissance_moteur_kw": 170
               },
@@ -10894,7 +11040,8 @@
                   "confiance": "moyenne"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "absent",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -10908,7 +11055,13 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (30/12/2026, https://ev-database.org/car/1518/CUPRA-Born-170-kW---77-kWh). Sièges et volant chauffants : non vérifiés."
+              },
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/1518/CUPRA-Born-170-kW---77-kWh",
+                "date": "30/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km ; pas de tableau « Claimed Specifications » 10-80 % : recharge du catalogue conservée (mesure Fastned 175 kW, ignorée)"
               }
             },
             {
@@ -10917,11 +11070,11 @@
               "generation": "Phase 1-2 (2025+)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 79.0,
-                "autonomie_wltp_km": 600,
-                "temps_charge_10_80_min": 29,
-                "puissance_dc_max_kw": 183,
-                "conso_wltp_theorique_kwh_100km": 13.17,
-                "puissance_charge_moyenne_10_80_kw": 114.4,
+                "autonomie_wltp_km": 562,
+                "temps_charge_10_80_min": 28,
+                "puissance_dc_max_kw": 175,
+                "conso_wltp_theorique_kwh_100km": 14.06,
+                "puissance_charge_moyenne_10_80_kw": 118.5,
                 "puissance_moteur_kw": 170
               },
               "simulation_humaine_1000km": {
@@ -10934,7 +11087,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 404.0
+                "autonomie_autoroute_km": 378.0
               },
               "plateforme": {
                 "type": "native",
@@ -10951,10 +11104,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -10968,7 +11122,13 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (30/12/2026, https://ev-database.org/car/3263/CUPRA-Born-170-kW---79-kWh). Sièges et volant chauffants : non vérifiés."
+              },
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/3263/CUPRA-Born-170-kW---79-kWh",
+                "date": "30/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km, puissance_dc_max_kw, temps_charge_10_80_min"
               }
             },
             {
@@ -10977,10 +11137,10 @@
               "generation": "Phase 1-2 (2024+)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 79.0,
-                "autonomie_wltp_km": 570,
+                "autonomie_wltp_km": 594,
                 "temps_charge_10_80_min": 26,
                 "puissance_dc_max_kw": 185,
-                "conso_wltp_theorique_kwh_100km": 13.86,
+                "conso_wltp_theorique_kwh_100km": 13.3,
                 "puissance_charge_moyenne_10_80_kw": 127.6,
                 "puissance_moteur_kw": 240
               },
@@ -10997,7 +11157,7 @@
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
                 "pause_supplementaire_min": 0.0,
-                "autonomie_autoroute_km": 383.0
+                "autonomie_autoroute_km": 400.0
               },
               "plateforme": {
                 "type": "native",
@@ -11014,10 +11174,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -11031,7 +11192,13 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (30/12/2026, https://ev-database.org/car/2128/CUPRA-Born-VZ). Sièges et volant chauffants : non vérifiés."
+              },
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/2128/CUPRA-Born-VZ",
+                "date": "30/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km"
               }
             },
             {
@@ -11040,24 +11207,24 @@
               "generation": "Phase 2 (2026+)",
               "donnees_techniques": {
                 "batterie_utile_kwh": 58.0,
-                "autonomie_wltp_km": 450,
+                "autonomie_wltp_km": 484,
                 "temps_charge_10_80_min": 26,
                 "puissance_dc_max_kw": 105,
-                "conso_wltp_theorique_kwh_100km": 12.89,
+                "conso_wltp_theorique_kwh_100km": 11.98,
                 "puissance_charge_moyenne_10_80_kw": 93.7,
                 "puissance_moteur_kw": 140
               },
               "simulation_humaine_1000km": {
                 "realisable": true,
-                "temps_formate": "10h09",
-                "temps_minutes": 609.0,
-                "temps_heures_decimales": 10.15,
+                "temps_formate": "10h05",
+                "temps_minutes": 605.0,
+                "temps_heures_decimales": 10.08,
                 "temps_reference_thermique_min": 605.0,
-                "temps_perdu_min": 4.0,
+                "temps_perdu_min": 0.0,
                 "nb_arrets": 5,
                 "nb_etapes_raccourcies": 0,
-                "pause_supplementaire_min": 4.0,
-                "autonomie_autoroute_km": 303.0
+                "pause_supplementaire_min": 0.0,
+                "autonomie_autoroute_km": 326.0
               },
               "plateforme": {
                 "type": "native",
@@ -11074,10 +11241,11 @@
                 },
                 "pompe_a_chaleur": {
                   "valeur": "selon_finition",
-                  "confiance": "moyenne"
+                  "confiance": "haute"
                 },
                 "preconditionnement_batterie": {
-                  "valeur": "inconnu"
+                  "valeur": "serie",
+                  "confiance": "moyenne"
                 },
                 "sieges_chauffants": {
                   "valeur": "inconnu"
@@ -11091,9 +11259,15 @@
                 "preclimatisation_distance": {
                   "valeur": "inconnu"
                 },
-                "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
+                "source": "EV Database (29/12/2026, https://ev-database.org/car/3511/CUPRA-Born-140-kW---58-kWh). Sièges et volant chauffants : non vérifiés."
               },
-              "remarque": "Autonomie WLTP 450 km et charge estimées : à vérifier sur le tarif Cupra."
+              "remarque": "Autonomie WLTP 450 km et charge estimées : à vérifier sur le tarif Cupra.",
+              "verification_donnees": {
+                "source": "https://ev-database.org/car/3511/CUPRA-Born-140-kW---58-kWh",
+                "date": "29/12/2026",
+                "source_type": "EV Database (WLTP officiel, recharge annoncée constructeur)",
+                "champs_verifies": "valeurs relues : autonomie_wltp_km"
+              }
             }
           ]
         },
