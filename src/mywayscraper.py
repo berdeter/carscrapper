@@ -209,6 +209,7 @@ class MyWayScraper(CarScraperBase):
                 v3_data = self._post_graphql(variables)
             except Exception as e:
                 print(f"[{self.SOURCE_NAME}] Erreur page {page_idx + 1} : {e} ({len(listings)} annonces conservées)")
+                self.complete = False
                 break
 
             if page_idx == 0:

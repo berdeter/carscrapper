@@ -168,6 +168,7 @@ class RenewScraper(CarScraperBase):
             soup = self._get(url)
             if soup is None:
                 print(f"[Renew] Échec de récupération page {page}, arrêt pagination.")
+                self.complete = False
                 break
 
             if page == 1:

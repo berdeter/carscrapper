@@ -1,3 +1,4 @@
+import logging
 import time
 import random
 from cardata import CarScraperBase
@@ -37,9 +38,13 @@ class CardoenScraper(CarScraperBase):
                     url = f"{base_url}?p={page_num}"
                     response = requests.get(url, headers=self.helper.headers, timeout=self.TIMEOUT)
             except requests.RequestException as e:
+                logging.error(f"Request error: {e}")
+                self.complete = False
                 print(f"[Cardoen] Erreur réseau page {page_num} : {e} ({len(listings)} annonces conservées)")
                 break
             if response.status_code != 200:
+                logging.error(f"HTTP error {response.status_code} for URL: {url}")
+                self.complete = False
                 break
 
             soup = BeautifulSoup(response.text, "html.parser")
@@ -49,7 +54,9 @@ class CardoenScraper(CarScraperBase):
                     cards = soup.find_all("article")
             
             if not cards:
-                    break
+                logging.warning(f"No cards found on page {page_num} for URL: {url}")
+                self.complete = False
+                break
 
             new_cards_count = 0
             for card in cards:

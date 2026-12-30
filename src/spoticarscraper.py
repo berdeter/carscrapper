@@ -82,6 +82,7 @@ class SpoticarScraper(CarScraperBase):
                     self._load_more(page, max(0, max_pages - 1), total)
                 except Exception as e:
                     print(f"[Spoticar] Erreur lors de la navigation : {e}")
+                    self.complete = False
                     try:
                         page.screenshot(path="spoticar_debug.png")
                     except Exception:
