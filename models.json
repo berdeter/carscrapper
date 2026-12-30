@@ -13754,6 +13754,71 @@
                 "source": "La Chaîne EV (critères du modèle testé, 23/12/2026). Sièges et volant chauffants : non vérifiés."
               },
               "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat ; ratio autoroute mesuré 1.63 d'après l'essai « MG 4 Luxury » (lachaineev.fr)"
+            },
+            {
+              "variante_id": "mg_mg4_xpower_64",
+              "nom_variante": "MG4 XPower AWD (61.7 kWh utile / 64 kWh)",
+              "generation": "2023-2025",
+              "donnees_techniques": {
+                "batterie_utile_kwh": 61.7,
+                "autonomie_wltp_km": 385,
+                "temps_charge_10_80_min": 35,
+                "puissance_dc_max_kw": 140,
+                "conso_wltp_theorique_kwh_100km": 16.03,
+                "puissance_charge_moyenne_10_80_kw": 74.0,
+                "puissance_moteur_kw": 320,
+                "ratio_autoroute_130": 1.63
+              },
+              "mots_cles": [
+                "xpower",
+                "x-power"
+              ],
+              "simulation_humaine_1000km": {
+                "realisable": true,
+                "temps_formate": "11h10",
+                "temps_minutes": 669.7,
+                "temps_heures_decimales": 11.16,
+                "temps_reference_thermique_min": 605.0,
+                "temps_perdu_min": 64.7,
+                "nb_arrets": 5,
+                "nb_etapes_raccourcies": 0,
+                "pause_supplementaire_min": 64.7,
+                "autonomie_autoroute_km": 234.0
+              },
+              "plateforme": {
+                "type": "dediee",
+                "nom": "MSP (SAIC)",
+                "refroidissement_batterie": "liquide",
+                "confiance": "moyenne",
+                "source": "ajouté par Claude (30/12/2026) : puissance, batterie, WLTP et DC relevés sur le web (ev-database, L'argus, km77) ; temps 10-80 % (sources divergentes, 35 min retenu) et ratio autoroute (repris de la propulsion) à vérifier",
+                "remarque": ""
+              },
+              "hiver": {
+                "chimie_batterie": {
+                  "valeur": "NMC",
+                  "confiance": "moyenne"
+                },
+                "pompe_a_chaleur": {
+                  "valeur": "inconnu"
+                },
+                "preconditionnement_batterie": {
+                  "valeur": "inconnu"
+                },
+                "sieges_chauffants": {
+                  "valeur": "inconnu"
+                },
+                "volant_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "pare_brise_chauffant": {
+                  "valeur": "inconnu"
+                },
+                "preclimatisation_distance": {
+                  "valeur": "inconnu"
+                },
+                "source": "Chimie : NMC. Équipements d'hiver non vérifiés."
+              },
+              "source_donnees": "ajouté par Claude (30/12/2026) : puissance, batterie, WLTP et DC relevés sur le web (ev-database, L'argus, km77) ; temps 10-80 % (sources divergentes, 35 min retenu) et ratio autoroute (repris de la propulsion) à vérifier"
             }
           ]
         }
