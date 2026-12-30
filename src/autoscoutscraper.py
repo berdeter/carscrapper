@@ -113,24 +113,29 @@ class AutoscoutScraper(CarScraperBase):
 
             try:
                 response = requests.get(url, headers=self.helper.headers, timeout=15)
+                status = response.status_code
             except requests.RequestException as e:
-                print(f"[AutoScout24] Erreur réseau page {page_num} : {e}")
+                print(f"[AutoScout24] ERREUR Réseau ({type(e).__name__}) page {page_num} | Annonces déjà collectées : {len(listings)} | Flag complete -> {self.complete}")
+                self.complete = False
                 break
-            if response.status_code != 200:
-                print(f"[AutoScout24] Arrêt sur page {page_num} (HTTP {response.status_code}).")
+            if status != 200:
+                print(f"[AutoScout24] Arrêt sur page {page_num} (HTTP {status}).")
                 break
+
 
             try:
                 items = self._extract_items(response.text)
             except Exception as e:
-                print(f"[AutoScout24] Erreur parsing page {page_num} : {e}")
+                print(f"[AutoScout24] ERREUR Parsing page {page_num} ({type(e).__name__}) | Annonces déjà collectées : {len(listings)}")
                 break
+
             if items is None:
                 print(f"[AutoScout24] Page {page_num} sans __NEXT_DATA__ : arrêt.")
                 break
             if not items:
-                print(f"[AutoScout24] Fin des résultats atteinte à la page {page_num}.")
+                print(f"[AutoScout24] Fin de collecte [FIN_NATURELLE] à la page {page_num}.")
                 break
+
 
             page_added = 0
             for item in items:
@@ -152,14 +157,14 @@ class AutoscoutScraper(CarScraperBase):
             if page_added == 0:
                 break
             if page_num == self.PAGE_LIMIT and len(items) >= 20:
-                print(f"[AutoScout24] ⚠️ {self.PAGE_LIMIT} pages pleines : résultats probablement tronqués.")
+                print(f"[AutoScout24] Fin de collecte [FIN_TRONQUEE] à la page {page_num} (limite atteinte).")
                 self._capped = True
                 break
 
             # Pause courtoise entre deux PAGES pour éviter le bannissement IP
             time.sleep(random.uniform(0.8, 1.6))
 
-        print(f"[AutoScout24] Total final : {len(listings)} véhicules extraits.")
+        print(f"[AutoScout24] Fin de collecte [RECAP] - Total : {len(listings)} véhicules extraits (complete={self.complete}).")
         return listings
 
     @staticmethod
