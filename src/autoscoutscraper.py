@@ -63,9 +63,9 @@ class AutoscoutScraper(CarScraperBase):
         self.helper = helper
         self._capped = False
 
-    def scrape_base_data(self, max_pages: int = 200, adaptive_depth: int = 1) -> List[CarListing]:
+    def scrape_base_data(self, max_pages: int = 200) -> List[CarListing]:
         return self._merge_searches(
-            self.SEARCH_URLS, lambda url: self._scrape_search(self._with_price(url, self.PRICE_MIN, self.PRICE_MAX), max_pages, adaptive_depth))
+            self.SEARCH_URLS, lambda url: self._scrape_search(self._with_price(url, self.PRICE_MIN, self.PRICE_MAX), max_pages))
 
     @staticmethod
     def _with_price(url: str, low: int, high: int) -> str:
@@ -74,34 +74,8 @@ class AutoscoutScraper(CarScraperBase):
         query["pricefrom"], query["priceto"] = str(low), str(high)
         return urlunsplit(parts._replace(query=urlencode(query)))
 
-    def _scrape_adaptive(self, base_url: str, max_pages: int, low: int, high: int,
-                             budget: Optional[List[int]] = None, current_depth: int = 1, max_depth: int = 1) -> List[CarListing]:
-        """Une recherche sur [low, high] euros ; si le site tronque (20 pages pleines), on la coupe en deux tranches."""
-        budget = budget if budget is not None else [self.MAX_SEARCHES]
-        budget[0] -= 1
-        listings = self._scrape_search(self._with_price(base_url, low, high), max_pages)
-        if not self._capped:
-            return listings
-        if high - low <= self.MIN_BAND or budget[0] <= 0:
-            print(f"[AutoScout24] Tranche {low}-{high} EUR encore tronquee : collecte marquee incomplete.")
-            self.complete = False
-            return listings
-        
-        if current_depth >= max_depth:
-            print(f"[AutoScout24] Profondeur maximale ({max_depth}) atteinte pour la tranche {low}-{high} EUR. Collecte incomplete.")
-            self.complete = False
-            return listings
-
-        mid = (low + high) // 2
-        print(f"[AutoScout24] Résultats tronqués : découpe en {low}-{mid} € et {mid + 1}-{high} € (profondeur {current_depth}).")
-        merged = {lst.url: lst for lst in listings}
-        for part in (self._scrape_adaptive(base_url, max_pages, low, mid, budget, current_depth + 1, max_depth),
-                     self._scrape_adaptive(base_url, max_pages, mid + 1, high, budget, current_depth + 1, max_depth)):
-            for lst in part:
-                merged.setdefault(lst.url, lst)
-        return list(merged.values())
-
     def _scrape_search(self, base_url: str, max_pages: int) -> List[CarListing]:
+        print(f"[AutoScout24] Scraping recherche : {base_url}")
         self._capped = False
         print(f"[AutoScout24] Chargement des annonces (jusqu'à {max_pages} pages)...")
         listings: List[CarListing] = []
