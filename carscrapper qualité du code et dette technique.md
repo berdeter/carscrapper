@@ -18,7 +18,7 @@ Le **cœur est mieux conçu que la périphérie** : le découpage en étapes rej
 | --- | --- | --- | --- |
 | Collecte partielle considérée comme complète (AutoScout ; même logique lue dans Cardoen, MyWay, Spoticar, Renew) | Avec `full.bat` (`--mark-missing --prune`), une page en erreur fait passer des annonces vivantes pour disparues et les retire du cache final | Mettre `complete = False` à toute sortie sur erreur, comme le fait déjà 2ememain | Reproduit (HTTP 503 en page 2) | Corrigé |
 | `reset_source.py --reviews` n’efface rien | Il cherche au mauvais niveau du JSON (`records` ignoré) | Passer par `StageStore` | Reproduit | corrigé |
-| `enrich_datasheets`, `appliquer()` : un seul champ confirmé pose `verification_donnees` sur toute la variante | Les autres champs ne seront plus jamais vérifiés | Vérification champ par champ | Lu dans le code | non corrigé |
+| `enrich_datasheets`, `appliquer()` : un seul champ confirmé pose `verification_donnees` sur toute la variante | Les autres champs ne seront plus jamais vérifiés | Vérification champ par champ | Lu dans le code | corrigé |
 | `enrich_datasheets`, `appliquer_choix()` : la capacité brute peut être écrite comme capacité utile, et des valeurs empruntées à une variante voisine sont marquées vérifiées | Données fausses qui entrent dans la simulation, donc dans le prix | Refuser l’ajout, ou marquer « estimé » | Lu dans le code | non corrigé |
 | `deuxiememainscraper._apply_detail` : sans prix, année ou km structurés, on lit le **HTML entier** de la page | Valeur prise dans une publicité ou un script | Limiter au titre, à la description et aux attributs | Lu dans le code | non corrigé |
 
