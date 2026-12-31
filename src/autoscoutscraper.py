@@ -94,6 +94,7 @@ class AutoscoutScraper(CarScraperBase):
                 break
             if status != 200:
                 print(f"[AutoScout24] Arrêt sur page {page_num} (HTTP {status}).")
+                self.complete = False
                 break
 
 
@@ -101,10 +102,12 @@ class AutoscoutScraper(CarScraperBase):
                 items = self._extract_items(response.text)
             except Exception as e:
                 print(f"[AutoScout24] ERREUR Parsing page {page_num} ({type(e).__name__}) | Annonces déjà collectées : {len(listings)}")
+                self.complete = False
                 break
 
             if items is None:
                 print(f"[AutoScout24] Page {page_num} sans __NEXT_DATA__ : arrêt.")
+                self.complete = False
                 break
             if not items:
                 print(f"[AutoScout24] Fin de collecte [FIN_NATURELLE] à la page {page_num}.")
@@ -133,6 +136,7 @@ class AutoscoutScraper(CarScraperBase):
             if page_num == self.PAGE_LIMIT and len(items) >= 20:
                 print(f"[AutoScout24] Fin de collecte [FIN_TRONQUEE] à la page {page_num} (limite atteinte).")
                 self._capped = True
+                self.complete = False
                 break
 
             # Pause courtoise entre deux PAGES pour éviter le bannissement IP
