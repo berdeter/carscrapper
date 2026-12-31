@@ -613,11 +613,12 @@ def consolider(releves: List[Dict[str, Any]], tech: Dict[str, Any]) -> Dict[str,
   return res
 
 
-def comparer_catalogue(decision: Dict[str, Any], tech: Dict[str, Any]) -> Dict[str, Any]:
+def comparer_catalogue(decision: Dict[str, Any], tech: Dict[str, Any], estimes=()) -> Dict[str, Any]:
   """Une valeur lue qui contredit le catalogue n'est pas écrite : elle devient un « écart » à vérifier.
   Les pages actuelles décrivent souvent le véhicule neuf, pas le millésime vendu d'occasion."""
   for champ, d in decision.items():
-    ancienne = tech.get(CHAMP_CATALOGUE[champ])
+    # une valeur estimée (reprise d'une voisine) ne s'oppose pas à une valeur lue
+    ancienne = None if CHAMP_CATALOGUE[champ] in estimes else tech.get(CHAMP_CATALOGUE[champ])
     if d["statut"] == "confirme" and ancienne is not None and abs(float(d["valeur"]) - float(ancienne)) > TOLERANCE[champ]:
       d.update(statut="ecart", ancienne=ancienne)
   return decision
@@ -650,9 +651,12 @@ def appliquer(variant: Dict[str, Any], segment: str, decision: Dict[str, Any]) -
     val = int(d["valeur"]) if float(d["valeur"]).is_integer() else d["valeur"]
     note = f"{cat} {tech[cat]} → {val}" if tech[cat] != val else f"{cat} {tech[cat]} (confirmé)"
     tech[cat] = val
+    variant.get("champs_estimes", {}).pop(cat, None)
     notes.append(note)
     champs[cat] = {"note": note, "source": " ; ".join(sorted(set(d["sources"]))), "date": f"{date.today():%d/%m/%Y}",
                    "constructeur": "constructeur" in d["motif"]}
+  if not variant.get("champs_estimes", True):
+    del variant["champs_estimes"]
   recompute(variant, segment)
   complet = all(cat in champs for cat in CHAMP_CATALOGUE.values())
   if not complet or any(d["statut"] in ("ecart", "conflit") for d in decision.values()):
@@ -1038,7 +1042,8 @@ def traiter_modele(brand, model, todo, args, pol, llm, urls_manuelles, compteur)
             }
             for r in rel
         ],
-        "decision": comparer_catalogue(consolider(rel, v["donnees_techniques"]), v["donnees_techniques"]) if rel else {},
+        "decision": comparer_catalogue(consolider(rel, v["donnees_techniques"]), v["donnees_techniques"],
+                                       v.get("champs_estimes", {})) if rel else {},
     }
   return out
 
@@ -1158,6 +1163,119 @@ def extraire_choix_llm(blocs: List[Dict[str, str]], model: str) -> Dict[str, str
   return out
 
 
+def construire_variante(model: Dict[str, Any], p: Dict[str, Any]) -> Tuple[Optional[Dict[str, Any]], str]:
+  """Variante à ajouter d'après une proposition approuvée, ou (None, motif du refus).
+  Les champs lus dans les sources vont dans `verification_champs` ; les valeurs reprises d'une variante voisine
+  sont listées dans `champs_estimes` (champ -> variante d'origine) et restent à vérifier."""
+  puissance = p.get("puissance_kw")
+  if puissance is not None and float(puissance).is_integer():
+    puissance = int(puissance)
+  tech = {
+      "batterie_utile_kwh": p.get("batterie_utile_kwh"),
+      "autonomie_wltp_km": p.get("wltp_km"),
+      "puissance_moteur_kw": puissance,
+      "puissance_dc_max_kw": p.get("dc_max_kw"),
+      "temps_charge_10_80_min": p.get("charge_10_80_min"),
+  }
+  sources = list(p.get("sources", []))
+  if not sources:
+    return None, "source absente"
+  lus = [k for k in CHAMP_CATALOGUE.values() if tech[k] is not None]
+
+  def brute_du_nom(texte: str) -> Optional[float]:
+    m = re.search(r"/\s*(\d+(?:[.,]\d+)?)\s*kWh", texte)
+    return float(m.group(1).replace(",", ".")) if m else None
+
+  libelle = p.get("libelle", "")
+  brute = p.get("batterie_brute_kwh") or brute_du_nom(libelle)
+  # capacité de nature inconnue (brute ou utile) : sert à choisir la voisine, jamais de capacité utile
+  indice = brute
+  if indice is None:
+    m = re.search(r"(?<![\d.,])(\d+(?:[.,]\d+)?)\s*kWh", libelle)
+    indice = float(m.group(1).replace(",", ".")) if m else None
+
+  emprunts: Dict[str, str] = {}
+  if any(v is None for v in tech.values()):
+    def score(v: Dict[str, Any]) -> int:
+      ct = v["donnees_techniques"]
+      s, motifs = 0, []
+      if puissance is not None:
+        pw = ct.get("puissance_moteur_kw")
+        pws = [float(x) for x in (pw if isinstance(pw, list) else [pw]) if x]
+        if pws:
+          d = min(abs(x - puissance) for x in pws)
+          if d <= 6:
+            s += 4
+            motifs.append("même puissance")
+          elif d <= 20:
+            s -= 2
+          else:
+            return -999
+      utile = ct.get("batterie_utile_kwh")
+      if tech["batterie_utile_kwh"] is not None and utile is not None:
+        d = abs(float(utile) - tech["batterie_utile_kwh"])
+        if d <= 6:
+          s += 4
+          motifs.append("même batterie")
+        elif d <= 12:
+          s += 1
+        else:
+          return -999
+      elif tech["batterie_utile_kwh"] is None:
+        # sans capacité utile lue, la voisine doit avoir la même capacité, brute ou utile
+        connues = [float(x) for x in (utile, brute_du_nom(v.get("nom_variante", ""))) if x]
+        if indice is None or not any(abs(x - indice) <= 1.5 for x in connues):
+          return -999
+        s += 4
+        motifs.append("même batterie")
+      if tech["autonomie_wltp_km"] is not None and ct.get("autonomie_wltp_km") is not None:
+        if abs(float(ct["autonomie_wltp_km"]) - tech["autonomie_wltp_km"]) <= 60:
+          s += 2
+          motifs.append("WLTP proche")
+      return s if motifs or s >= 2 else -999
+
+    notes = [(score(v), v) for v in model["variantes"]]
+    voisine = max((x for x in notes if x[0] >= 2), key=lambda x: x[0], default=(None, None))[1]
+    if voisine is None:
+      return None, "données incomplètes et aucune variante de même batterie/puissance à reprendre"
+    dtech = voisine["donnees_techniques"]
+    for k in tech:
+      if tech[k] is None and dtech.get(k) is not None:
+        tech[k] = copy.deepcopy(dtech[k])
+        emprunts[k] = voisine["variante_id"]
+    for k in ("ratio_autoroute_130", "conso_wltp_theorique_kwh_100km", "puissance_charge_moyenne_10_80_kw"):
+      if k in dtech:
+        tech[k] = dtech[k]
+    brute = brute or brute_du_nom(voisine.get("nom_variante", ""))
+  requis = ("batterie_utile_kwh", *CHAMP_CATALOGUE.values())
+  if any(tech[k] is None for k in requis):
+    return None, "données incomplètes"
+
+  base = f"{model['id']}_p{int(puissance)}" if puissance else f"{model['id']}_new"
+  vid, i = base, 2
+  while any(v["variante_id"] == vid for v in model["variantes"]):
+    vid, i = f"{base}_{i}", i + 1
+  nv = {
+      "variante_id": vid,
+      "nom_variante": f"{p['libelle']} ({int(tech['batterie_utile_kwh'])} kWh utile" +
+                      (f" / {int(brute)} kWh)" if brute else ")"),
+      "generation": (f"{p['annee_debut']}-{p['annee_fin']}" if p.get("annee_debut") and p.get("annee_fin")
+                     else (model["variantes"][0].get("generation", "") if model["variantes"] else "")),
+      "mots_cles": [], "donnees_techniques": tech,
+  }
+  source, jour = " ; ".join(sources), f"{date.today():%d/%m/%Y}"
+  champs = {k: {"note": f"{k} {tech[k]} (ajout approuvé)", "source": source, "date": jour, "constructeur": False}
+            for k in lus}
+  if emprunts:
+    nv["champs_estimes"] = emprunts
+  if len(champs) == len(CHAMP_CATALOGUE):
+    nv["verification_donnees"] = {"source": source, "date": jour, "source_type": "fiches techniques web",
+                                  "champs_verifies": " ; ".join(x["note"] for x in champs.values())}
+  elif champs:
+    nv["verification_champs"] = champs
+  return nv, ""
+
+
 def appliquer_choix(catalog: Dict[str, Any], args) -> int:
   if not REPORT_JSON.exists():
     print(f"⚠️ {REPORT_JSON} absent : lancez d'abord le calcul sans --apply-choices")
@@ -1207,90 +1325,11 @@ def appliquer_choix(catalog: Dict[str, Any], args) -> int:
     if model is None:
       continue
     if decision == "ajouter" and cid.startswith("A"):
-      tech = {
-          "batterie_utile_kwh": p.get("batterie_utile_kwh"),
-          "autonomie_wltp_km": p.get("wltp_km"),
-          "puissance_moteur_kw": (int(p["puissance_kw"]) if p.get("puissance_kw") is not None and float(p["puissance_kw"]).is_integer() else p.get("puissance_kw")),
-          "puissance_dc_max_kw": p.get("dc_max_kw"),
-          "temps_charge_10_80_min": p.get("charge_10_80_min"),
-      }
-      sources = list(p.get("sources", []))
-      libelle = p.get("libelle", "")
-      mb = re.search(r"/\s*(\d+(?:[.,]\d+)?)\s*kWh", libelle)
-      batterie_brute = p.get("batterie_brute_kwh") or (float(mb.group(1).replace(",", ".")) if mb else None)
-      mu = re.search(r"(?<![\d.,])(\d+(?:[.,]\d+)?)\s*kWh", libelle)
-      if tech["batterie_utile_kwh"] is None:
-        tech["batterie_utile_kwh"] = p.get("batterie_brute_kwh") or (float(mu.group(1).replace(",", ".")) if mu else None)
-      note = "ajout approuvé via Décisions à annoter"
-      manquants = ("batterie_utile_kwh", "autonomie_wltp_km", "puissance_dc_max_kw", "temps_charge_10_80_min")
-      if any(tech[k] is None for k in manquants):
-        def _score_donor(v):
-          ct = v["donnees_techniques"]
-          s = 0
-          motifs = []
-          if p.get("puissance_kw") is not None:
-            pw = ct.get("puissance_moteur_kw")
-            pws = pw if isinstance(pw, list) else [pw]
-            pws = [float(x) for x in pws if x]
-            if pws:
-              d = min(abs(x - p["puissance_kw"]) for x in pws)
-              if d <= 6:
-                s += 4; motifs.append("même puissance")
-              elif d <= 20:
-                s -= 2
-              else:
-                return -999
-          if tech["batterie_utile_kwh"] is not None and ct.get("batterie_utile_kwh") is not None:
-            d = abs(float(ct["batterie_utile_kwh"]) - tech["batterie_utile_kwh"])
-            if d <= 6:
-              s += 4; motifs.append("même batterie")
-            elif d <= 12:
-              s += 1
-            else:
-              return -999
-          if tech["autonomie_wltp_km"] is not None and ct.get("autonomie_wltp_km") is not None:
-            if abs(float(ct["autonomie_wltp_km"]) - tech["autonomie_wltp_km"]) <= 60:
-              s += 2; motifs.append("WLTP proche")
-          return s if motifs or s >= 2 else -999
-
-        notes_donor = [( _score_donor(v), v) for v in model["variantes"]]
-        donor = max((x for x in notes_donor if x[0] >= 2), key=lambda x: x[0], default=(None, None))[1]
-        if donor is None:
-          print(f"   ⚠️ {cid} : données incomplètes et aucune variante de même batterie/puissance à reprendre : ajout refusé")
-          continue
-        dtech = donor["donnees_techniques"]
-        for k in tech:
-          if tech[k] is None:
-            tech[k] = copy.deepcopy(dtech.get(k))
-        for k in ("ratio_autoroute_130", "conso_wltp_theorique_kwh_100km", "puissance_charge_moyenne_10_80_kw"):
-          if k in dtech:
-            tech[k] = dtech[k]
-        if batterie_brute is None:
-          m = re.search(r"/\s*(\d+(?:[.,]\d+)?)\s*kWh", donor.get("nom_variante", ""))
-          batterie_brute = float(m.group(1).replace(",", ".")) if m else None
-        note += f" ; champs manquants repris de {donor['variante_id']} (batterie/puissance proche)"
-        ds = donor.get("verification_donnees", {}).get("source", "")
-        if ds:
-          sources.append(ds)
-      if any(tech[k] is None for k in manquants) or not sources:
-        print(f"   ⚠️ {cid} : données incomplètes ou source absente : ajout refusé")
+      nv, motif = construire_variante(model, p)
+      if nv is None:
+        print(f"   ⚠️ {cid} : {motif} : ajout refusé")
         continue
-      base = f"{model['id']}_p{int(p['puissance_kw'])}" if p.get("puissance_kw") else f"{model['id']}_new"
-      vid = base
-      i = 2
-      while any(v["variante_id"] == vid for v in model["variantes"]):
-        vid = f"{base}_{i}"
-        i += 1
-      nv = {
-          "variante_id": vid,
-          "nom_variante": f"{p['libelle']} ({int(tech['batterie_utile_kwh'])} kWh utile" +
-                          (f" / {int(batterie_brute)} kWh)" if batterie_brute else ")"),
-          "generation": (f"{p['annee_debut']}-{p['annee_fin']}" if p.get("annee_debut") and p.get("annee_fin")
-                         else (model["variantes"][0].get("generation", "") if model["variantes"] else "")),
-          "mots_cles": [], "donnees_techniques": tech,
-          "verification_donnees": {"source": " ; ".join(sources), "date": f"{date.today():%d/%m/%Y}",
-                                   "source_type": "fiches techniques web", "champs_verifies": note},
-      }
+      vid = nv["variante_id"]
       recompute(nv, model["segment"])
       model["variantes"].append(nv)
       print(f"   ➕ {vid} ajouté à {model['id']}")
@@ -1483,6 +1522,21 @@ def selftest() -> int:
   sans_unite = [{"versions": [{"libelle": "ÉLECTRIQUE 213 (73 kWh)", "puissance_kw": 213.0}]}]
   harmoniser_puissances(sans_unite, [_variant("e", 73.0, 525, 157)])
   check("chevaux sans unité convertis", sans_unite[0]["versions"][0]["puissance_kw"] == 157)
+  mod = {"id": "m", "segment": "C", "variantes": [dict(_variant("v61", 61.0, 400, 99), nom_variante="X (61 kWh utile / 64 kWh)")]}
+  prop = {"libelle": "N Line 64 kWh", "batterie_brute_kwh": 64.0, "puissance_kw": 99.0, "wltp_km": 430,
+          "sources": ["https://a.com/x"]}
+  nv, _ = construire_variante(mod, prop)
+  check("ajout : la capacité brute ne devient pas la capacité utile", nv["donnees_techniques"]["batterie_utile_kwh"] == 61.0)
+  check("ajout : lu et emprunté distingués", list(nv["verification_champs"]) == ["autonomie_wltp_km"]
+        and nv["champs_estimes"]["puissance_dc_max_kw"] == "v61" and "verification_donnees" not in nv)
+  check("ajout refusé sans capacité utile ni voisine de même batterie",
+        construire_variante(mod, dict(prop, libelle="N 84 kWh", batterie_brute_kwh=84.0))[0] is None)
+  web = comparer_catalogue({c: {"statut": "confirme", "valeur": x, "sources": ["https://b.com"], "motif": "site constructeur"}
+                            for c, x in (("dc_max_kw", 120), ("charge_10_80_min", 35))},
+                           nv["donnees_techniques"], nv["champs_estimes"])
+  appliquer(nv, "C", web)
+  check("une estimation est remplacée par la valeur lue", nv["donnees_techniques"]["puissance_dc_max_kw"] == 120
+        and "puissance_dc_max_kw" not in nv["champs_estimes"] and "verification_donnees" in nv)
   print("Tous les tests passent." if ok else "ÉCHEC")
   return 0 if ok else 1
 
