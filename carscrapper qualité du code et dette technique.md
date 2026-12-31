@@ -26,25 +26,25 @@ Le **cœur est mieux conçu que la périphérie** : le découpage en étapes rej
 
 Qualité : **A** bon, **B** correct, **C** à simplifier, **D** à réorganiser. Criticité : **1** fausse le classement ou le site, **2** alimente les données, **3** outil annexe.
 
-| Fichier | Lignes → cible | Crit. | Qualité | Action |
-| --- | --- | --- | --- | --- |
-| market\_estimator.py | 1026 → 680 | 1 | D | Refactorer en premier |
-| enrich\_datasheets.py | 1521 → 900 | 2 | D | Corriger, puis découper |
-| renewscraper.py | 565 → 350 | 2 | C | Simplifier |
-| mywayscraper.py | 393 → 230 | 2 | C | Simplifier |
-| deuxiememainscraper.py | 424 → 280 | 2 | C | Simplifier |
-| cardoenscraper.py | 278 → 150 | 2 | D | Réécrire |
-| autoscoutscraper.py | 299 → 220 | 2 | B | Socle commun |
-| spoticarscraper.py | 324 → 250 | 2 | B | Socle commun |
-| excel\_doc.py | 802 → 620 | 1 | C | Avec l’estimateur |
-| offer\_review.py | 830 → 660 | 2 | B | Découper, sans urgence |
-| enrich\_evdb.py | 623 → 0 | 3 | C | Retirer si inutilisé |
-| pipeline.py | 618 → 560 | 1 | B | Retouches |
-| variant\_resolver.py | 414 → 300 | 1 | B | Retirer le LLM |
-| model\_catalog\_matcher.py | 204 → 140 | 1 | C | Simplifier, données dans le catalogue |
-| algorithme\_simulation\_humaine.py | 364 → 240 | 1 | B | Supprimer les restes de la v1 |
-| analyzer.py | 232 → 0 | 3 | — | Supprimer (code mort) |
-| debug\_renew.py | 105 → 0 | 3 | — | Supprimer |
+| Fichier | Lignes → cible | Crit. | Qualité | Action | Statut |
+| --- | --- | --- | --- | --- | --- |
+| market\_estimator.py | 1026 → 680 | 1 | D | Refactorer en premier | à faire |
+| enrich\_datasheets.py | 1521 → 900 | 2 | D | Corriger, puis découper | à faire |
+| renewscraper.py | 565 → 350 | 2 | C | Simplifier | à faire |
+| mywayscraper.py | 393 → 230 | 2 | C | Simplifier | à faire |
+| deuxiememainscraper.py | 424 → 280 | 2 | C | Simplifier | à faire |
+| cardoenscraper.py | 278 → 150 | 2 | D | Réécrire | à faire |
+| autoscoutscraper.py | 299 → 220 | 2 | B | Socle commun | à faire |
+| spoticarscraper.py | 324 → 250 | 2 | B | Socle commun | à faire |
+| excel\_doc.py | 802 → 620 | 1 | C | Avec l’estimateur | à faire |
+| offer\_review.py | 830 → 660 | 2 | B | Découper, sans urgence | à faire |
+| enrich\_evdb.py | 623 → 0 | 3 | C | Retirer si inutilisé | à faire |
+| pipeline.py | 618 → 560 | 1 | B | Retouches | à faire |
+| variant\_resolver.py | 414 → 300 | 1 | B | Retirer le LLM | à faire |
+| model\_catalog\_matcher.py | 204 → 140 | 1 | C | Simplifier, données dans le catalogue | à faire |
+| algorithme\_simulation\_humaine.py | 364 → 240 | 1 | B | Supprimer les restes de la v1 | à faire |
+| analyzer.py | 232 → 0 | 3 | — | Supprimer (code mort) | à faire |
+| debug\_renew.py | 105 → 0 | 3 | — | Supprimer | à faire |
 
 ## Cœur du calcul
 
@@ -188,18 +188,18 @@ Le premier est lisible mais redéfinit `norm` et la lecture des années. Le seco
 
 ## Répétitions transverses
 
-| Ce qui est répété | Où | Cible |
-| --- | --- | --- |
-| Normalisation de texte | 11 fonctions dans 11 fichiers | `text.py` |
-| Parcours marque, modèle, variante et écriture CRLF de `models.json` | estimateur, références, revue, enrichissements, marquage | `catalog.py` |
-| Années de génération | résolveur, deux enrichissements, marquage | `catalog.py` |
-| Puissance, batterie, WLTP, km dans du texte | scrapers, `spec_hints`, résolveur | `carhelper` |
-| Règle d’équipement d’hiver | estimateur, revue, documentation | une seule fonction |
-| Client Ollama | résolveur, analyzer, revue, deux enrichissements | `ollama.py` |
+| Ce qui est répété | Où | Cible | Statut |
+| --- | --- | --- | --- |
+| Normalisation de texte | 11 fonctions dans 11 fichiers | `text.py` | à faire |
+| Parcours marque, modèle, variante et écriture CRLF de `models.json` | estimateur, références, revue, enrichissements, marquage | `catalog.py` | à faire |
+| Années de génération | résolveur, deux enrichissements, marquage | `catalog.py` | à faire |
+| Puissance, batterie, WLTP, km dans du texte | scrapers, `spec_hints`, résolveur | `carhelper` | à faire |
+| Règle d’équipement d’hiver | estimateur, revue, documentation | une seule fonction | à faire |
+| Client Ollama | résolveur, analyzer, revue, deux enrichissements | `ollama.py` | à faire |
 
 ## Plan proposé
 
-1. **Corriger les bugs** du premier tableau.
+1. **Corriger les bugs** du premier tableau. - en cours
 2. **Poser un filet** : sur une copie des données, figer le CSV de l’estimateur et `resolution_log.json`, puis comparer après chaque changement. Ajouter quelques pages HTML enregistrées pour les scrapers.
 3. **Supprimer le code mort** : `analyzer.py`, `debug_renew.py`, méthodes et paramètres inutilisés (environ 400 lignes, risque faible).
 4. **Créer `catalog.py` et `text.py`**.
