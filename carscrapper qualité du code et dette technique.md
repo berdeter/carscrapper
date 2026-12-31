@@ -43,8 +43,8 @@ Qualité : **A** bon, **B** correct, **C** à simplifier, **D** à réorganiser.
 | variant\_resolver.py | 414 → 300 | 1 | B | Retirer le LLM |
 | model\_catalog\_matcher.py | 204 → 140 | 1 | C | Simplifier, données dans le catalogue |
 | algorithme\_simulation\_humaine.py | 364 → 240 | 1 | B | Supprimer les restes de la v1 |
-| analyzer.py | 232 → 0 | 3 | — | Supprimer (code mort) |
-| debug\_renew.py | 105 → 0 | 3 | — | Supprimer |
+| analyzer.py | 232 → 0 | 3 | — | Supprimé (code mort) |
+| debug\_renew.py | 105 → 0 | 3 | — | Supprimé |
 
 ## Cœur du calcul
 
