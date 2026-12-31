@@ -9,16 +9,14 @@ __pycache__/
 # data/   : état du pipeline (annonces scrapées, étapes intermédiaires, cache final)
 # output/ : résultats (export Excel / CSV)
 data/
+data.bkp/
 output/
+output.bkp/
 archives/
 *.tmp
 ~$*.xlsx
 output.zip
 *.patch
 batch/setup_abc.bat
-*.patch
-*.patch
-*.patch
 reparer_verifications.py
-opencode.json
 opencode.json
