@@ -304,13 +304,14 @@ class DeuxiemeMainScraper(CarScraperBase):
             if isinstance(cents, (int, float)) and cents > 0:
                 car.price = float(cents) / 100.0
         if car.price is None:
-            car.price = self.helper._parse_price(html)
+            # Skip HTML parsing when structured data is missing
+            pass
 
         # année / km depuis attributs structurés
         if car.year is None:
-            car.year = self._int_attr(attrs, "constructionYear") or self.helper._extract_year(html)
+            car.year = self._int_attr(attrs, "constructionYear")
         if car.mileage_km is None:
-            car.mileage_km = self._int_attr(attrs, "mileage") or self.helper._extract_mileage(html)
+            car.mileage_km = self._int_attr(attrs, "mileage")
 
         # ville / type vendeur
         seller = lst.get("seller") or {}
