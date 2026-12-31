@@ -1015,11 +1015,19 @@
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
-              "verification_donnees": {
-                "source": "https://cdn.skoda-storyboard.com/2025/06/Enyaq_rs_technical_data_EN_d0e03b1f.pdf",
-                "date": "28/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "puissance_dc_max_kw 165 → 185 ; temps_charge_10_80_min 29 → 26"
+              "verification_champs": {
+                "puissance_dc_max_kw": {
+                  "note": "puissance_dc_max_kw 165 → 185",
+                  "source": "https://cdn.skoda-storyboard.com/2025/06/Enyaq_rs_technical_data_EN_d0e03b1f.pdf",
+                  "date": "28/12/2026",
+                  "constructeur": true
+                },
+                "temps_charge_10_80_min": {
+                  "note": "temps_charge_10_80_min 29 → 26",
+                  "source": "https://cdn.skoda-storyboard.com/2025/06/Enyaq_rs_technical_data_EN_d0e03b1f.pdf",
+                  "date": "28/12/2026",
+                  "constructeur": true
+                }
               }
             }
           ]
@@ -1097,11 +1105,13 @@
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
-              "verification_donnees": {
-                "source": "https://ru-lv.skoda-auto.com/_doc/6ebfb3ac-e42d-4a7d-b471-70e92e6d2bc7",
-                "date": "28/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "autonomie_wltp_km 426 → 452"
+              "verification_champs": {
+                "autonomie_wltp_km": {
+                  "note": "autonomie_wltp_km 426 → 452",
+                  "source": "https://ru-lv.skoda-auto.com/_doc/6ebfb3ac-e42d-4a7d-b471-70e92e6d2bc7",
+                  "date": "28/12/2026",
+                  "constructeur": true
+                }
               }
             },
             {
@@ -3254,11 +3264,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "verification_donnees": {
-                "source": "https://www.volkswagen.fr/idhub/content/dam/onehub_pkw/importers/fr/pdf/tarifs/id_3_2.pdf",
-                "date": "28/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "autonomie_wltp_km 425 → 434"
+              "verification_champs": {
+                "autonomie_wltp_km": {
+                  "note": "autonomie_wltp_km 425 → 434",
+                  "source": "https://www.volkswagen.fr/idhub/content/dam/onehub_pkw/importers/fr/pdf/tarifs/id_3_2.pdf",
+                  "date": "28/12/2026",
+                  "constructeur": true
+                }
               }
             },
             {
@@ -3321,11 +3333,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "verification_donnees": {
-                "source": "https://www.volkswagen.fr/idhub/content/dam/onehub_pkw/importers/fr/pdf/tarifs/id_3_2.pdf",
-                "date": "28/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "autonomie_wltp_km 425 → 434"
+              "verification_champs": {
+                "autonomie_wltp_km": {
+                  "note": "autonomie_wltp_km 425 → 434",
+                  "source": "https://www.volkswagen.fr/idhub/content/dam/onehub_pkw/importers/fr/pdf/tarifs/id_3_2.pdf",
+                  "date": "28/12/2026",
+                  "constructeur": true
+                }
               }
             },
             {
@@ -3734,11 +3748,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "verification_donnees": {
-                "source": "https://www.volkswagen.fr/idhub/content/dam/onehub_pkw/importers/fr/pdf/tarifs/id_3_2.pdf",
-                "date": "28/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "autonomie_wltp_km 586 → 588"
+              "verification_champs": {
+                "autonomie_wltp_km": {
+                  "note": "autonomie_wltp_km 586 → 588",
+                  "source": "https://www.volkswagen.fr/idhub/content/dam/onehub_pkw/importers/fr/pdf/tarifs/id_3_2.pdf",
+                  "date": "28/12/2026",
+                  "constructeur": true
+                }
               }
             }
           ]
@@ -4546,11 +4562,13 @@
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
-              "verification_donnees": {
-                "source": "https://volkswagen.safamotor.com/nuevo/volkswagen-id5",
-                "date": "28/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "autonomie_wltp_km 520 → 534"
+              "verification_champs": {
+                "autonomie_wltp_km": {
+                  "note": "autonomie_wltp_km 520 → 534",
+                  "source": "https://volkswagen.safamotor.com/nuevo/volkswagen-id5",
+                  "date": "28/12/2026",
+                  "constructeur": true
+                }
               }
             },
             {
@@ -4827,11 +4845,19 @@
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier. EV Database : 79 kWh utiles pour le millésime 2026, 77 kWh et WLTP 541 km pour le 2027 : valeurs non revérifiées.",
-              "verification_donnees": {
-                "source": "https://www.volkswagen.fr/idhub/content/dam/onehub_pkw/importers/fr/pdf/tarifs/id_5.pdf",
-                "date": "28/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "autonomie_wltp_km 526 → 534 ; puissance_dc_max_kw 185 (confirmé)"
+              "verification_champs": {
+                "autonomie_wltp_km": {
+                  "note": "autonomie_wltp_km 526 → 534",
+                  "source": "https://www.volkswagen.fr/idhub/content/dam/onehub_pkw/importers/fr/pdf/tarifs/id_5.pdf",
+                  "date": "28/12/2026",
+                  "constructeur": true
+                },
+                "puissance_dc_max_kw": {
+                  "note": "puissance_dc_max_kw 185 (confirmé)",
+                  "source": "https://www.volkswagen.fr/idhub/content/dam/onehub_pkw/importers/fr/pdf/tarifs/id_5.pdf",
+                  "date": "28/12/2026",
+                  "constructeur": true
+                }
               }
             }
           ]
@@ -5341,11 +5367,13 @@
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier.",
-              "verification_donnees": {
-                "source": "https://www.kia.com/content/dam/kwcms/sg/en/pdf/Brochure/New_Kia_CI_NiroEV_SpecSheet_Sep21.pdf",
-                "date": "28/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "autonomie_wltp_km 460 → 455"
+              "verification_champs": {
+                "autonomie_wltp_km": {
+                  "note": "autonomie_wltp_km 460 → 455",
+                  "source": "https://www.kia.com/content/dam/kwcms/sg/en/pdf/Brochure/New_Kia_CI_NiroEV_SpecSheet_Sep21.pdf",
+                  "date": "28/12/2026",
+                  "constructeur": true
+                }
               }
             }
           ],
@@ -7200,11 +7228,13 @@
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier.",
-              "verification_donnees": {
-                "source": "https://evautos25.de/citroen-e-c5-aircross ; https://www.link2fleet.com/fr/fleet-test-citroen-e-c5-aircross-toujours-interessant-pour-les-familles",
-                "date": "28/12/2026",
-                "source_type": "fiches techniques web (recoupement de sites)",
-                "champs_verifies": "autonomie_wltp_km 520 (confirmé)"
+              "verification_champs": {
+                "autonomie_wltp_km": {
+                  "note": "autonomie_wltp_km 520 (confirmé)",
+                  "source": "https://evautos25.de/citroen-e-c5-aircross ; https://www.link2fleet.com/fr/fleet-test-citroen-e-c5-aircross-toujours-interessant-pour-les-familles",
+                  "date": "28/12/2026",
+                  "constructeur": false
+                }
               }
             },
             {
@@ -7271,11 +7301,13 @@
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier. Temps de charge 10-80 % : 32 à 54 min selon les mesures.",
-              "verification_donnees": {
-                "source": "https://www.citroen.se/modeller/e-c5-aircross.html",
-                "date": "29/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "autonomie_wltp_km 681 → 680"
+              "verification_champs": {
+                "autonomie_wltp_km": {
+                  "note": "autonomie_wltp_km 681 → 680",
+                  "source": "https://www.citroen.se/modeller/e-c5-aircross.html",
+                  "date": "29/12/2026",
+                  "constructeur": true
+                }
               }
             }
           ],
@@ -7355,11 +7387,13 @@
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
               },
               "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
-              "verification_donnees": {
-                "source": "https://citroen-valence.fr/vehicule/e-c4",
-                "date": "28/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "autonomie_wltp_km 350 → 357"
+              "verification_champs": {
+                "autonomie_wltp_km": {
+                  "note": "autonomie_wltp_km 350 → 357",
+                  "source": "https://citroen-valence.fr/vehicule/e-c4",
+                  "date": "28/12/2026",
+                  "constructeur": true
+                }
               }
             },
             {
@@ -7425,11 +7459,13 @@
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
               },
               "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
-              "verification_donnees": {
-                "source": "https://citroen-valence.fr/vehicule/e-c4",
-                "date": "28/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "autonomie_wltp_km 420 (confirmé)"
+              "verification_champs": {
+                "autonomie_wltp_km": {
+                  "note": "autonomie_wltp_km 420 (confirmé)",
+                  "source": "https://citroen-valence.fr/vehicule/e-c4",
+                  "date": "28/12/2026",
+                  "constructeur": true
+                }
               }
             }
           ],
@@ -9407,11 +9443,13 @@
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (plusieurs sources discordantes) : à vérifier.",
-              "verification_donnees": {
-                "source": "https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:c317bc8d-d3d9-44b2-9392-ec1087f374b4/original/as/preisliste_q4-e-tron_q4-sportback-e-tron.pdf",
-                "date": "29/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "autonomie_wltp_km 539 → 538"
+              "verification_champs": {
+                "autonomie_wltp_km": {
+                  "note": "autonomie_wltp_km 539 → 538",
+                  "source": "https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:c317bc8d-d3d9-44b2-9392-ec1087f374b4/original/as/preisliste_q4-e-tron_q4-sportback-e-tron.pdf",
+                  "date": "29/12/2026",
+                  "constructeur": true
+                }
               }
             }
           ]
@@ -10779,11 +10817,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "verification_donnees": {
-                "source": "https://www.cupraofficial.it/newsroom/mimo-born",
-                "date": "29/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "autonomie_wltp_km 340 (confirmé)"
+              "verification_champs": {
+                "autonomie_wltp_km": {
+                  "note": "autonomie_wltp_km 340 (confirmé)",
+                  "source": "https://www.cupraofficial.it/newsroom/mimo-born",
+                  "date": "29/12/2026",
+                  "constructeur": true
+                }
               }
             },
             {
@@ -10916,11 +10956,13 @@
                 },
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
-              "verification_donnees": {
-                "source": "https://www.cupraofficial.it/newsroom/mimo-born",
-                "date": "29/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "autonomie_wltp_km 422 → 420"
+              "verification_champs": {
+                "autonomie_wltp_km": {
+                  "note": "autonomie_wltp_km 422 → 420",
+                  "source": "https://www.cupraofficial.it/newsroom/mimo-born",
+                  "date": "29/12/2026",
+                  "constructeur": true
+                }
               }
             },
             {
@@ -11911,11 +11953,19 @@
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier.",
-              "verification_donnees": {
-                "source": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/capri/Technische_Daten_des_Ford_Capri.pdf",
-                "date": "29/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "puissance_dc_max_kw 135 (confirmé) ; temps_charge_10_80_min 28 (confirmé)"
+              "verification_champs": {
+                "puissance_dc_max_kw": {
+                  "note": "puissance_dc_max_kw 135 (confirmé)",
+                  "source": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/capri/Technische_Daten_des_Ford_Capri.pdf",
+                  "date": "29/12/2026",
+                  "constructeur": true
+                },
+                "temps_charge_10_80_min": {
+                  "note": "temps_charge_10_80_min 28 (confirmé)",
+                  "source": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/capri/Technische_Daten_des_Ford_Capri.pdf",
+                  "date": "29/12/2026",
+                  "constructeur": true
+                }
               }
             },
             {
@@ -11982,11 +12032,19 @@
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier.",
-              "verification_donnees": {
-                "source": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/capri/Technische_Daten_des_Ford_Capri.pdf",
-                "date": "29/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "puissance_dc_max_kw 185 (confirmé) ; temps_charge_10_80_min 26 (confirmé)"
+              "verification_champs": {
+                "puissance_dc_max_kw": {
+                  "note": "puissance_dc_max_kw 185 (confirmé)",
+                  "source": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/capri/Technische_Daten_des_Ford_Capri.pdf",
+                  "date": "29/12/2026",
+                  "constructeur": true
+                },
+                "temps_charge_10_80_min": {
+                  "note": "temps_charge_10_80_min 26 (confirmé)",
+                  "source": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/capri/Technische_Daten_des_Ford_Capri.pdf",
+                  "date": "29/12/2026",
+                  "constructeur": true
+                }
               }
             },
             {
@@ -12052,11 +12110,19 @@
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier.",
-              "verification_donnees": {
-                "source": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/capri/Technische_Daten_des_Ford_Capri.pdf",
-                "date": "29/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "puissance_dc_max_kw 135 (confirmé) ; temps_charge_10_80_min 28 (confirmé)"
+              "verification_champs": {
+                "puissance_dc_max_kw": {
+                  "note": "puissance_dc_max_kw 135 (confirmé)",
+                  "source": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/capri/Technische_Daten_des_Ford_Capri.pdf",
+                  "date": "29/12/2026",
+                  "constructeur": true
+                },
+                "temps_charge_10_80_min": {
+                  "note": "temps_charge_10_80_min 28 (confirmé)",
+                  "source": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/capri/Technische_Daten_des_Ford_Capri.pdf",
+                  "date": "29/12/2026",
+                  "constructeur": true
+                }
               }
             }
           ]
@@ -12969,11 +13035,13 @@
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle (aucune valeur créditée sans source)."
               },
               "remarque": "Valeurs WLTP/recharge approximatives (sources discordantes) : à vérifier.",
-              "verification_donnees": {
-                "source": "https://media.mercedes-benz.com/en/article/4b508171-c63d-4767-afbc-bd243cfe662c",
-                "date": "29/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "autonomie_wltp_km 426 (confirmé)"
+              "verification_champs": {
+                "autonomie_wltp_km": {
+                  "note": "autonomie_wltp_km 426 (confirmé)",
+                  "source": "https://media.mercedes-benz.com/en/article/4b508171-c63d-4767-afbc-bd243cfe662c",
+                  "date": "29/12/2026",
+                  "constructeur": true
+                }
               }
             },
             {
@@ -14130,11 +14198,13 @@
                 "source": "Équipement d'hiver non vérifié : à documenter pour ce modèle."
               },
               "source_donnees": "ajouté par Claude (23/12/2026) : valeurs provisoires, à compléter par evdb.bat",
-              "verification_donnees": {
-                "source": "https://www.jeep.cz/modely/compass/electric",
-                "date": "29/12/2026",
-                "source_type": "fiches techniques web (constructeur)",
-                "champs_verifies": "autonomie_wltp_km 500 (confirmé)"
+              "verification_champs": {
+                "autonomie_wltp_km": {
+                  "note": "autonomie_wltp_km 500 (confirmé)",
+                  "source": "https://www.jeep.cz/modely/compass/electric",
+                  "date": "29/12/2026",
+                  "constructeur": true
+                }
               }
             }
           ],

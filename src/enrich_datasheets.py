@@ -13,7 +13,8 @@ Chaîne de traitement : téléchargements poliments entrelacés avec l'IA locale
   6. Consolidation entre sites : une valeur n'est écrite que si elle vient d'un site du constructeur, ou si deux sites
      distincts s'accordent. Sinon elle reste en proposition. Le constructeur prime toujours.
 
-Rien n'est écrit dans models.json sans --apply. Les variantes qui ont `verification_donnees` ne sont jamais retouchées.
+Rien n'est écrit dans models.json sans --apply. Les champs confirmés sont mémorisés dans `verification_champs` ;
+une variante n'a `verification_donnees` (et n'est plus jamais retouchée) que lorsqu'ils le sont tous.
 
 Usage
   python src/enrich_datasheets.py --models audi_q4_etron --limit 1       # essai sur un modèle
@@ -633,28 +634,37 @@ def recompute(variant: Dict[str, Any], segment: str) -> None:
 
 
 def appliquer(variant: Dict[str, Any], segment: str, decision: Dict[str, Any]) -> List[str]:
-  """Écrit les champs confirmés ; renvoie la liste des champs modifiés ou confirmés (variante marquée vérifiée si ≥ 1)."""
+  """Écrit les champs confirmés et les mémorise un par un dans `verification_champs`. La variante n'est marquée
+  `verification_donnees` (plus jamais retraitée) que lorsque TOUS les champs de CHAMP_CATALOGUE sont confirmés.
+  Renvoie la liste des champs modifiés ou confirmés lors de ce passage."""
+  deja = variant.get("verification_champs", {})
+  # un champ confirmé lors d'un passage précédent n'est plus remis en cause
+  decision = {c: d for c, d in decision.items() if CHAMP_CATALOGUE[c] not in deja}
   ok = {c: d for c, d in decision.items() if d["statut"] == "confirme"}
   if not ok:
     return []
   tech = variant["donnees_techniques"]
-  notes = []
+  champs, notes = dict(deja), []
   for c, d in ok.items():
     cat = CHAMP_CATALOGUE[c]
     val = int(d["valeur"]) if float(d["valeur"]).is_integer() else d["valeur"]
-    if tech[cat] != val:
-      notes.append(f"{cat} {tech[cat]} → {val}")
-      tech[cat] = val
-    else:
-      notes.append(f"{cat} {tech[cat]} (confirmé)")
+    note = f"{cat} {tech[cat]} → {val}" if tech[cat] != val else f"{cat} {tech[cat]} (confirmé)"
+    tech[cat] = val
+    notes.append(note)
+    champs[cat] = {"note": note, "source": " ; ".join(sorted(set(d["sources"]))), "date": f"{date.today():%d/%m/%Y}",
+                   "constructeur": "constructeur" in d["motif"]}
   recompute(variant, segment)
-  if any(d["statut"] in ("ecart", "conflit") for d in decision.values()):
-    return notes  # pas « vérifiée » tant qu'un désaccord subsiste
-  urls = sorted({u for d in ok.values() for u in d["sources"]})
+  complet = all(cat in champs for cat in CHAMP_CATALOGUE.values())
+  if not complet or any(d["statut"] in ("ecart", "conflit") for d in decision.values()):
+    variant["verification_champs"] = champs
+    return notes
+  variant.pop("verification_champs", None)
   variant["verification_donnees"] = {
-    "source": " ; ".join(urls), "date": f"{date.today():%d/%m/%Y}",
-    "source_type": "fiches techniques web (" + ("constructeur" if any("constructeur" in d["motif"] for d in ok.values()) else "recoupement de sites") + ")",
-    "champs_verifies": " ; ".join(notes)}
+    "source": " ; ".join(sorted({u for x in champs.values() for u in x["source"].split(" ; ")})),
+    "date": f"{date.today():%d/%m/%Y}",
+    "source_type": "fiches techniques web (" + (
+        "constructeur" if any(x["constructeur"] for x in champs.values()) else "recoupement de sites") + ")",
+    "champs_verifies": " ; ".join(x["note"] for x in champs.values())}
   return notes
 
 
@@ -1443,7 +1453,15 @@ def selftest() -> int:
   cat_v = copy.deepcopy(vars_[1]); cat_v["donnees_techniques"].update({"ratio_autoroute_130": 1.4})
   decision = consolider([rel("https://a.com/x", 496), rel("https://b.com/y", 497)], cat_v["donnees_techniques"])
   notes = appliquer(cat_v, "C", decision)
-  check("application : valeur écrite et variante marquée", cat_v["donnees_techniques"]["autonomie_wltp_km"] in (496, 497) and "verification_donnees" in cat_v and notes)
+  check("un seul champ confirmé : écrit, variante pas encore vérifiée", cat_v["donnees_techniques"]["autonomie_wltp_km"] in (496, 497)
+        and "autonomie_wltp_km" in cat_v["verification_champs"] and "verification_donnees" not in cat_v and notes)
+  reste = {c: {"statut": "confirme", "valeur": cat_v["donnees_techniques"][CHAMP_CATALOGUE[c]], "sources": ["https://c.com/z"],
+               "motif": "site constructeur"} for c in ("dc_max_kw", "charge_10_80_min")}
+  reste["wltp_km"] = {"statut": "ecart", "valeur": 520, "sources": ["https://d.com"], "motif": "x"}  # déjà confirmé : ignoré
+  appliquer(cat_v, "C", reste)
+  check("tous les champs confirmés au fil des passages : variante vérifiée", "verification_champs" not in cat_v
+        and "autonomie_wltp_km" in cat_v["verification_donnees"]["champs_verifies"]
+        and "a.com" in cat_v["verification_donnees"]["source"])
   check("simulation recalculée", "simulation_humaine_1000km" in cat_v)
   cat = {"catalogue_filtrage": [{"marque_id": "h", "marque_nom": "Hyundai", "modeles": [{"id": "m", "segment": "C", "nom_canonique": "Ioniq 3",
          "variantes": [dict(vars_[0], verification_donnees={"source": "x"}), vars_[1]]}]}]}
