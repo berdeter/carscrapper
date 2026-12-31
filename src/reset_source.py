@@ -18,6 +18,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from stagestore import StageStore
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -75,13 +77,14 @@ def main() -> int:
     if reviews:
         f3 = DATA / "offer_reviews.json"
         if f3.exists():
-            rev = load(f3)
-            n3 = purge_dict_keys(rev, pat)
-            if isinstance(rev.get("reviews"), dict):
-                n3 += purge_dict_keys(rev["reviews"], pat)
-            print(f"offer_reviews.json  : {n3} revue(s) a oublier")
-            if apply and n3:
-                save(f3, rev, stamp)
+            store = StageStore(f3)
+            keys = [k for k in store.keys() if pat in k]
+            print(f"offer_reviews.json  : {len(keys)} revue(s) a oublier")
+            if apply and keys:
+                shutil.copy2(f3, f3.with_name(f"{f3.name}.bak-{stamp}"))
+                for k in keys:
+                    store.delete(k)
+                store.save()
         else:
             print("offer_reviews.json  : absent")
 
