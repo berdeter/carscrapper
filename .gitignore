@@ -19,3 +19,5 @@ batch/setup_abc.bat
 *.patch
 *.patch
 *.patch
+reparer_verifications.py
+opencode.json
