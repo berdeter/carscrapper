@@ -14,6 +14,7 @@ import pandas as pd
 import paths
 import review_store
 from excel_doc import add_documentation
+from columns import BY_TITLE, COLUMNS, Column
 from references import MissingReferenceError, load_catalog, resolve_references
 from catalog import iter_variants
 from text import compact
@@ -647,90 +648,8 @@ class MarketEstimator:
     ranked = order.sort_values(["s", "p"], ascending=[False, True], na_position="last").index
     df["rang"] = pd.Series(range(1, len(df) + 1), index=ranked)
 
-    key_columns = [
-        "norm_brand",
-        "norm_model",
-        "variante_nom",
-        "segment",
-        "year",
-        "mileage_km",
-        "soh_percent",
-        "norm_battery_kwh",
-        "wltp_km",
-        "dc_kw",
-        "sim_humaine_1000km_min",
-        "temps_perdu_min",
-        "autonomie_autoroute_km",
-        "roadtrip_status",
-        "feeling_marque",
-        "ref_new_price",
-        "ev_factor",
-        "usage_factor",
-        "brand_factor",
-        "plateforme_label",
-        "platform_factor",
-        "soh_factor",
-        "hiver_label",
-        "winter_factor",
-        "revue_confiance",
-        "ai_factor",
-        "estimated_price",
-        "price",
-        "opportunity_ratio",
-        "opportunity_ratio_best",
-        "etoiles",
-        "rang",
-        "fiabilite",
-        "revue_ia",
-        "revue_points",
-        "revue_rapport",
-        "source",
-        "url",
-    ]
-    available_cols = [c for c in key_columns if c in df.columns]
-    export_df = df[available_cols].copy()
-
-    rename_map = {
-        "norm_brand": "Marque",
-        "norm_model": "Modèle",
-        "variante_nom": "Variante",
-        "segment": "Seg.",
-        "year": "Année",
-        "mileage_km": "Kilométrage",
-        "soh_percent": "SoH (%)",
-        "norm_battery_kwh": "Batterie (kWh)",
-        "wltp_km": "WLTP (km)",
-        "dc_kw": "Charge DC (kW)",
-        "sim_humaine_1000km_min": "Temps 1000km (min)",
-        "temps_perdu_min": "Temps perdu (min)",
-        "autonomie_autoroute_km": "Autonomie autoroute (km)",
-        "roadtrip_status": "Road trip",
-        "feeling_marque": "Confiance Marque",
-        "ref_new_price": "Prix Neuf Réf. (€)",
-        "ev_factor": "Coef. Électrique",
-        "usage_factor": "Coef. Âge/Km",
-        "brand_factor": "Coef. Marque",
-        "plateforme_label": "Plateforme",
-        "platform_factor": "Coef. Plateforme",
-        "soh_factor": "Coef. SoH",
-        "hiver_label": "Équipement hiver",
-        "winter_factor": "Coef. Hiver",
-        "revue_confiance": "Confiance revue IA",
-        "ai_factor": "Coef. Revue IA",
-        "estimated_price": "Prix Estimé (€)",
-        "price": "Prix Demandé (€)",
-        "opportunity_ratio": "Indice Opportunité",
-        "opportunity_ratio_best": "Indice si meilleure variante",
-        "etoiles": "Étoiles",
-        "rang": "Rang",
-        "fiabilite": "Fiabilité",
-        "revue_ia": "Revue IA",
-        "revue_points": "Revue IA : points clés",
-        "revue_rapport": "Rapport revue",
-        "source": "Source",
-        "url": "Lien Annonce",
-    }
-    export_df = export_df.rename(columns=rename_map)
+    present = [c for c in COLUMNS if c.key in df.columns]
+    export_df = df[[c.key for c in present]].rename(columns={c.key: c.title for c in present})
 
     Path(self.output_filename).parent.mkdir(parents=True, exist_ok=True)
     excel_path = f"{self.output_filename}.xlsx"
@@ -794,6 +713,57 @@ class MarketEstimator:
     k = score.apply(lambda x: x if pd.isnull(x) else min(self.stars, int(x * self.stars) + 1))
     return k.astype("Int64")
 
+  # (fond, texte) des cellules colorées : statuts road trip / fiabilité, niveau d'une revue IA, indice.
+  GOOD, WARN, BAD = ("C6EFCE", "006100"), ("FFEB9C", "9C6500"), ("FFC7CE", "9C0006")
+  STATUS_COLORS = {
+      "OK": GOOD, "Haute": GOOD, "Long": WARN, "Moyenne": WARN, "Très long": ("F8CBAD", "833C0B"),
+      "Rédhibitoire": BAD, "Impossible": BAD, "Faible": BAD,
+      "Rédhibitoire ?": ("FCE4D6", "9C0006"), "Impossible ?": ("FCE4D6", "9C0006"),
+      "Aucune": ("E7E6E6", "595959"), "Inconnu": ("E7E6E6", "595959"),
+  }
+  REVIEW_COLORS = {"alerte": BAD, "favorable": GOOD, "neutre": WARN}
+
+  @staticmethod
+  def _badge(cell, colors) -> None:
+    bg, fg = colors
+    cell.fill = PatternFill(start_color=bg, end_color=bg, fill_type="solid")
+    cell.font = Font(name="Calibri", size=11, bold=True, color=fg)
+
+  @staticmethod
+  def _link(cell, target: str, label: str) -> None:
+    cell.value = label
+    cell.hyperlink = target
+    cell.font = Font(name="Calibri", size=11, color="0563C1", underline="single")
+
+  def _style_cell(self, cell, column: Optional[Column], val: Any, niveau: Any) -> None:
+    """Applique à la cellule la mise en forme de sa colonne (columns.py). `niveau` : niveau de la revue IA."""
+    column = column or Column("", "")
+    cell.alignment = Alignment(horizontal=column.align, vertical="center")
+    if column.number_format and column.kind != "opportunity":
+      cell.number_format = column.number_format
+    if column.bold:
+      cell.font = Font(name="Calibri", size=11, bold=True)
+
+    if column.kind == "soh" and pd.notnull(val):
+      cell.number_format = '#,##0"%"'
+    elif column.kind == "stars" and isinstance(val, (int, float)):
+      n = int(val)
+      # Valeur entière (lue par le site) ; affichage ★★★☆☆ par format de nombre, sans changer la valeur.
+      cell.number_format = f'"{"★" * n}{"☆" * max(0, self.stars - n)}"'
+      cell.font = Font(name="Calibri", size=12, bold=True, color="BF8F00")
+    elif column.kind == "opportunity":
+      cell.number_format = column.number_format
+      if isinstance(val, (int, float)):
+        self._badge(cell, self.GOOD if val >= 1.00 else self.WARN if val >= 0.90 else self.BAD)
+    elif column.kind == "status":
+      self._badge(cell, self.STATUS_COLORS.get(str(val), ("FFFFFF", "000000")))
+    elif column.kind == "review" and niveau in self.REVIEW_COLORS:
+      self._badge(cell, self.REVIEW_COLORS[niveau])
+    elif column.kind == "link" and pd.notnull(val):
+      self._link(cell, val, "Voir l'annonce")
+    elif column.kind == "report" and val:
+      self._link(cell, str(val), "Ouvrir")  # relatif au classeur (output/) : reviews/<site>_<id>.md
+
   def write_workbook(self, export_df: pd.DataFrame, excel_path: str, review_levels: List[Any],
                      public: bool = False) -> None:
     """Classeur mis en forme : onglet d'analyse + documentation. public=True : version du site (public_export.py),
@@ -808,10 +778,6 @@ class MarketEstimator:
     )
     header_font = Font(name="Calibri", size=11, bold=True, color="FFFFFF")
     regular_font = Font(name="Calibri", size=11)
-    bold_font = Font(name="Calibri", size=11, bold=True)
-    link_font = Font(
-        name="Calibri", size=11, color="0563C1", underline="single"
-    )
     zebra_fill = PatternFill(
         start_color="F9FAFB", end_color="F9FAFB", fill_type="solid"
     )
@@ -851,124 +817,8 @@ class MarketEstimator:
         cell.font = regular_font
         cell.fill = row_fill
         cell.border = border_light
-
-        col_name = headers[col_idx - 1]
-
-        if col_name in [
-            "Prix Neuf Réf. (€)",
-            "Prix Estimé (€)",
-            "Prix Demandé (€)",
-        ]:
-          cell.number_format = '#,##0 "€"'
-          cell.alignment = Alignment(horizontal="right", vertical="center")
-          if col_name in ["Prix Estimé (€)", "Prix Demandé (€)"]:
-            cell.font = bold_font
-        elif col_name in [
-            "Kilométrage",
-            "WLTP (km)",
-            "Charge DC (kW)",
-            "Temps 1000km (min)",
-            "Temps perdu (min)",
-            "Autonomie autoroute (km)",
-        ]:
-          cell.number_format = "#,##0"
-          cell.alignment = Alignment(horizontal="right", vertical="center")
-        elif col_name in ["Année", "Seg.", "SoH (%)"]:
-          cell.alignment = Alignment(horizontal="center", vertical="center")
-          if col_name == "SoH (%)" and pd.notnull(val):
-            cell.number_format = '#,##0"%"'
-        elif col_name in ["Batterie (kWh)", "Confiance Marque"]:
-          cell.number_format = "0.0"
-          cell.alignment = Alignment(horizontal="right", vertical="center")
-        elif col_name in [
-            "Coef. Électrique",
-            "Coef. Âge/Km",
-            "Coef. Marque",
-            "Coef. Plateforme",
-            "Coef. SoH",
-            "Coef. Hiver",
-            "Coef. Revue IA",
-        ]:
-          cell.number_format = "0.000"
-          cell.alignment = Alignment(horizontal="right", vertical="center")
-        elif col_name == "Confiance revue IA":
-          cell.number_format = "+0.00;-0.00;0.00"
-          cell.alignment = Alignment(horizontal="center", vertical="center")
-        elif col_name == "Étoiles":
-          cell.alignment = Alignment(horizontal="center", vertical="center")
-          if isinstance(val, (int, float)):
-            n = int(val)
-            # Valeur entière (lue par le site) ; affichage ★★★☆☆ par format de nombre, sans changer la valeur.
-            cell.number_format = f'"{"★" * n}{"☆" * max(0, self.stars - n)}"'
-            cell.font = Font(name="Calibri", size=12, bold=True, color="BF8F00")
-        elif col_name == "Rang":
-          cell.alignment = Alignment(horizontal="center", vertical="center")
-        elif col_name == "Indice si meilleure variante":
-          cell.number_format = "0.00"
-          cell.alignment = Alignment(horizontal="center", vertical="center")
-        elif col_name == "Indice Opportunité":
-          cell.number_format = "0.00"
-          cell.font = bold_font
-          cell.alignment = Alignment(horizontal="center", vertical="center")
-          if isinstance(val, (int, float)):
-            if val >= 1.00:
-              cell.fill = PatternFill(
-                  start_color="C6EFCE", end_color="C6EFCE", fill_type="solid"
-              )
-              cell.font = Font(
-                  name="Calibri", size=11, bold=True, color="006100"
-              )
-            elif val >= 0.90:
-              cell.fill = PatternFill(
-                  start_color="FFEB9C", end_color="FFEB9C", fill_type="solid"
-              )
-              cell.font = Font(
-                  name="Calibri", size=11, bold=True, color="9C6500"
-              )
-            else:
-              cell.fill = PatternFill(
-                  start_color="FFC7CE", end_color="FFC7CE", fill_type="solid"
-              )
-              cell.font = Font(
-                  name="Calibri", size=11, bold=True, color="9C0006"
-              )
-        elif col_name in ("Road trip", "Fiabilité"):
-          palette = {
-              "OK": ("C6EFCE", "006100"), "Haute": ("C6EFCE", "006100"),
-              "Long": ("FFEB9C", "9C6500"), "Moyenne": ("FFEB9C", "9C6500"),
-              "Très long": ("F8CBAD", "833C0B"),
-              "Rédhibitoire": ("FFC7CE", "9C0006"), "Rédhibitoire ?": ("FCE4D6", "9C0006"),
-              "Impossible": ("FFC7CE", "9C0006"), "Faible": ("FFC7CE", "9C0006"),
-              "Aucune": ("E7E6E6", "595959"),
-              "Impossible ?": ("FCE4D6", "9C0006"),
-              "Inconnu": ("E7E6E6", "595959"),
-          }
-          bg, fg = palette.get(str(val), ("FFFFFF", "000000"))
-          cell.fill = PatternFill(start_color=bg, end_color=bg, fill_type="solid")
-          cell.font = Font(name="Calibri", size=11, bold=True, color=fg)
-          cell.alignment = Alignment(horizontal="center", vertical="center")
-        elif col_name == "Lien Annonce":
-          if pd.notnull(val):
-            cell.value = "Voir l'annonce"
-            cell.hyperlink = val
-            cell.font = link_font
-          cell.alignment = Alignment(horizontal="center", vertical="center")
-        elif col_name == "Revue IA":
-          niveau = review_levels[row_idx - 2] if row_idx - 2 < len(review_levels) else None
-          bg, fg = {"alerte": ("FFC7CE", "9C0006"), "favorable": ("C6EFCE", "006100"),
-                    "neutre": ("FFEB9C", "9C6500")}.get(niveau, (None, None))
-          if bg:
-            cell.fill = PatternFill(start_color=bg, end_color=bg, fill_type="solid")
-            cell.font = Font(name="Calibri", size=11, bold=True, color=fg)
-          cell.alignment = Alignment(horizontal="center", vertical="center")
-        elif col_name == "Rapport revue":
-          if val:
-            cell.value = "Ouvrir"
-            cell.hyperlink = str(val)  # relatif au classeur (output/) : reviews/<site>_<id>.md
-            cell.font = link_font
-          cell.alignment = Alignment(horizontal="center", vertical="center")
-        else:
-          cell.alignment = Alignment(horizontal="left", vertical="center")
+        niveau = review_levels[row_idx - 2] if row_idx - 2 < len(review_levels) else None
+        self._style_cell(cell, BY_TITLE.get(headers[col_idx - 1]), val, niveau)
 
     for col in ws.columns:
       max_len = 0

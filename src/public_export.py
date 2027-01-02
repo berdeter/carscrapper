@@ -16,22 +16,11 @@ from typing import Any, Iterable, List
 import pandas as pd
 
 import paths
+from columns import PRIVATE_TITLES
 
 # Colonnes jamais publiées : le résultat brut et tout ce qui permettrait de le recalculer
-# (prix neuf de la référence × coefficients = prix estimé).
-PRIVATE_COLUMNS = (
-    "Prix Neuf Réf. (€)",
-    "Coef. Électrique",
-    "Coef. Âge/Km",
-    "Coef. Marque",
-    "Coef. Plateforme",
-    "Coef. SoH",
-    "Coef. Hiver",
-    "Coef. Revue IA",
-    "Prix Estimé (€)",
-    "Indice Opportunité",
-    "Indice si meilleure variante",
-)
+# (prix neuf de la référence × coefficients = prix estimé). Définies dans columns.py (public=False).
+PRIVATE_COLUMNS = PRIVATE_TITLES
 
 
 def private_headers(headers: Iterable[Any]) -> List[str]:
