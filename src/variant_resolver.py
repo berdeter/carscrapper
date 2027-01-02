@@ -28,6 +28,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from urllib.parse import urlparse
 
 from spec_hints import SpecHints
+from catalog import generation_years
 from text import fold as _norm
 
 RULES_VERSION = "4"
@@ -163,17 +164,6 @@ class VariantResolver:
         return toks, phrases
 
     @staticmethod
-    def _parse_generation_years(gen_str: str) -> Tuple[Optional[int], Optional[int]]:
-        """'Phase 1 (2019-2023)' -> (2019, 2023) ; 'Gén 1 (2025+)' -> (2025, None)."""
-        m = re.search(r"\((\d{4})\s*-\s*(\d{4})\)", gen_str or "")
-        if m:
-            return int(m.group(1)), int(m.group(2))
-        m = re.search(r"\((\d{4})\+\)", gen_str or "")
-        if m:
-            return int(m.group(1)), None
-        return None, None
-
-    @staticmethod
     def _parse_year(year: Any) -> Optional[int]:
         if year is None:
             return None
@@ -241,8 +231,8 @@ class VariantResolver:
         def compatible(margin: int) -> List[Dict[str, Any]]:
             out = []
             for v in pool:
-                start, end = self._parse_generation_years(v.get("generation", ""))
-                if start is None or (start - margin <= y <= (end + margin if end is not None else 2100)):
+                years = generation_years(v.get("generation", ""))
+                if years is None or years[0] - margin <= y <= years[1] + margin:
                     out.append(v)
             return out
 
