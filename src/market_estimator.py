@@ -3,7 +3,6 @@ import dataclasses
 import json
 import os
 import re
-import unicodedata
 from datetime import date
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -16,6 +15,8 @@ import paths
 import review_store
 from excel_doc import add_documentation
 from references import MissingReferenceError, load_catalog, resolve_references
+from catalog import iter_variants
+from text import compact
 
 
 class MarketEstimator:
@@ -120,18 +121,8 @@ class MarketEstimator:
     # models.json se voit avec estimate.bat, sans rejouer resolve.
     self.winter_by_variant: Dict[str, Dict[str, Any]] = {
         v["variante_id"]: v.get("hiver") or {}
-        for b in load_catalog(Path(catalog_path)).get("catalogue_filtrage", [])
-        for m in b.get("modeles", []) for v in m.get("variantes", []) if v.get("variante_id")
+        for _, _, v in iter_variants(load_catalog(Path(catalog_path))) if v.get("variante_id")
     }
-
-  @staticmethod
-  def _normalize_brand(name: Any) -> str:
-    """Normalise le nom ou l'identifiant de la marque (minuscules, sans accents, alphanumérique)."""
-    if not name:
-      return ""
-    nfkd = unicodedata.normalize("NFKD", str(name))
-    without_accents = "".join(c for c in nfkd if not unicodedata.combining(c))
-    return re.sub(r"[^a-z0-9]+", "", without_accents.lower())
 
   def _load_brand_feelings(self) -> Dict[str, float]:
     """Charge le score feeling_global.score depuis le JSON des marques (indexé par id et nom normalisé)."""
@@ -151,7 +142,7 @@ class MarketEstimator:
       if score is not None:
         val = float(score)
         for key in (marque.get("id"), marque.get("nom")):
-          norm_k = self._normalize_brand(key)
+          norm_k = compact(key)
           if norm_k:
             mapping[norm_k] = val
     return mapping
@@ -178,7 +169,7 @@ class MarketEstimator:
   ) -> float:
     """Récupère le score de feeling à jour depuis le JSON en ignorant la valeur obsolète du cache/scraping."""
     for candidate in (marque_id, marque_nom):
-      norm_c = self._normalize_brand(candidate)
+      norm_c = compact(candidate)
       if norm_c and norm_c in self.brand_feelings:
         return self.brand_feelings[norm_c]
     return default_fallback

@@ -33,7 +33,6 @@ import os
 import re
 import sys
 import time
-import unicodedata
 import urllib.robotparser
 from datetime import date, datetime
 from pathlib import Path
@@ -43,6 +42,8 @@ import requests
 from bs4 import BeautifulSoup
 
 import paths
+from catalog import generation_years, iter_variants as all_variants, save_catalog
+from text import compact as norm
 
 BASE = "https://ev-database.org"
 USER_AGENT = "carscrapper-catalogue/1.0 (usage personnel ; verification de fiches techniques)"
@@ -60,12 +61,6 @@ OLLAMA_MODEL = os.environ.get("CARSCRAPPER_REVIEW_MODEL", "gemma4:12b")
 # --------------------------------------------------------------------------- #
 # Outils de texte
 # --------------------------------------------------------------------------- #
-def norm(s: str) -> str:
-  """Minuscules sans accents ni ponctuation : 'Škoda Enyaq Coupé' -> 'skodaenyaqcoupe'."""
-  s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode()
-  return re.sub(r"[^a-z0-9]", "", s.lower())
-
-
 def to_float(x: Any) -> Optional[float]:
   try:
     return float(x)
@@ -243,18 +238,6 @@ def build_index(fetcher: Fetcher, index_file: Optional[Path] = None) -> List[Dic
 # --------------------------------------------------------------------------- #
 # Appariement variante du catalogue <-> fiche EV Database
 # --------------------------------------------------------------------------- #
-def gen_years(generation: str) -> Optional[Tuple[int, int]]:
-  g = generation or ""
-  m = re.search(r"(\d{4})\s*[-–]\s*(\d{4})", g)
-  if m:
-    return int(m.group(1)), int(m.group(2))
-  m = re.search(r"(\d{4})\s*\+", g)
-  if m:
-    return int(m.group(1)), 2030
-  m = re.search(r"\((\d{4})\)", g)
-  return (int(m.group(1)),) * 2 if m else None
-
-
 def model_names(model: Dict[str, Any]) -> List[str]:
   names = [n.strip() for n in re.split(r"/", model["nom_canonique"])]
   names = [re.sub(r"\b(Électrique|Electrique|Electric)\b", "", n, flags=re.I).strip() for n in names]
@@ -294,7 +277,7 @@ def score(variant: Dict[str, Any], model: Dict[str, Any], page: Dict[str, Any]) 
     d = min(abs(p - page["puissance_kw"]) for p in pws)
     s += 3 if d <= 6 else -2
     why.append(f"puissance {page['puissance_kw']} vs {pws} kW")
-  gy, py = gen_years(variant.get("generation", "")), page.get("annees")
+  gy, py = generation_years(variant.get("generation", "")), page.get("annees")
   if gy and py:
     overlap = min(gy[1], py[1]) - max(gy[0], py[0])
     s += 2 if overlap >= 0 else (-1 if overlap >= -1 else -3)
@@ -385,16 +368,12 @@ def apply_proposal(variant: Dict[str, Any], segment: str, prop: Dict[str, Any]) 
 # Programme principal
 # --------------------------------------------------------------------------- #
 def iter_variants(catalog: Dict[str, Any], segments: List[str], only: Optional[List[str]], force: bool):
-  for brand in catalog["catalogue_filtrage"]:
-    for model in brand["modeles"]:
-      if model["segment"] not in segments:
-        continue
-      for v in model["variantes"]:
-        if only and v["variante_id"] not in only:
-          continue
-        if v.get("verification_donnees") and not force:
-          continue
-        yield brand, model, v
+  for brand, model, v in all_variants(catalog):
+    if model["segment"] not in segments or (only and v["variante_id"] not in only):
+      continue
+    if v.get("verification_donnees") and not force:
+      continue
+    yield brand, model, v
 
 
 def all_cached(fetcher: Fetcher, index: List[Dict[str, str]], decisions: Dict[str, str], brand: Dict[str, Any],
@@ -491,7 +470,7 @@ def run(args: argparse.Namespace) -> int:
       b, m, v = by_id[vid]
       applied += apply_proposal(v, m["segment"], entry["proposition"])
     if applied:
-      paths.CATALOG.write_bytes(json.dumps(catalog, ensure_ascii=False, indent=2).replace("\n", "\r\n").encode("utf-8"))
+      save_catalog(catalog)
     print(f"{applied} variante(s) écrite(s) dans {paths.CATALOG.name}")
   return 0
 

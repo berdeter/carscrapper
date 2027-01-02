@@ -22,14 +22,11 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import paths
+from catalog import iter_variants, load_catalog
 
 
 class MissingReferenceError(RuntimeError):
     """Une référence de segment manque ou n'est plus valable : l'estimation est refusée."""
-
-
-def load_catalog(catalog_path: Path = paths.CATALOG) -> Dict[str, Any]:
-    return json.loads(Path(catalog_path).read_text(encoding="utf-8"))
 
 
 def catalog_segments(catalog: Dict[str, Any]) -> List[str]:
@@ -39,12 +36,7 @@ def catalog_segments(catalog: Dict[str, Any]) -> List[str]:
 
 def find_variant(catalog: Dict[str, Any], variante_id: str) -> Optional[Tuple[Dict, Dict, Dict]]:
     """(marque, modèle, variante) du catalogue, ou None."""
-    for b in catalog.get("catalogue_filtrage", []):
-        for m in b.get("modeles", []):
-            for v in m.get("variantes", []):
-                if v.get("variante_id") == variante_id:
-                    return b, m, v
-    return None
+    return next((found for found in iter_variants(catalog) if found[2].get("variante_id") == variante_id), None)
 
 
 def load_references(path: Path = paths.REFERENCES) -> Dict[str, Dict[str, Any]]:

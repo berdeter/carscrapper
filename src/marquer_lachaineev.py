@@ -12,18 +12,14 @@ import csv
 import json
 import re
 import sys
-import unicodedata
 from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 
 import paths
+from catalog import generation_years, iter_variants, save_catalog
+from text import compact as norm
 
 TOL_BATT, TOL_WLTP = 1.5, 0.03
-
-
-def norm(s: str) -> str:
-  s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
-  return re.sub(r"[^a-z0-9]", "", s)
 
 
 def to_f(x: Any) -> Optional[float]:
@@ -48,15 +44,6 @@ def annee_essai(row: Dict[str, str]) -> Optional[int]:
   return int(m.group(1)) if m else None
 
 
-def annees_variante(v: Dict[str, Any]) -> Optional[Tuple[int, int]]:
-  g = v.get("generation", "")
-  m = re.search(r"(\d{4})\s*[-–]\s*(\d{4})", g)
-  if m:
-    return int(m.group(1)), int(m.group(2))
-  m = re.search(r"(\d{4})\s*\+", g)
-  return (int(m.group(1)), 2030) if m else None
-
-
 def candidats(row: Dict[str, str], model: Dict[str, Any]) -> List[Dict[str, Any]]:
   """Variantes du modèle compatibles avec l'essai : batterie, millésime, puis mots-clés de la version testée."""
   rb, ya = to_f(row.get("batterie_kwh")), annee_essai(row)
@@ -64,7 +51,7 @@ def candidats(row: Dict[str, str], model: Dict[str, Any]) -> List[Dict[str, Any]
   for v in model["variantes"]:
     if rb is None or abs(v["donnees_techniques"]["batterie_utile_kwh"] - rb) > TOL_BATT:
       continue
-    ay = annees_variante(v)
+    ay = generation_years(v.get("generation", ""))
     if ya and ay and not (ay[0] - 1 <= ya <= ay[1] + 1):
       continue
     out.append(v)
@@ -124,7 +111,7 @@ def main(argv=None) -> int:
   args = ap.parse_args(argv)
   catalog = json.loads(paths.CATALOG.read_text(encoding="utf-8"))
   essais = list(csv.DictReader(open(args.essais, encoding="utf-8-sig"), delimiter=";"))
-  deja = {v["variante_id"] for b in catalog["catalogue_filtrage"] for m in b["modeles"] for v in m["variantes"] if v.get("verification_donnees")}
+  deja = {v["variante_id"] for _, _, v in iter_variants(catalog) if v.get("verification_donnees")}
   marques, arbitrer = rapprocher(catalog, essais)
   marques = [m for m in marques if m["variante_id"] not in deja]
   print(f"{len(marques)} variante(s) à marquer, {len(arbitrer)} à arbitrer (WLTP écart > {TOL_WLTP:.0%}), {len(deja)} déjà sourcées")
@@ -134,7 +121,7 @@ def main(argv=None) -> int:
     print(f"  ❓ {m['variante_id']:34s} {m['raison']}  ({m['essai']})")
   if args.apply:
     n = appliquer(catalog, marques)
-    paths.CATALOG.write_bytes(json.dumps(catalog, ensure_ascii=False, indent=2).replace("\n", "\r\n").encode("utf-8"))
+    save_catalog(catalog)
     print(f"{n} variante(s) marquée(s) dans {paths.CATALOG.name}")
   return 0
 

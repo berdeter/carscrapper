@@ -34,7 +34,6 @@ import json
 import os
 import re
 import sys
-import unicodedata
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -45,6 +44,9 @@ from bs4 import BeautifulSoup
 import paths
 import review_store
 from review_store import url_key as _url_key
+from functools import partial
+from text import words
+_norm = partial(words, keep="%")  # sert à comparer les citations
 
 DEFAULT_OLLAMA_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
 # gemma4:12b (7,6 Go en Q4) tient entièrement dans les 12 Go de la RTX 4070 Ti avec un long contexte, et
@@ -159,13 +161,6 @@ Règles strictes :
 # ====================================================================================================
 # Utilitaires
 # ====================================================================================================
-def _norm(text: Any) -> str:
-    """Minuscules, sans accents, ponctuation -> espace, espaces fusionnés : sert à comparer les citations."""
-    s = unicodedata.normalize("NFKD", str(text or "")).encode("ascii", "ignore").decode().lower()
-    s = re.sub(r"[^a-z0-9%]+", " ", s)
-    return re.sub(r"\s+", " ", s).strip()
-
-
 # ====================================================================================================
 # 1. Contexte de l'évaluation
 # ====================================================================================================

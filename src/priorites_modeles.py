@@ -18,7 +18,6 @@ import csv
 import json
 import re
 import sys
-import unicodedata
 from collections import defaultdict
 from pathlib import Path
 from typing import Dict, List, Set, Tuple
@@ -28,17 +27,13 @@ from brandfilter import BrandFilter
 from model_catalog_matcher import ModelCatalogMatcher
 from cardata import CarListing
 import dataclasses
+from text import words as norm
 
 NEUVE_KM = 2000          # en dessous : quasi neuve
 NEUVE_ANNEE = 2025       # à partir de ce millésime
 POIDS_NEUVE = 0.3
 BONUS_CHAINE = 1.5
 SEUILS = (8.0, 4.0)
-
-
-def norm(s: str) -> str:
-  s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
-  return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
 
 def famille(brand: str, model: str) -> str:

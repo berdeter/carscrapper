@@ -24,11 +24,11 @@ renseigné : le MarketEstimator s'en sert pour une estimation prudente.
 import hashlib
 import os
 import re
-import unicodedata
 from typing import Any, Dict, List, Optional, Set, Tuple
 from urllib.parse import urlparse
 
 from spec_hints import SpecHints
+from text import fold as _norm
 
 RULES_VERSION = "4"
 LLM_SCHEMA_VERSION = "2"
@@ -45,11 +45,6 @@ _GENERIC_TOKENS = {"range", "batterie", "battery", "edition", "kwh", "utile"}
 
 BATTERY_MIN, BATTERY_MAX = 15.0, 160.0
 POWER_TOLERANCE_KW = 4.0
-
-
-def _norm(text: Any) -> str:
-    s = unicodedata.normalize("NFKD", str(text or "")).encode("ascii", "ignore").decode()
-    return s.lower()
 
 
 def _tokens(text: Any) -> List[str]:

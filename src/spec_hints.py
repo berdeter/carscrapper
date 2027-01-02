@@ -18,16 +18,11 @@ Avec `text_regex`, le premier groupe capturé est la valeur ("capture": "battery
 import hashlib
 import json
 import re
-import unicodedata
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from text import compact as norm
 
 VERSION = "2"
-
-
-def norm(text: Any) -> str:
-    s = unicodedata.normalize("NFKD", str(text or "")).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]+", "", s.lower())
 
 
 # Table issue de MyWayScraper.EV_SPEC_FALLBACK : (marque, modèle, kW) -> (batterie kWh, WLTP km)

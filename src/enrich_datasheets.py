@@ -109,11 +109,6 @@ NUM_FIELDS = ("batterie_utile_kwh", "batterie_brute_kwh", "puissance_kw", "wltp_
 # --------------------------------------------------------------------------- #
 # Texte
 # --------------------------------------------------------------------------- #
-def norm(s: str) -> str:
-  s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
-  return re.sub(r"[^a-z0-9]", "", s)
-
-
 def html_to_markdown(html: str, max_chars: Optional[int] = MAX_PAGE_CHARS) -> str:
   """HTML -> Markdown léger : titres, listes, tableaux (conservés), sans menus ni scripts ; centré sur les chiffres techniques."""
   soup = BeautifulSoup(html, "html.parser")
@@ -502,14 +497,6 @@ def appeler_ollama(prompt: str, model: str) -> Optional[Fiche]:
 # --------------------------------------------------------------------------- #
 # Rapprochement avec le catalogue et consolidation
 # --------------------------------------------------------------------------- #
-def annees_generation(g: str) -> Optional[Tuple[int, int]]:
-  m = re.search(r"(\d{4})\s*[-–]\s*(\d{4})", g or "")
-  if m:
-    return int(m.group(1)), int(m.group(2))
-  m = re.search(r"(\d{4})\s*\+", g or "")
-  return (int(m.group(1)), 2030) if m else None
-
-
 def batterie_brute_catalogue(variant: Dict[str, Any]) -> Optional[float]:
   """Capacité brute lue dans « … (77 kWh utile / 82 kWh) », si présente."""
   m = re.findall(r"(\d+(?:[.,]\d+)?)\s*kWh", variant.get("nom_variante", ""), re.I)
@@ -545,7 +532,7 @@ def score_version(variant: Dict[str, Any], ver: Version) -> float:
   if ver.wltp_km is not None:
     d = abs(float(tech["autonomie_wltp_km"]) - ver.wltp_km)
     s += 4 if d <= 10 else (2 if d <= 40 else (1 if d <= 80 else 0))
-  gy = annees_generation(variant.get("generation", ""))
+  gy = generation_years(variant.get("generation", ""))
   if gy and ver.annee_debut:
     fin = ver.annee_fin or 2030
     ov = min(gy[1], fin) - max(gy[0], ver.annee_debut)
@@ -687,6 +674,8 @@ def a_traiter(catalog: Dict[str, Any], segments: List[str], models: Optional[Lis
 
 import io
 from pypdf import PdfReader  # pip install pypdf
+from catalog import generation_years, iter_variants, save_catalog
+from text import compact as norm
 
 
 def _extraire_texte_pdf(data: bytes) -> str:
@@ -1345,7 +1334,7 @@ def appliquer_choix(catalog: Dict[str, Any], args) -> int:
       print(f"   ➖ {p['variante_id']} supprimé de {model['id']}")
       n += 1
   if n:
-    paths.CATALOG.write_bytes(json.dumps(catalog, ensure_ascii=False, indent=2).replace("\n", "\r\n").encode("utf-8"))
+    save_catalog(catalog)
     appliquees = hist.get("appliquees", {})
     for cid, decision in choix.items():
       if cid in propositions:
@@ -1408,7 +1397,7 @@ def run(args: argparse.Namespace, llm: Optional[Callable[[str], Optional[Fiche]]
   print(f"Rapport : {REPORT_MD}")
   print(f"Attente totale : {pol.attente_totale:.1f} s")
   if args.apply:
-    by_id = {v["variante_id"]: (m["segment"], v) for b in catalog["catalogue_filtrage"] for m in b["modeles"] for v in m["variantes"]}
+    by_id = {v["variante_id"]: (m["segment"], v) for _, m, v in iter_variants(catalog)}
     n = 0
     for m in rapport["modeles"].values():
       for vid, info in m["variantes"].items():
@@ -1416,7 +1405,7 @@ def run(args: argparse.Namespace, llm: Optional[Callable[[str], Optional[Fiche]]
         if info["decision"] and appliquer(var, seg, info["decision"]):
           n += 1
     if n:
-      paths.CATALOG.write_bytes(json.dumps(catalog, ensure_ascii=False, indent=2).replace("\n", "\r\n").encode("utf-8"))
+      save_catalog(catalog)
     print(f"{n} variante(s) mise(s) à jour dans {paths.CATALOG.name}")
   return 0
 

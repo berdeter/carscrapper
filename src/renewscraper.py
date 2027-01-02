@@ -13,7 +13,6 @@ Architecture du site :
 import json
 import re
 import time
-import unicodedata
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
@@ -24,6 +23,7 @@ from bs4 import BeautifulSoup
 from brandfilter import BrandFilter
 from cardata import CarListing, CarScraperBase, DetailsFetchError, DetailsGoneError
 from carhelper import CarHelper
+from text import compact as _norm
 
 # Pré-filtre optionnel par segment (cohérent avec models.json <= 4m20)
 _SEGMENT_PATTERNS: List[Tuple[str, str]] = [
@@ -73,11 +73,6 @@ KM_RE = re.compile(r"(?<![\d/])(\d{1,3}(?:[\s.\xa0\u202f]\d{3})+|\d+)\s*(?:\|\s*
 KM_MAX = 500_000  # au-dela : valeur aberrante, ignoree
 WARRANTY_RE = re.compile(r"garantie\s+(\d+)\s+mois", re.IGNORECASE)
 COUNT_RE = re.compile(r"(\d[\d\s\xa0]*)\s+(?:voitures?|r[ée]sultats?)", re.IGNORECASE)
-
-
-def _norm(text: Any) -> str:
-    s = unicodedata.normalize("NFKD", str(text or "")).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]+", "", s.lower())
 
 
 def _to_int(s: Any) -> Optional[int]:
