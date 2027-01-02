@@ -474,7 +474,6 @@ class CarPipeline:
                     # Erreur transitoire (Ollama injoignable...) : on ne fige pas ce résultat dans le journal,
                     # l'annonce sera recalculée à la prochaine exécution.
                     stats["unresolved"] += 1
-                    out_cache.upsert(listing_data=dataclasses.asdict(enriched))
                     results.append(enriched)
                     continue
                 if prev and prev.get("variante_id") != new_id:
@@ -485,10 +484,10 @@ class CarPipeline:
                 stats["recomputed"] += 1
             stats["resolved" if enriched.variante_resolue else "unresolved"] += 1
 
-            data = dataclasses.asdict(enriched)
-            out_cache.upsert(listing_data=data)
             results.append(enriched)
 
+        # Une seule écriture pour toutes les annonces, avant le journal qui ne doit pas la devancer.
+        out_cache.upsert_many(dataclasses.asdict(car) for car in results)
         self.resolution_log.save()
         self.llm_cache.save()
         self._handle_orphans(out_cache, prune, verbose)
