@@ -12,7 +12,7 @@ class Column(NamedTuple):
     align: str = "left"
     number_format: Optional[str] = None
     bold: bool = False
-    kind: Optional[str] = None           # rendu particulier, voir MarketEstimator._style_cell
+    kind: Optional[str] = None           # rendu particulier, voir workbook.style_cell
     public: bool = True
 
 

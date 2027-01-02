@@ -23,6 +23,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 import paths
+from valuation import age_depreciation
 
 # ----------------------------------------------------------------------------------------------------
 # Description des colonnes : (groupe, signification, unité / format, origine de la donnée)
@@ -536,7 +537,7 @@ def _sheet_method(wb, est, export_df, public: bool = False) -> None:
       "Décote : 10 % dès l'immatriculation puis +5 %/an la 1re année, +8 %/an de 1 à 5 ans, +5 %/an au-delà.")
   rows = []
   for age in (0, 0.5, 1, 2, 3, 4, 5, 6, 8, 10):
-    dep = est._age_depreciation(age)
+    dep = age_depreciation(age)
     rows.append([fr(age, 1).replace(",0", "") + " an" + ("s" if age >= 2 else ""), pct(dep), fr(1 - dep, 3)])
   d.table(["Âge", "Décote", "Coef. (kilométrage normal)"], rows)
   d.p("Kilométrage : la norme est 15 000 km par an d'âge. Au-delà, −1 % de valeur par tranche de 10 000 km en trop ; "

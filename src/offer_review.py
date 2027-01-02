@@ -211,7 +211,7 @@ def catalog_winter(variante_id: Optional[str]) -> Dict[str, Any]:
 
 def winter_split(hiver: Dict[str, Any]) -> Tuple[List[str], List[str]]:
     """(équipements crédités par le Coef. Hiver, équipements NON crédités avec leur statut) — mêmes règles que
-    MarketEstimator._winter_items : « serie » (ou NMC) de confiance haute ou moyenne."""
+    Valuation._winter_items (valuation.py) : « serie » (ou NMC) de confiance haute ou moyenne."""
     credited, not_credited = [], []
     for item, label in WINTER_LABELS.items():
         e = (hiver or {}).get(item)
