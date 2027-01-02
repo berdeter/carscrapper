@@ -188,21 +188,21 @@ Le premier est lisible mais redéfinit `norm` et la lecture des années. Le seco
 
 ## Répétitions transverses
 
-| Ce qui est répété | Où | Cible |
-| --- | --- | --- |
-| Normalisation de texte | 11 fonctions dans 11 fichiers | `text.py` |
-| Parcours marque, modèle, variante et écriture CRLF de `models.json` | estimateur, références, revue, enrichissements, marquage | `catalog.py` |
-| Années de génération | résolveur, deux enrichissements, marquage | `catalog.py` |
-| Puissance, batterie, WLTP, km dans du texte | scrapers, `spec_hints`, résolveur | `carhelper` |
-| Règle d’équipement d’hiver | estimateur, revue, documentation | une seule fonction |
-| Client Ollama | résolveur, analyzer, revue, deux enrichissements | `ollama.py` |
+| Ce qui est répété | Où | Cible | Statut |
+| --- | --- | --- | --- |
+| Normalisation de texte | 11 fonctions dans 11 fichiers | `text.py` | fait |
+| Parcours marque, modèle, variante et écriture CRLF de `models.json` | estimateur, références, revue, enrichissements, marquage | `catalog.py` | fait |
+| Années de génération | résolveur, deux enrichissements, marquage | `catalog.py` | fait |
+| Puissance, batterie, WLTP, km dans du texte | scrapers, `spec_hints`, résolveur | `carhelper` | à faire |
+| Règle d’équipement d’hiver | estimateur, revue, documentation | une seule fonction | à faire |
+| Client Ollama | résolveur, analyzer, revue, deux enrichissements | `ollama.py` | à faire |
 
 ## Plan proposé
 
 1. **Corriger les bugs** du premier tableau. ==> fait
-2. **Poser un filet** : sur une copie des données, figer le CSV de l’estimateur et `resolution_log.json`, puis comparer après chaque changement. Ajouter quelques pages HTML enregistrées pour les scrapers.
-3. **Supprimer le code mort** : `analyzer.py`, `debug_renew.py`, méthodes et paramètres inutilisés (environ 400 lignes, risque faible).
-4. **Créer `catalog.py` et `text.py`**.
+2. **Poser un filet** : sur une copie des données, figer le CSV de l’estimateur et `resolution_log.json`, puis comparer après chaque changement. Ajouter quelques pages HTML enregistrées pour les scrapers. Fait. cfr dossiers output.bkp and data.bkp
+3. **Supprimer le code mort** : `analyzer.py`, `debug_renew.py`, méthodes et paramètres inutilisés (environ 400 lignes, risque faible). Fait
+4. **Créer `catalog.py` et `text.py`**. == fait
 5. **Refactorer l’estimateur** autour de la table des colonnes.
 6. **Unifier les scrapers**, un par un, en commençant par Cardoen.
 7. **Découper l’enrichissement** après avoir décidé du sort d’`enrich_evdb.py`.
